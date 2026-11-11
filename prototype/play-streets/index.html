@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightglow playable prototype, drawn streets (throwaway)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #070b15; --ink: #ece7dc; --muted: #93a0b8; --light: #e6b46c; --on-light: #1b1306;
+    --airglow: #6fd3b0; --glass: rgba(13, 19, 33, 0.58); --edge: rgba(255, 255, 255, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: #03050a; color: var(--ink); font: 16px/1.45 Figtree, system-ui, sans-serif; display: grid; place-items: center; }
+  .app { width: min(430px, 100vw); height: min(900px, 100dvh); background: var(--night); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* The sky: a faint band of real airglow colour above the city */
+  .app::before { content: ""; position: absolute; inset: -30% -20% auto -20%; height: 46%; border-radius: 50%;
+    background: radial-gradient(closest-side, transparent 78%, rgba(111, 211, 176, 0.20) 88%, rgba(111, 211, 176, 0.05) 94%, transparent 100%);
+    pointer-events: none; z-index: 2; }
+
+  header { position: absolute; inset: 0 0 auto 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; }
+  .mark { font: 300 21px Jost, sans-serif; letter-spacing: 0.34em; }
+  .number { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .view { position: relative; width: 100%; aspect-ratio: 1; flex: none; }
+  canvas { width: 106%; height: 106%; margin: -3%; display: block; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  /* Darken the top and bottom edges of the image so the wordmark and scale stay readable over bright streets */
+  .view::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(rgba(7, 11, 21, 0.85), rgba(7, 11, 21, 0) 22%, rgba(7, 11, 21, 0) 72%, rgba(7, 11, 21, 0.7)); }
+  .scale { position: absolute; left: 20px; bottom: 56px; z-index: 3; font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 6px #000; }
+  .scale i { display: block; width: 54px; height: 1px; background: var(--ink); position: relative; }
+  .scale i::before, .scale i::after { content: ""; position: absolute; top: -3px; width: 1px; height: 7px; background: var(--ink); }
+  .scale i::after { right: 0; }
+
+  /* Glass sheet overlaps the image so the lights blur through its top edge */
+  .sheet { flex: 1; margin-top: -44px; z-index: 3; position: relative; background: var(--glass); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border-top: 1px solid var(--edge); border-radius: 24px 24px 0 0; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .moons { display: flex; gap: 13px; justify-content: center; }
+  .moon { width: 20px; height: 20px; border-radius: 50%; background: #242d43; position: relative; overflow: hidden; transition: box-shadow 0.8s; }
+  .moon b { position: absolute; inset: 0; border-radius: 50%; background: var(--light); clip-path: inset(0 100% 0 0); transition: clip-path 0.9s cubic-bezier(.3,.7,.2,1); }
+  .moon.now { box-shadow: 0 0 0 1.5px var(--light), 0 0 14px rgba(230, 180, 108, 0.45); }
+  .status { text-align: center; color: var(--muted); font-size: 14px; min-height: 20px; }
+  .status strong { color: var(--ink); font-weight: 600; }
+
+  .guesses { list-style: none; padding: 0; overflow: auto; flex: 1; min-height: 0; }
+  .guesses li { display: grid; grid-template-columns: 1fr auto 26px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--edge); animation: arrive 0.5s cubic-bezier(.2,.7,.2,1); }
+  .guesses .km { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .guesses svg { width: 22px; height: 22px; stroke: var(--light); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.9s cubic-bezier(.3,1.4,.4,1); }
+  @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+
+  form { display: flex; gap: 10px; }
+  input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; font: inherit; color: inherit; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--edge); border-radius: 14px; }
+  input::placeholder { color: var(--muted); }
+  button { height: 52px; padding: 0 22px; font: 600 16px Figtree, sans-serif; border: 0; border-radius: 14px; background: var(--light); color: var(--on-light); cursor: pointer; transition: transform 0.15s; }
+  button:active { transform: scale(0.96); }
+  :focus-visible { outline: 2px solid var(--airglow); outline-offset: 2px; }
+
+  .result { display: none; flex-direction: column; gap: 10px; }
+  .result h2 { font: 400 26px Jost, sans-serif; letter-spacing: 0.02em; }
+  .result p { color: var(--muted); font-size: 14.5px; }
+  .result pre { font: 15px/1.5 Figtree, sans-serif; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--edge); border-radius: 12px; padding: 10px 14px; }
+  .done .result { display: flex; }
+  .done form, .done .guesses { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header><span class="mark">nightglow</span><span class="number">No. 142</span></header>
+
+  <div class="view">
+    <canvas id="canvas" width="860" height="860" role="img" aria-label="City lights at night seen from space"></canvas>
+    <div class="scale"><i></i><span id="scale"></span></div>
+  </div>
+
+  <section class="sheet">
+    <div class="moons" id="moons" aria-label="Guesses used"></div>
+    <p class="status" id="status">Which city is this? You have six guesses.</p>
+    <ul class="guesses" id="guesses"></ul>
+
+    <form id="form" autocomplete="off">
+      <input id="input" list="cities" placeholder="Type a city" aria-label="Your guess">
+      <datalist id="cities"></datalist>
+      <button>Guess</button>
+    </form>
+
+    <div class="result">
+      <h2 id="answer"></h2>
+      <p>The dark ribbon through the centre is the Seine, and the bright ring around the city is the Boulevard Périphérique.</p>
+      <pre id="share"></pre>
+      <button id="again" type="button">Play again</button>
+    </div>
+  </section>
+</main>
+
+<script src="paris.js"></script>
+<script>
+  // Prototype data. The real game loads this from the daily puzzle file.
+  const ANSWER = "Paris";
+  const CITIES = {
+    "Paris": ["France", 48.8566, 2.3522], "London": ["United Kingdom", 51.5074, -0.1278], "Brussels": ["Belgium", 50.8503, 4.3517],
+    "Lyon": ["France", 45.764, 4.8357], "Madrid": ["Spain", 40.4168, -3.7038], "Barcelona": ["Spain", 41.3874, 2.1686],
+    "Berlin": ["Germany", 52.52, 13.405], "Munich": ["Germany", 48.1351, 11.582], "Amsterdam": ["Netherlands", 52.3676, 4.9041],
+    "Milan": ["Italy", 45.4642, 9.19], "Rome": ["Italy", 41.9028, 12.4964], "Vienna": ["Austria", 48.2082, 16.3738],
+    "Warsaw": ["Poland", 52.2297, 21.0122], "Bucharest": ["Romania", 44.4268, 26.1025], "Lisbon": ["Portugal", 38.7223, -9.1393],
+    "Moscow": ["Russia", 55.7558, 37.6173], "Istanbul": ["Turkey", 41.0082, 28.9784], "Cairo": ["Egypt", 30.0444, 31.2357],
+    "New York": ["United States", 40.7128, -74.006], "Chicago": ["United States", 41.8781, -87.6298], "Los Angeles": ["United States", 34.0522, -118.2437],
+    "Mexico City": ["Mexico", 19.4326, -99.1332], "Sao Paulo": ["Brazil", -23.5505, -46.6333], "Delhi": ["India", 28.6139, 77.209], "Tokyo": ["Japan", 35.6762, 139.6503],
+  };
+  // Frame width in km and black point for each of the six stages.
+  const STAGES = [[25, 0.62], [26, 0.50], [27, 0.38], [28, 0.26], [29, 0.14], [30, 0.03]];
+  const SOURCE_KM = 30;
+  const RAMP = [[0, [7, 11, 21]], [0.35, [112, 72, 30]], [0.7, [230, 180, 108]], [1, [252, 240, 214]]];
+
+  const $ = id => document.getElementById(id);
+  const canvas = $("canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const source = new Image();
+  let view = { km: STAGES[0][0], black: 0.97 };   // starts almost dark, then eyes adjust
+  let used = 0, over = false;
+
+  // Draw the source at a given frame width and black point, coloured through the ramp.
+  function draw() {
+    const size = source.width * view.km / SOURCE_KM, start = (source.width - size) / 2;
+    // When one data pixel covers several screen pixels, blur slightly so light glows instead of showing squares.
+    ctx.filter = `blur(${Math.max(0, canvas.width / size - 1) * 0.9}px)`;
+    ctx.drawImage(source, start, start, size, size, 0, 0, canvas.width, canvas.height);
+    ctx.filter = "none";
+    const image = ctx.getImageData(0, 0, canvas.width, canvas.height), px = image.data;
+    // The source already has lamp colours. Each pixel keeps its hue; only its brightness passes through the dial.
+    const gain = new Float32Array(256);
+    for (let v = 1; v < 256; v++) gain[v] = Math.pow(Math.min(1, Math.max(0, (v / 255 - view.black) / (1 - view.black))), 0.9) * 255 / v;
+    for (let i = 0; i < px.length; i += 4) {
+      const g = gain[Math.max(px[i], px[i + 1], px[i + 2])];
+      px[i] = Math.min(255, 7 + px[i] * g); px[i + 1] = Math.min(255, 11 + px[i + 1] * g); px[i + 2] = Math.min(255, 21 + px[i + 2] * g);
+    }
+    ctx.putImageData(image, 0, 0);
+    const barKm = view.km * 54 / (canvas.clientWidth || 456);
+    $("scale").textContent = barKm < 1 ? `${Math.round(barKm * 10) * 100} m` : `${barKm.toFixed(1)} km`;
+  }
+
+  // Glide to a stage: the frame widens and dimmer light fades in together.
+  let glideId = 0;
+  function glide(stage, ms = 2600) {
+    const from = { ...view }, [km, black] = STAGES[stage], id = ++glideId;
+    if (calm) { view = { km, black }; return draw(); }
+    let began = null;
+    requestAnimationFrame(function step(now) {
+      if (id !== glideId) return;          // a newer glide took over
+      if (began === null) began = now;
+      const t = Math.min(1, Math.max(0, (now - began) / ms));
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      view.km = from.km * Math.pow(km / from.km, e);
+      view.black = from.black + (black - from.black) * e;
+      draw();
+      if (t < 1) requestAnimationFrame(step);
+    });
+  }
+
+  const rad = d => d * Math.PI / 180;
+  function distanceAndBearing([, lat1, lon1], [, lat2, lon2]) {
+    const dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+    const km = 6371 * 2 * Math.asin(Math.sqrt(a));
+    const y = Math.sin(dLon) * Math.cos(rad(lat2));
+    const x = Math.cos(rad(lat1)) * Math.sin(rad(lat2)) - Math.sin(rad(lat1)) * Math.cos(rad(lat2)) * Math.cos(dLon);
+    return { km: Math.round(km), bearing: (Math.atan2(y, x) * 180 / Math.PI + 360) % 360 };
+  }
+  const plain = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(",")[0].trim();
+
+  // Each used guess shows a fuller moon, so the row waxes as you play.
+  function moons() {
+    [...$("moons").children].forEach((moon, i) => {
+      moon.classList.toggle("now", i === used && !over);
+      moon.firstChild.style.clipPath = `inset(0 ${i < used ? 100 - (i + 1) / 6 * 100 : 100}% 0 0)`;
+    });
+  }
+
+  function finish(won) {
+    over = true;
+    moons();
+    glide(5, 3200);
+    $("answer").textContent = `${ANSWER}, ${CITIES[ANSWER][0]}`;
+    $("status").innerHTML = won ? `<strong>Solved in ${used} of 6.</strong>` : "<strong>Out of guesses.</strong> Here is the answer.";
+    const wrong = ["🌑", "🌒", "🌓", "🌔", "🌖", "🌗"].slice(0, won ? used - 1 : used).join("");
+    $("share").textContent = `Nightglow #142 ${won ? used : "X"}/6\n${wrong}${won ? "🌕" : ""}`;
+    $("app").classList.add("done");
+  }
+
+  $("form").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = Object.keys(CITIES).find(c => plain(c) === plain($("input").value));
+    if (!name) { $("status").textContent = "Pick a city from the list."; return; }
+    $("input").value = "";
+    used++;
+    if (name === ANSWER) return finish(true);
+    const { km, bearing } = distanceAndBearing(CITIES[name], CITIES[ANSWER]);
+    const row = document.createElement("li");
+    row.innerHTML = `<span>${name}, ${CITIES[name][0]}</span><span class="km">${km.toLocaleString()} km</span>
+      <svg viewBox="0 0 24 24" aria-label="direction ${Math.round(bearing)} degrees"><path d="M12 20V4M6 10l6-6 6 6"/></svg>`;
+    $("guesses").prepend(row);
+    requestAnimationFrame(() => row.querySelector("svg").style.transform = `rotate(${bearing}deg)`);
+    if (used === 6) return finish(false);
+    $("status").textContent = `Stage ${used + 1} of 6. Dimmer streets are coming into view.`;
+    moons();
+    glide(used);
+  });
+
+  $("again").onclick = () => location.reload();
+
+  // Small depth cue: the image shifts slightly against the glass as the pointer moves.
+  if (!calm) $("app").addEventListener("pointermove", e => {
+    const box = $("app").getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width - 0.5, y = (e.clientY - box.top) / box.height - 0.5;
+    canvas.style.transform = `translate(${-x * 10}px, ${-y * 10}px)`;
+  });
+
+  for (const [name, [country]] of Object.entries(CITIES)) $("cities").insertAdjacentHTML("beforeend", `<option value="${name}, ${country}">`);
+  for (let i = 0; i < 6; i++) $("moons").insertAdjacentHTML("beforeend", '<i class="moon"><b></b></i>');
+  source.onload = () => { moons(); draw(); glide(0, 3200); };
+  source.src = window.NIGHT_SOURCE;
+
+  // Testing aid: index.html#Lyon,Brussels plays those guesses automatically.
+  decodeURIComponent(location.hash.slice(1)).split(",").filter(Boolean).forEach((name, i) =>
+    setTimeout(() => { $("input").value = name; $("form").requestSubmit(); }, 3400 + i * 2800));
+</script>
+</body>
+</html>

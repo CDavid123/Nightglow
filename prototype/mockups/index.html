@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightglow design directions (mockups)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Figtree:wght@400;500;600&family=Red+Hat+Display:wght@400;500;700&family=Red+Hat+Text:wght@400;500&family=Urbanist:wght@400;500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #23262d; color: #d5d8de; font: 15px/1.5 system-ui, sans-serif; padding: 28px; }
+  .wall { display: flex; gap: 36px; justify-content: center; flex-wrap: wrap; }
+  .caption { width: 390px; margin-top: 14px; }
+  .caption b { display: block; font-size: 17px; color: #fff; }
+
+  /* Shared phone frame and parts */
+  .phone { width: 390px; height: 844px; border-radius: 34px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .phone header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; }
+  .tools { display: flex; gap: 14px; align-items: center; }
+  .tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .number { font-variant-numeric: tabular-nums; }
+  .moons { display: flex; gap: 12px; justify-content: center; }
+  .moon { width: 20px; height: 20px; border-radius: 50%; background: var(--moon-dark); }
+  .moon.one { box-shadow: inset 6px 0 0 0 var(--light); }
+  .moon.two { box-shadow: inset 11px 0 0 0 var(--light); }
+  .moon.now { background: none; border: 1.5px solid var(--light); }
+  .guesses { list-style: none; padding: 0; }
+  .guesses li { display: grid; grid-template-columns: 1fr auto 28px; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .guesses .km { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .guesses svg { width: 22px; height: 22px; stroke: var(--light); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .entry { display: flex; gap: 10px; }
+  .entry input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--field); border: 1px solid var(--line); padding: 0 16px; height: 50px; }
+  .entry input::placeholder { color: var(--muted); }
+  .entry button { font: inherit; font-weight: 600; height: 50px; padding: 0 22px; border: 0; background: var(--light); color: var(--on-light); }
+  .stage { color: var(--muted); font-size: 13.5px; }
+
+  /* A. Window seat: full-bleed image, controls in a sheet over it */
+  .a { --light: #e2ac62; --on-light: #1a1206; --muted: #8e98ad; --line: #232b3d; --field: #0d1321; --moon-dark: #262f44;
+       background: #080c16; color: #ebe6da; font-family: Figtree, sans-serif; }
+  .a header { position: absolute; inset: 0 0 auto 0; z-index: 2; background: linear-gradient(#080c16cc, #080c1600); }
+  .a .mark { font: 300 22px Jost, sans-serif; letter-spacing: 0.32em; }
+  .a .pic { width: 100%; height: 430px; object-fit: cover; display: block; }
+  .a .sheet { flex: 1; margin-top: -28px; background: #0b101c; border-radius: 22px 22px 0 0; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+  .a .stage { text-align: center; }
+  .a .entry { margin-top: auto; }
+  .a .entry input, .a .entry button { border-radius: 12px; }
+
+  /* B. Cupola: the image seen through a round window, moons on its rim */
+  .b { --light: #e6cf9f; --on-light: #17182c; --muted: #9a9cb8; --line: #2b2e4d; --field: #181a36; --moon-dark: #33365a;
+       background: #12142a; color: #eeeae0; font-family: "Red Hat Text", sans-serif; }
+  .b .mark { font: 700 21px "Red Hat Display", sans-serif; letter-spacing: 0.01em; }
+  .b .port { width: 338px; height: 338px; margin: 6px auto 0; border-radius: 50%; padding: 9px; border: 1px solid #3a3d66; }
+  .b .port img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .b .stage { text-align: center; margin: 14px 0 12px; }
+  .b .body { flex: 1; padding: 16px 24px 22px; display: flex; flex-direction: column; }
+  .b .entry { margin-top: auto; }
+  .b .entry input, .b .entry button { border-radius: 25px; }
+
+  /* C. Atlas plate: framed square image with a caption line, copper light on slate */
+  .c { --light: #e8a076; --on-light: #1d1410; --muted: #94a0b5; --line: #2e3950; --field: #151c2b; --moon-dark: #34405a;
+       background: #1a2233; color: #f0ebe3; font-family: "Public Sans", sans-serif; }
+  .c .mark { font: 600 24px Urbanist, sans-serif; letter-spacing: -0.01em; }
+  .c .plate { margin: 4px 20px 0; }
+  .c .plate img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 4px; }
+  .c .under { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 4px; }
+  .c .moons { gap: 9px; }
+  .c .moon { width: 17px; height: 17px; }
+  .c .body { flex: 1; padding: 4px 20px 20px; display: flex; flex-direction: column; }
+  .c .entry { margin-top: auto; }
+  .c .entry input, .c .entry button { border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wall">
+
+  <div>
+    <div class="phone a">
+      <header>
+        <span class="mark">nightglow</span>
+        <span class="tools"><span class="number">No. 142</span>
+          <svg viewBox="0 0 24 24" aria-label="Stats"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
+          <svg viewBox="0 0 24 24" aria-label="How to play"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9M12 17v.2"/></svg></span>
+      </header>
+      <img class="pic" src="img/a.jpg" alt="City lights at night, stage 3">
+      <div class="sheet">
+        <div class="moons"><i class="moon one"></i><i class="moon two"></i><i class="moon now"></i><i class="moon"></i><i class="moon"></i><i class="moon"></i></div>
+        <p class="stage">Stage 3 of 6. The frame is 170 km across.</p>
+        <ul class="guesses">
+          <li><span>Lyon, France</span><span class="km">392 km</span><svg viewBox="0 0 24 24" aria-label="north-west"><path d="M18 18L6 6M6 15V6h9"/></svg></li>
+          <li><span>Brussels, Belgium</span><span class="km">264 km</span><svg viewBox="0 0 24 24" aria-label="south-west"><path d="M18 6L6 18M6 9v9h9"/></svg></li>
+        </ul>
+        <div class="entry"><input placeholder="Type a city" aria-label="Your guess"><button>Guess</button></div>
+      </div>
+    </div>
+    <div class="caption"><b>A. Window seat</b>The image fills the top of the screen edge to edge. Honey-amber light on blue-black, thin wide-spaced wordmark.</div>
+  </div>
+
+  <div>
+    <div class="phone b">
+      <header>
+        <span class="mark">Nightglow</span>
+        <span class="tools"><span class="number">No. 142</span>
+          <svg viewBox="0 0 24 24" aria-label="Stats"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
+          <svg viewBox="0 0 24 24" aria-label="How to play"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9M12 17v.2"/></svg></span>
+      </header>
+      <div class="port"><img src="img/b.jpg" alt="City lights at night, stage 3"></div>
+      <div class="body">
+        <p class="stage">Stage 3 of 6. The view is 170 km across.</p>
+        <div class="moons"><i class="moon one"></i><i class="moon two"></i><i class="moon now"></i><i class="moon"></i><i class="moon"></i><i class="moon"></i></div>
+        <ul class="guesses" style="margin-top:10px">
+          <li><span>Lyon, France</span><span class="km">392 km</span><svg viewBox="0 0 24 24" aria-label="north-west"><path d="M18 18L6 6M6 15V6h9"/></svg></li>
+          <li><span>Brussels, Belgium</span><span class="km">264 km</span><svg viewBox="0 0 24 24" aria-label="south-west"><path d="M18 6L6 18M6 9v9h9"/></svg></li>
+        </ul>
+        <div class="entry"><input placeholder="Type a city" aria-label="Your guess"><button>Guess</button></div>
+      </div>
+    </div>
+    <div class="caption"><b>B. Cupola</b>The city is seen through a round window, like the space station's. Pale champagne light on indigo, the least yellow of the three.</div>
+  </div>
+
+  <div>
+    <div class="phone c">
+      <header>
+        <span class="mark">Nightglow</span>
+        <span class="tools"><span class="number">No. 142</span>
+          <svg viewBox="0 0 24 24" aria-label="Stats"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
+          <svg viewBox="0 0 24 24" aria-label="How to play"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9M12 17v.2"/></svg></span>
+      </header>
+      <div class="plate">
+        <img src="img/c.jpg" alt="City lights at night, stage 3">
+        <div class="under"><span class="stage">Stage 3 of 6, 170 km across</span>
+          <div class="moons"><i class="moon one"></i><i class="moon two"></i><i class="moon now"></i><i class="moon"></i><i class="moon"></i><i class="moon"></i></div></div>
+      </div>
+      <div class="body">
+        <ul class="guesses">
+          <li><span>Lyon, France</span><span class="km">392 km</span><svg viewBox="0 0 24 24" aria-label="north-west"><path d="M18 18L6 6M6 15V6h9"/></svg></li>
+          <li><span>Brussels, Belgium</span><span class="km">264 km</span><svg viewBox="0 0 24 24" aria-label="south-west"><path d="M18 6L6 18M6 9v9h9"/></svg></li>
+        </ul>
+        <div class="entry"><input placeholder="Type a city" aria-label="Your guess"><button>Guess</button></div>
+      </div>
+    </div>
+    <div class="caption"><b>C. Atlas plate</b>A framed square image with its caption underneath, like a plate in an atlas. Copper light on lighter slate blue, squarer corners.</div>
+  </div>
+
+</div>
+</body>
+</html>
