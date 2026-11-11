@@ -2,6 +2,10 @@
 
 Status words as in `00-questions-and-findings.md`. Design is the priority of this project (David, 2026-11-11). Nothing here is built into the real app before David has seen it as a prototype.
 
+## Astryx (open)
+
+David installed the Astryx design system on 2026-11-11 and is comparing its seven themes in `prototype/astryx-preview/`. No theme is picked. How Astryx fits with the custom look below is not settled; the options and the measured size are in `03-technical-plan.md`. Until David decides, the tokens and components below describe the hand-built prototype he approved, not an Astryx theme.
+
 ## Where the direction comes from
 
 - **The subject.** A city seen from orbit at night: warm lamps, black water, and the thin green band of airglow at the edge of the atmosphere. Nightglow is the scientific name for that band.

@@ -1,0 +1,21 @@
+{
+  "name": "nightglow",
+  "version": "1.0.0",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "preview:astryx": "vite --config prototype/astryx-preview/vite.config.mjs"
+  },
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.13",
+    "@astryxdesign/core": "^0.7.13",
+    "@astryxdesign/theme-neutral": "^0.7.13",
+    "@stylexjs/stylex": "^0.19.1"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}
