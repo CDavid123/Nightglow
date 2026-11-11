@@ -1,0 +1,85 @@
+// Cities a player can guess. This short hand-written list is enough for the
+// playable core; the full list will be generated from GeoNames by the pipeline.
+
+import type {City} from '../lib/cities';
+
+const city = (
+  id: string, name: string, country: string, lat: number, lon: number, alternateNames?: string[],
+): City => ({id, name, country, lat, lon, ...(alternateNames ? {alternateNames} : {})});
+
+export const CITIES: City[] = [
+  city('amsterdam', 'Amsterdam', 'Netherlands', 52.3676, 4.9041),
+  city('athens', 'Athens', 'Greece', 37.9838, 23.7275, ['Athina']),
+  city('bangkok', 'Bangkok', 'Thailand', 13.7563, 100.5018, ['Krung Thep']),
+  city('barcelona', 'Barcelona', 'Spain', 41.3874, 2.1686),
+  city('beijing', 'Beijing', 'China', 39.9042, 116.4074, ['Peking']),
+  city('berlin', 'Berlin', 'Germany', 52.52, 13.405),
+  city('bogota', 'Bogotá', 'Colombia', 4.711, -74.0721),
+  city('brussels', 'Brussels', 'Belgium', 50.8503, 4.3517, ['Bruxelles', 'Brussel']),
+  city('bucharest', 'Bucharest', 'Romania', 44.4268, 26.1025, ['București']),
+  city('budapest', 'Budapest', 'Hungary', 47.4979, 19.0402),
+  city('buenos-aires', 'Buenos Aires', 'Argentina', -34.6037, -58.3816),
+  city('cairo', 'Cairo', 'Egypt', 30.0444, 31.2357, ['Al Qahirah']),
+  city('cape-town', 'Cape Town', 'South Africa', -33.9249, 18.4241),
+  city('chicago', 'Chicago', 'United States', 41.8781, -87.6298),
+  city('copenhagen', 'Copenhagen', 'Denmark', 55.6761, 12.5683, ['København']),
+  city('delhi', 'Delhi', 'India', 28.6139, 77.209, ['New Delhi']),
+  city('dubai', 'Dubai', 'United Arab Emirates', 25.2048, 55.2708),
+  city('dublin', 'Dublin', 'Ireland', 53.3498, -6.2603),
+  city('hamburg', 'Hamburg', 'Germany', 53.5511, 9.9937),
+  city('helsinki', 'Helsinki', 'Finland', 60.1699, 24.9384),
+  city('hong-kong', 'Hong Kong', 'China', 22.3193, 114.1694),
+  city('houston', 'Houston', 'United States', 29.7604, -95.3698),
+  city('istanbul', 'Istanbul', 'Turkey', 41.0082, 28.9784, ['İstanbul']),
+  city('jakarta', 'Jakarta', 'Indonesia', -6.2088, 106.8456),
+  city('johannesburg', 'Johannesburg', 'South Africa', -26.2041, 28.0473),
+  city('kyiv', 'Kyiv', 'Ukraine', 50.4501, 30.5234, ['Kiev']),
+  city('lagos', 'Lagos', 'Nigeria', 6.5244, 3.3792),
+  city('lima', 'Lima', 'Peru', -12.0464, -77.0428),
+  city('lisbon', 'Lisbon', 'Portugal', 38.7223, -9.1393, ['Lisboa']),
+  city('london', 'London', 'United Kingdom', 51.5074, -0.1278),
+  city('los-angeles', 'Los Angeles', 'United States', 34.0522, -118.2437),
+  city('lyon', 'Lyon', 'France', 45.764, 4.8357),
+  city('madrid', 'Madrid', 'Spain', 40.4168, -3.7038),
+  city('manchester', 'Manchester', 'United Kingdom', 53.4808, -2.2426),
+  city('marseille', 'Marseille', 'France', 43.2965, 5.3698),
+  city('melbourne', 'Melbourne', 'Australia', -37.8136, 144.9631),
+  city('mexico-city', 'Mexico City', 'Mexico', 19.4326, -99.1332, ['Ciudad de México']),
+  city('miami', 'Miami', 'United States', 25.7617, -80.1918),
+  city('milan', 'Milan', 'Italy', 45.4642, 9.19, ['Milano']),
+  city('moscow', 'Moscow', 'Russia', 55.7558, 37.6173, ['Moskva']),
+  city('mumbai', 'Mumbai', 'India', 19.076, 72.8777, ['Bombay']),
+  city('munich', 'Munich', 'Germany', 48.1351, 11.582, ['München']),
+  city('nairobi', 'Nairobi', 'Kenya', -1.2921, 36.8219),
+  city('new-york', 'New York', 'United States', 40.7128, -74.006),
+  city('osaka', 'Osaka', 'Japan', 34.6937, 135.5023),
+  city('oslo', 'Oslo', 'Norway', 59.9139, 10.7522),
+  city('paris', 'Paris', 'France', 48.8566, 2.3522),
+  city('prague', 'Prague', 'Czechia', 50.0755, 14.4378, ['Praha']),
+  city('rio-de-janeiro', 'Rio de Janeiro', 'Brazil', -22.9068, -43.1729),
+  city('rome', 'Rome', 'Italy', 41.9028, 12.4964, ['Roma']),
+  city('saint-petersburg', 'Saint Petersburg', 'Russia', 59.9311, 30.3609, ['St Petersburg']),
+  city('san-francisco', 'San Francisco', 'United States', 37.7749, -122.4194),
+  city('santiago', 'Santiago', 'Chile', -33.4489, -70.6693),
+  city('sao-paulo', 'São Paulo', 'Brazil', -23.5505, -46.6333),
+  city('seoul', 'Seoul', 'South Korea', 37.5665, 126.978),
+  city('shanghai', 'Shanghai', 'China', 31.2304, 121.4737),
+  city('singapore', 'Singapore', 'Singapore', 1.3521, 103.8198),
+  city('sofia', 'Sofia', 'Bulgaria', 42.6977, 23.3219),
+  city('stockholm', 'Stockholm', 'Sweden', 59.3293, 18.0686),
+  city('sydney', 'Sydney', 'Australia', -33.8688, 151.2093),
+  city('tokyo', 'Tokyo', 'Japan', 35.6762, 139.6503),
+  city('toronto', 'Toronto', 'Canada', 43.6532, -79.3832),
+  city('vienna', 'Vienna', 'Austria', 48.2082, 16.3738, ['Wien']),
+  city('warsaw', 'Warsaw', 'Poland', 52.2297, 21.0122, ['Warszawa']),
+  city('washington', 'Washington', 'United States', 38.9072, -77.0369, ['Washington DC']),
+  city('zurich', 'Zurich', 'Switzerland', 47.3769, 8.5417, ['Zürich']),
+];
+
+const BY_ID = new Map(CITIES.map(entry => [entry.id, entry]));
+
+export function cityById(id: string): City {
+  const found = BY_ID.get(id);
+  if (!found) throw new Error(`Unknown city id: ${id}`);
+  return found;
+}
