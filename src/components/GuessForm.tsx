@@ -6,6 +6,7 @@
 import {useMemo, useState, type FormEvent, type KeyboardEvent} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {HStack} from '@astryxdesign/core/HStack';
+import {VStack} from '@astryxdesign/core/VStack';
 import {StackItem} from '@astryxdesign/core/Stack';
 import {Typeahead} from '@astryxdesign/core/Typeahead';
 import type {SearchSource} from '@astryxdesign/core/Typeahead';
@@ -16,9 +17,12 @@ type GuessFormProps = {
   /** Ids already guessed; they are left out of the suggestions. */
   guessedIds: string[];
   onGuess: (cityId: string) => void;
+  /** True in the narrow side column: the button goes under the box instead of beside it. */
+  isStacked?: boolean;
 };
 
-export function GuessForm({cities, guessedIds, onGuess}: GuessFormProps) {
+export function GuessForm({cities, guessedIds, onGuess, isStacked}: GuessFormProps) {
+  const Stack = isStacked ? VStack : HStack;
   const [query, setQuery] = useState('');
   const [problem, setProblem] = useState<string>();
 
@@ -55,10 +59,9 @@ export function GuessForm({cities, guessedIds, onGuess}: GuessFormProps) {
   };
 
   return (
-    <HStack
+    <Stack
       as="form"
       gap={2}
-      vAlign="start"
       onKeyDownCapture={onKeyDownCapture}
       onSubmit={(event: FormEvent) => {
         event.preventDefault();
@@ -88,8 +91,8 @@ export function GuessForm({cities, guessedIds, onGuess}: GuessFormProps) {
         />
       </StackItem>
       <StackItem>
-        <Button label="Guess" type="submit" variant="primary" size="lg" />
+        <Button label="Guess" type="submit" variant="primary" size="lg" width={isStacked ? '100%' : undefined} />
       </StackItem>
-    </HStack>
+    </Stack>
   );
 }

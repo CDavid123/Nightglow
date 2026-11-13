@@ -1,3 +1,4 @@
-/* Fonts the Nightglow theme names. Loaded from Google Fonts for now;
-   they will be self-hosted before launch so no visitor data goes to Google. */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap');
+/* The font the Nightglow theme names. Loaded from Google Fonts for now;
+   it will be self-hosted before launch so no visitor data goes to Google.
+   Geist: SIL Open Font License 1.1, https://github.com/vercel/geist-font */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap');

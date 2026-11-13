@@ -2,19 +2,28 @@
 // connects the rules to the screen and to saved progress.
 //
 // Layout contract:
-//   900px and wider: square image filling the height | panel taking the rest
-//   narrower:        image, then the panel under it; the page scrolls
-// The switch is the useMediaQuery call below.
+//   wide windows (WIDE below): question and guess box | city picture | six guesses
+//   anything narrower:         picture, question, guesses in one scrolling
+//                              column, with the guess box fixed at the bottom
+// Before Play is pressed, the title screen fills the window instead.
 
 import {useEffect, useMemo, useState} from 'react';
+import {flushSync} from 'react-dom';
+import {Heading} from '@astryxdesign/core/Heading';
+import {HStack} from '@astryxdesign/core/HStack';
 import {useMediaQuery} from '@astryxdesign/core/hooks';
-import {Layout, LayoutContent, LayoutPanel} from '@astryxdesign/core/Layout';
+import {Layout, LayoutContent, LayoutFooter, LayoutPanel} from '@astryxdesign/core/Layout';
 import {VStack} from '@astryxdesign/core/VStack';
 import {Dial} from './components/Dial';
-import {Panel} from './components/Panel';
+import {AskColumn} from './components/AskColumn';
+import {Credits} from './components/Credits';
+import {GuessForm} from './components/GuessForm';
+import {GuessSlots} from './components/GuessSlots';
+import {Title} from './components/Title';
+import {Toolbar} from './components/Toolbar';
 import {HowToPlay} from './components/HowToPlay';
 import {InfoDialog, type InfoPage} from './components/InfoDialog';
-import type {ImageView} from './components/Result';
+import {Result, type ImageView} from './components/Result';
 import {SettingsDialog} from './components/SettingsDialog';
 import {StatsDialog} from './components/StatsDialog';
 import {CITIES, cityById, loadWorldCities} from './data/cities';
@@ -24,15 +33,17 @@ import {makeGuess, newGame, stageOf, type Game} from './lib/game';
 import {computeStats} from './lib/stats';
 import {browserStore, load, save, type Settings} from './lib/storage';
 
-// The image is a square as tall as the window; the panel takes the rest,
-// and never less than 460px.
+// The three-column layout needs a window clearly wider than it is tall.
+// The same condition is written in src/styles/game.css; keep the two in step.
+const WIDE = '(min-width: 1100px) and (min-aspect-ratio: 4/3)';
+// Each side column: half of what the square picture leaves free, within limits.
+const SIDE_WIDTH = 'clamp(300px, calc((100vw - 100dvh) / 2), 480px)';
 // The brightness slider's range as black points: everything lit, and almost nothing.
 const BRIGHTEST = 0.03;
 const DIMMEST = 0.8;
 // Testing only, never in the built site: `npm run dev` with ?n=3 in the address
 // plays puzzle 3, so cities can be played one after another.
 const TEST_NUMBER = import.meta.env.DEV ? Number(new URLSearchParams(window.location.search).get('n')) || undefined : undefined;
-const PANEL_WIDTH = 'max(460px, calc(100vw - 100dvh))';
 
 export function App() {
   // Today's puzzle is fixed when the page opens. A game in progress at
@@ -58,7 +69,7 @@ export function App() {
       .then(world => setCities([...CITIES, ...world]))
       .catch(() => undefined);
   }, []);
-  const isWide = useMediaQuery('(min-width: 900px)');
+  const isWide = useMediaQuery(WIDE);
 
   // Save after every change, so a reload or a closed tab loses nothing.
   useEffect(() => {
@@ -92,55 +103,112 @@ export function App() {
       isMapShown={isFinished && view === 'map'}
     />
   );
-  const panel = (
-    <Panel
-      number={number}
-      puzzle={puzzle}
-      answer={answer}
-      game={game}
-      cities={cities}
-      hasStarted={hasStarted}
-      isSaved={isSaved}
-      units={settings.units}
-      brightness={brightness}
-      view={view}
-      onBrightness={setBrightness}
-      onView={setView}
-      onStart={() => setHasStarted(true)}
-      onNextCity={import.meta.env.DEV ? () => window.location.assign(`?n=${number + 1}`) : undefined}
-      onShowHelp={() => setDialog('help')}
-      onShowInfo={setDialog}
-      onShowSettings={() => setDialog('settings')}
-      onGuess={guess}
-      onShowStats={() => setDialog('stats')}
-    />
+  const toolbar = <Toolbar number={number} onShowHelp={() => setDialog('help')} onShowStats={() => setDialog('stats')} onShowSettings={() => setDialog('settings')} />;
+  const credits = <Credits isSaved={isSaved} onShowInfo={setDialog} />;
+  const wordmark = (
+    <Heading level={1} className="ng-wordmark">
+      Nightglow
+    </Heading>
   );
+  // Under the question: the guess box while playing, the result afterwards.
+  const answerArea = (isStacked: boolean) =>
+    isFinished ? (
+      <Result
+        number={number}
+        game={game}
+        answer={answer}
+        puzzle={puzzle}
+        brightness={brightness}
+        onBrightness={setBrightness}
+        view={view}
+        onView={setView}
+        onShowStats={() => setDialog('stats')}
+        onNextCity={import.meta.env.DEV ? () => window.location.assign(`?n=${number + 1}`) : undefined}
+      />
+    ) : (
+      <GuessForm key={game.guesses.length} cities={cities} guessedIds={game.guesses} onGuess={guess} isStacked={isStacked} />
+    );
+  const slots = <GuessSlots guesses={game.guesses.map(id => cities.find(city => city.id === id))} answer={answer} units={settings.units} hasEmptySlots={!isFinished} />;
+
+  // Pressing Play: the giant name shrinks into the corner while the game
+  // appears. The browser animates between the two screens by itself; where it
+  // cannot, or when motion is off, the game simply appears.
+  const start = () => {
+    const show = () => setHasStarted(true);
+    if (settings.reducedMotion || !('startViewTransition' in document)) show();
+    else document.startViewTransition(() => flushSync(show));
+  };
+
+  let page;
+  if (!hasStarted) {
+    page = (
+      <Layout
+        content={
+          <LayoutContent padding={0} isScrollable={!isWide} role="main">
+            <Title dial={dial} toolbar={toolbar} credits={credits} onStart={start} onShowHelp={() => setDialog('help')} />
+          </LayoutContent>
+        }
+      />
+    );
+  } else if (isWide) {
+    page = (
+      <Layout
+        start={
+          <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guess">
+            <VStack className="ng-side" minHeight="100%" gap={6}>
+              {wordmark}
+              <VStack className="ng-middle">
+                <AskColumn game={game}>{answerArea(true)}</AskColumn>
+              </VStack>
+              {credits}
+            </VStack>
+          </LayoutPanel>
+        }
+        content={
+          <LayoutContent padding={0} isScrollable={false} role="main">
+            <VStack className="ng-stage" height="100%" hAlign="center" vAlign="center">
+              {dial}
+            </VStack>
+          </LayoutContent>
+        }
+        end={
+          <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guesses">
+            <VStack className="ng-side" minHeight="100%" gap={6}>
+              <HStack hAlign="end">{toolbar}</HStack>
+              <VStack className="ng-middle">{slots}</VStack>
+            </VStack>
+          </LayoutPanel>
+        }
+      />
+    );
+  } else {
+    page = (
+      <Layout
+        content={
+          <LayoutContent padding={0} role="main">
+            <VStack className="ng-picture">
+              <HStack className="ng-top" hAlign="between" vAlign="center">
+                {wordmark}
+                {toolbar}
+              </HStack>
+              {dial}
+            </VStack>
+            <VStack className="ng-below" gap={8}>
+              <AskColumn game={game}>{isFinished && answerArea(false)}</AskColumn>
+              {slots}
+              {credits}
+            </VStack>
+          </LayoutContent>
+        }
+        // While playing, the guess box stays at the bottom of the screen, in reach of a thumb.
+        footer={!isFinished && <LayoutFooter>{answerArea(false)}</LayoutFooter>}
+      />
+    );
+  }
 
   return (
     <>
-      <Layout
-        content={
-          isWide ? (
-            <LayoutContent padding={0} isScrollable={false} role="main">
-              <VStack className="ng-stage" height="100%" hAlign="start" vAlign="center">
-                {dial}
-              </VStack>
-            </LayoutContent>
-          ) : (
-            <LayoutContent padding={0} role="main">
-              {dial}
-              <VStack className="ng-sheet">{panel}</VStack>
-            </LayoutContent>
-          )
-        }
-        end={
-          isWide ? (
-            <LayoutPanel width={PANEL_WIDTH} padding={0} label="Your game">
-              {panel}
-            </LayoutPanel>
-          ) : undefined
-        }
-      />
+      {page}
 
       {/* Only read the saved games when the dialog is opened. */}
       {dialog === 'stats' && (

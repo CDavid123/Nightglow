@@ -1,0 +1,49 @@
+// The title screen: the game's name in letters as wide as the window, over
+// the city with almost all of its lights still off.
+
+import type {CSSProperties, ReactNode} from 'react';
+import {Button} from '@astryxdesign/core/Button';
+import {Heading} from '@astryxdesign/core/Heading';
+import {HStack} from '@astryxdesign/core/HStack';
+import {Text} from '@astryxdesign/core/Text';
+import {VStack} from '@astryxdesign/core/VStack';
+
+type TitleProps = {
+  /** The city picture, the toolbar and the small print are built by App and placed here. */
+  dial: ReactNode;
+  toolbar: ReactNode;
+  credits: ReactNode;
+  onStart: () => void;
+  onShowHelp: () => void;
+};
+
+export function Title({dial, toolbar, credits, onStart, onShowHelp}: TitleProps) {
+  return (
+    <VStack className="ng-title" minHeight="100%">
+      <HStack className="ng-top" hAlign="end">
+        {toolbar}
+      </HStack>
+      <VStack className="ng-stage" hAlign="center" vAlign="center">
+        {dial}
+      </VStack>
+      <VStack className="ng-title-body" gap={6}>
+        {/* --chars tells the stylesheet how many letters must fit across the window. */}
+        <VStack className="ng-giant" style={{'--chars': 9} as CSSProperties}>
+          <Heading level={1} className="ng-giant-text">
+            Nightglow
+          </Heading>
+        </VStack>
+        <HStack className="ng-title-row" gap={6} hAlign="between" vAlign="end" wrap="wrap">
+          <Text type="large" className="ng-title-line">
+            Name the city from its street lights. You get six guesses, and every wrong one turns the lights up.
+          </Text>
+          <HStack gap={2}>
+            <Button label="Play today's city" variant="primary" size="lg" onClick={onStart} />
+            <Button label="How to play" variant="ghost" size="lg" onClick={onShowHelp} />
+          </HStack>
+        </HStack>
+        {credits}
+      </VStack>
+    </VStack>
+  );
+}

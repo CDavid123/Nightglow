@@ -42,8 +42,6 @@ const WAITING: View = {frame: STAGES[0]!.frame, blackPoint: 0.86};
 /** How many lamps twinkle at once, and how often they are redrawn. */
 const SHIMMER_LAMPS = 140;
 const SHIMMER_INTERVAL_MS = 80;
-/** Night colour (the theme's page background) as red, green, blue. */
-const NIGHT = [7, 11, 21] as const;
 
 const prefersReducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,9 +68,9 @@ function draw(canvas: HTMLCanvasElement, image: HTMLImageElement, view: View, is
     const scale = gain[brightest]!;
     // Strong contrast drops the lamp colours: every light is white.
     if (isStrongContrast) r = g = b = brightest;
-    pixels[i] = Math.min(255, NIGHT[0] + r * scale);
-    pixels[i + 1] = Math.min(255, NIGHT[1] + g * scale);
-    pixels[i + 2] = Math.min(255, NIGHT[2] + b * scale);
+    pixels[i] = Math.min(255, r * scale);
+    pixels[i + 1] = Math.min(255, g * scale);
+    pixels[i + 2] = Math.min(255, b * scale);
   }
   context.putImageData(frame, 0, 0);
 }

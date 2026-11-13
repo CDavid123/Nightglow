@@ -111,22 +111,22 @@
     --_scaled-font-size-5xl: calc(3rem * var(--_dynamic-type-large-title, 1));
     --font-size-5xl: var(--_scaled-font-size-5xl);
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: var(--font-weight-semibold);
+    --text-heading-1-weight: var(--font-weight-bold);
     --text-heading-1-leading: 1.4286;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: var(--font-weight-semibold);
+    --text-heading-2-weight: var(--font-weight-bold);
     --text-heading-2-leading: 1.3913;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: var(--font-weight-semibold);
+    --text-heading-3-weight: var(--font-weight-bold);
     --text-heading-3-leading: 1.4737;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: var(--font-weight-semibold);
+    --text-heading-4-weight: var(--font-weight-bold);
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: var(--font-weight-semibold);
+    --text-heading-5-weight: var(--font-weight-bold);
     --text-heading-5-leading: 1.5385;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: var(--font-weight-semibold);
+    --text-heading-6-weight: var(--font-weight-bold);
     --text-heading-6-leading: 1.4545;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);
@@ -171,8 +171,8 @@
     --_astryx-pre-tempo-duration-slow: 700ms;
     --_astryx-pre-tempo-duration-slow-max: 935ms;
     --_astryx-motion-tempo: 1;
-    --font-family-body: Figtree, system-ui, -apple-system, sans-serif;
-    --font-family-heading: "Bricolage Grotesque", Figtree, system-ui, sans-serif;
+    --font-family-body: Geist, system-ui, -apple-system, sans-serif;
+    --font-family-heading: Geist, system-ui, -apple-system, sans-serif;
     --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --color-syntax-keyword: light-dark(#6b187c, #efa8ff);
     --color-syntax-string: light-dark(#0b5615, #a4d6a3);
@@ -193,24 +193,24 @@
     --color-syntax-diff-header: transparent;
     --color-syntax-added-marker: var(--color-syntax-punctuation);
     --color-syntax-removed-marker: var(--color-syntax-punctuation);
-    --color-background-surface: #0d1321;
-    --color-background-body: #070b15;
-    --color-background-card: #0d1321;
-    --color-background-popover: #121a2c;
-    --color-background-muted: #161e31;
-    --color-accent: #e6b46c;
-    --color-accent-muted: #e6b46c29;
+    --color-background-surface: #121214;
+    --color-background-body: #000000;
+    --color-background-card: #121214;
+    --color-background-popover: #19191c;
+    --color-background-muted: #1c1c20;
+    --color-accent: #a8d4ff;
+    --color-accent-muted: #a8d4ff29;
     --color-neutral: light-dark(#0000000F, #ffffff1A);
     --color-overlay: light-dark(#00000080, #000000CC);
     --color-overlay-hover: light-dark(#0000000D, #ffffff0D);
     --color-overlay-pressed: light-dark(#0000001A, #ffffff1A);
-    --color-text-primary: #ece7dc;
-    --color-text-secondary: #93a0b8;
-    --color-text-disabled: #5b6680;
-    --color-text-accent: #e6b46c;
+    --color-text-primary: #f4f4f5;
+    --color-text-secondary: #8f8f99;
+    --color-text-disabled: #5c5c66;
+    --color-text-accent: #a8d4ff;
     --color-on-dark: #ffffff;
     --color-on-light: #111111;
-    --color-on-accent: #1b1306;
+    --color-on-accent: #04121f;
     --color-on-success: light-dark(#ffffff, #111111);
     --color-on-error: light-dark(#ffffff, #111111);
     --color-on-warning: #111111;
@@ -225,18 +225,18 @@
     --color-on-success-muted: light-dark(#00490b, #90ca90);
     --color-on-warning-muted: light-dark(#4b3900, #eec448);
     --color-on-error-muted: light-dark(#76000c, #ffaea7);
-    --color-icon-accent: #e6b46c;
-    --color-icon-primary: #ece7dc;
-    --color-icon-secondary: #93a0b8;
-    --color-icon-disabled: #5b6680;
+    --color-icon-accent: #a8d4ff;
+    --color-icon-primary: #f4f4f5;
+    --color-icon-secondary: #8f8f99;
+    --color-icon-disabled: #5c5c66;
     --color-success: light-dark(#198100, #64af4c);
     --color-warning: #ffce2f;
     --color-error: light-dark(#c9303a, #ff705d);
     --color-success-muted: light-dark(#bce0bb, #90ca903D);
     --color-error-muted: light-dark(#ffc4be, #ff98903D);
     --color-warning-muted: light-dark(#fae19e, #e2b6233D);
-    --color-border: #ffffff17;
-    --color-border-emphasized: #5d6a85;
+    --color-border: #2a2a2e;
+    --color-border-emphasized: #55555e;
     --color-skeleton: light-dark(#f1f1f1, #525252);
     --color-shadow: light-dark(#0000001A, #0000004D);
     --color-tint-hover: light-dark(#000000, #ffffff);
@@ -295,7 +295,7 @@
     --shadow-inset-warning: inset 0px 0px 0px 2px #f8d36a4D;
     --shadow-inset-error: inset 0px 0px 0px 2px #de47454D;
     --radius-chat: 42px;
-    --focus-outline-color: #6fd3b0;
+    --focus-outline-color: #a8d4ff;
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -306,9 +306,6 @@
     --color-border-error: var(--color-text-error);
     --duration-exit: var(--duration-fast);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
-    --nightglow-airglow: #6fd3b0;
-    --nightglow-moon-dark: #242d43;
-    --nightglow-glass: #0d132194;
   }
 
   :scope {
@@ -445,13 +442,14 @@
   }
 
   .astryx-button {
-    border-radius: 14px;
-    --_button-radius: 14px;
+    border-radius: 999px;
+    --_button-radius: 999px;
   }
 
   .astryx-button[data-size="lg"] {
     min-height: 56px;
-    padding-inline: 24px;
+    padding-inline: 28px;
+    font-weight: 600;
   }
 
   .astryx-badge[data-variant="neutral"] {
@@ -543,9 +541,7 @@
   }
 
   .astryx-card {
-    border-radius: 14px;
     --astryx-card-padding: var(--spacing-3);
-    --_card-radius: 14px;
   }
 
   .astryx-section {
@@ -554,7 +550,7 @@
 
   .astryx-typeahead[data-size="lg"] {
     min-height: 56px;
-    border-radius: 14px;
+    border-radius: 28px;
     font-size: 1.0625rem;
   }
 
@@ -643,22 +639,22 @@
     --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));
     --font-size-5xl: var(--_scaled-font-size-5xl);
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: var(--font-weight-semibold);
+    --text-heading-1-weight: var(--font-weight-bold);
     --text-heading-1-leading: 1.3846;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: var(--font-weight-semibold);
+    --text-heading-2-weight: var(--font-weight-bold);
     --text-heading-2-leading: 1.4545;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: var(--font-weight-semibold);
+    --text-heading-3-weight: var(--font-weight-bold);
     --text-heading-3-leading: 1.4737;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: var(--font-weight-semibold);
+    --text-heading-4-weight: var(--font-weight-bold);
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: var(--font-weight-semibold);
+    --text-heading-5-weight: var(--font-weight-bold);
     --text-heading-5-leading: 1.4286;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: var(--font-weight-semibold);
+    --text-heading-6-weight: var(--font-weight-bold);
     --text-heading-6-leading: 1.6667;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);
@@ -684,8 +680,8 @@
     --text-display-3-size: var(--font-size-3xl);
     --text-display-3-weight: var(--font-weight-normal);
     --text-display-3-leading: 1.4667;
-    --font-family-body: Figtree, system-ui, -apple-system, sans-serif;
-    --font-family-heading: "Bricolage Grotesque", Figtree, system-ui, sans-serif;
+    --font-family-body: Geist, system-ui, -apple-system, sans-serif;
+    --font-family-heading: Geist, system-ui, -apple-system, sans-serif;
     --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
   }
