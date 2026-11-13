@@ -111,7 +111,15 @@ With the device's reduced-motion preference or the **Reduce motion** setting, al
 
 ## Accessibility notes
 
-See `03-technical-plan.md`. Design-specific points: focus rings are ice blue; touch targets should be at least 44px (unverified); the status line states the stage in words; direction is an arrow plus words. A full accessibility pass has not been done yet (open).
+See `03-technical-plan.md`. Checked on 2026-11-13 by playing whole games with the keyboard only in Chromium and reading the accessibility tree:
+
+- Every control can be reached with Tab and shows an ice-blue focus ring. Dialogs keep focus inside and return it on Escape.
+- After each guess a hidden live region says the result ("Lyon is 391 km away. The answer is to the north-west."), from `src/lib/announce.ts`. At the end it names the city, and focus moves to the headline.
+- The stage is stated in words; direction is an arrow plus words; an unknown city name is announced as an error.
+- No sideways scrolling at 320px wide.
+- Smallest touch targets: toolbar buttons 32px; the About, Privacy and Terms links are 20px tall; the Lights/Map switch is 24px tall. These meet the WCAG 2.2 AA minimum (24px, or smaller with enough space around) but not the 44px comfort size.
+
+Not checked: a real screen reader (NVDA, VoiceOver, TalkBack), and 200% text zoom (open).
 
 ## Not doing
 

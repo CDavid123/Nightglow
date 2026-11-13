@@ -29,6 +29,7 @@ import {Result} from './components/Result';
 import {SettingsDialog} from './components/SettingsDialog';
 import {StatsDialog} from './components/StatsDialog';
 import {CITIES, cityById, loadWorldCities} from './data/cities';
+import {announceGuess} from './lib/announce';
 import {PUZZLES} from './data/puzzles';
 import {puzzleNumber, scheduleIndex} from './lib/daily';
 import {makeGuess, newGame, stageOf, type Game} from './lib/game';
@@ -61,6 +62,8 @@ export function App() {
   // After the game the player can turn the lights down again and switch to the map.
   const [brightness, setBrightness] = useState(100);
   const [view, setView] = useState<ImageView>('lights');
+  // What a screen reader is told after each guess. Empty until the first guess of this visit.
+  const [announcement, setAnnouncement] = useState('');
   // The title screen shows until Play is pressed, unless a game is already under way.
   const [hasStarted, setHasStarted] = useState(() => game.guesses.length > 0 || game.status !== 'playing');
   // The answers are guessable at once; the world list joins them when it has
@@ -89,6 +92,8 @@ export function App() {
     const outcome = makeGuess(game, cityId, answer.id);
     if (!outcome.ok) return;
     setGame(outcome.game);
+    const city = cities.find(candidate => candidate.id === cityId);
+    if (city) setAnnouncement(announceGuess(outcome.game, city, answer, settings.units));
     // On a phone the page may be scrolled down to the guesses; go back up so the lights are seen coming on.
     document.querySelector('[role="main"]')?.scrollTo({top: 0, behavior: settings.reducedMotion ? 'auto' : 'smooth'});
   };
@@ -161,7 +166,7 @@ export function App() {
             <VStack className={sideClass} minHeight="100%" gap={6}>
               {wordmark}
               <VStack className="ng-middle">
-                <AskColumn game={game}>{answerArea(true)}</AskColumn>
+                <AskColumn game={game} announcement={announcement}>{answerArea(true)}</AskColumn>
               </VStack>
               {!isFinished && credits}
             </VStack>
@@ -200,7 +205,7 @@ export function App() {
             {isFinished && <Reveal answer={answer} isHidden={false} />}
             <VStack className="ng-below" gap={8}>
               {pictureControls}
-              <AskColumn game={game}>{isFinished && answerArea(false)}</AskColumn>
+              <AskColumn game={game} announcement={announcement}>{isFinished && answerArea(false)}</AskColumn>
               {slots}
               {credits}
             </VStack>

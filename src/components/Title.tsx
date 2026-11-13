@@ -38,7 +38,7 @@ export function Title({dial, toolbar, credits, onStart, onShowHelp}: TitleProps)
           <Text type="large" className="ng-title-line">
             Name the city from its street lights. You get six guesses, and every wrong one turns the lights up.
           </Text>
-          <HStack gap={2}>
+          <HStack gap={2} wrap="wrap">
             <Button label="Play today's city" variant="primary" size="lg" onClick={onStart} />
             <Button label="How to play" variant="ghost" size="lg" onClick={onShowHelp} />
           </HStack>
