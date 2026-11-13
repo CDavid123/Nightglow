@@ -7,6 +7,7 @@ import {Heading} from '@astryxdesign/core/Heading';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {displayUnits} from '../lib/fit';
 
 type TitleProps = {
   /** The city picture, the toolbar and the small print are built by App and placed here. */
@@ -27,8 +28,8 @@ export function Title({dial, toolbar, credits, onStart, onShowHelp}: TitleProps)
         {dial}
       </VStack>
       <VStack className="ng-title-body" gap={6}>
-        {/* --chars tells the stylesheet how many letters must fit across the window. */}
-        <VStack className="ng-giant" style={{'--chars': 9} as CSSProperties}>
+        {/* --units tells the stylesheet how wide the word is, measured in letter sizes. */}
+        <VStack className="ng-giant" style={{'--units': displayUnits('Nightglow')} as CSSProperties}>
           <Heading level={1} className="ng-giant-text">
             Nightglow
           </Heading>

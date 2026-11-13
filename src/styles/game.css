@@ -31,16 +31,16 @@ body,
   view-transition-name: wordmark;
 }
 
-/* One word as wide as its box. The box is a size container, and --chars
-   (set on it by the component) is the number of letters; 0.66 is the average
-   width of a Geist capital at this weight and spacing, as a share of its size. */
+/* One word as wide as its box. The box is a size container, and --units (set
+   on it by the component, from displayUnits in src/lib/fit.ts) is how wide the
+   word is, measured in letter sizes. */
 .ng-giant {
   container-type: inline-size;
   width: 100%;
 }
 
 .ng-giant-text {
-  font-size: calc(100cqw / (var(--chars) * 0.66));
+  font-size: calc(100cqw / var(--units));
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.05em;
@@ -49,6 +49,21 @@ body,
   /* A capital N has a little space on its left; this lines it up with the text below. */
   margin-inline-start: -0.045em;
   view-transition-name: wordmark;
+}
+
+/* The city's name after the game. A short name would be taller than the
+   screen can spare, so its height is capped. It rises into place once the lights are fully on. */
+.ng-city {
+  font-size: min(calc(100cqw / var(--units)), 30vw);
+  view-transition-name: none;
+  animation: ng-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.2s both;
+}
+
+@keyframes ng-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
 }
 
 /* The question. Its size follows the width of the column it sits in. */
@@ -95,6 +110,11 @@ body,
   padding: var(--spacing-6) var(--spacing-5) var(--spacing-8);
 }
 
+/* The city's name, narrow: straight under the picture. */
+.ng-reveal {
+  padding: 0 var(--spacing-5);
+}
+
 /* Title screen, narrow: the giant name overlaps the foot of the picture. */
 .ng-title-body {
   position: relative;
@@ -118,6 +138,12 @@ body,
     width: min(100cqw, 100cqh);
   }
 
+  /* The scale bar sits inside the part of the picture that is not faded. */
+  .ng-dial-scale {
+    inset-inline: 9%;
+    inset-block-end: 9%;
+  }
+
   /* The two side columns. */
   .ng-side {
     padding: var(--spacing-6) var(--spacing-8);
@@ -131,6 +157,64 @@ body,
 
   .ng-side .ng-headline {
     font-size: clamp(2.5rem, 23cqw, 5.5rem);
+  }
+
+  /* The city's name, wide: fixed across the foot of the window, over the
+     picture, with a fade to black behind it so it can be read over the lights.
+     Clicks pass through it to the picture; the links in the small print still work. */
+  .ng-reveal {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    margin: 0;
+    padding: var(--spacing-10) var(--spacing-8) var(--spacing-6);
+    background: linear-gradient(transparent, var(--color-background-body) 55%);
+    pointer-events: none;
+    transition: background-color 0.6s;
+  }
+
+  .ng-reveal a {
+    pointer-events: auto;
+  }
+
+  .ng-city {
+    font-size: min(calc(100cqw / var(--units)), 22dvh);
+  }
+
+  /* The picture's controls float over the top of the picture. */
+  .ng-stage {
+    position: relative;
+  }
+
+  .ng-picture-controls {
+    position: absolute;
+    inset: var(--spacing-5) auto auto 50%;
+    z-index: 4;
+    width: min(360px, 80%);
+    padding: var(--spacing-2) var(--spacing-4) var(--spacing-2) var(--spacing-2);
+    border-radius: var(--radius-full);
+    background: var(--color-background-surface);
+    transform: translateX(-50%);
+  }
+
+  /* While the map is shown, the name and the fade behind it step aside. */
+  .ng-reveal-name {
+    transition: opacity 0.6s;
+  }
+
+  /* Only a black strip behind the small print stays, over the picture's faded foot. */
+  .ng-reveal-hidden {
+    background: linear-gradient(transparent calc(100% - 96px), var(--color-background-body) calc(100% - 72px));
+  }
+
+  .ng-reveal-hidden .ng-reveal-name {
+    opacity: 0;
+  }
+
+  /* Room at the foot of the side columns for the name: its height, the
+     country line above it and the small print below. */
+  .ng-side-finished {
+    padding-bottom: calc(18dvh + var(--spacing-10) * 3);
   }
 
   /* Title screen, wide: the picture fills the window and everything else lies over it. */
@@ -324,7 +408,8 @@ body,
 }
 
 /* The Reduce motion setting does the same as the device preference below. */
-[data-reduced-motion] .ng-slot {
+[data-reduced-motion] .ng-slot,
+[data-reduced-motion] .ng-city {
   animation: none;
 }
 
@@ -336,7 +421,8 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ng-slot {
+  .ng-slot,
+  .ng-city {
     animation: none;
   }
 

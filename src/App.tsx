@@ -19,11 +19,13 @@ import {AskColumn} from './components/AskColumn';
 import {Credits} from './components/Credits';
 import {GuessForm} from './components/GuessForm';
 import {GuessSlots} from './components/GuessSlots';
+import {Reveal} from './components/Reveal';
 import {Title} from './components/Title';
 import {Toolbar} from './components/Toolbar';
 import {HowToPlay} from './components/HowToPlay';
 import {InfoDialog, type InfoPage} from './components/InfoDialog';
-import {Result, type ImageView} from './components/Result';
+import {PictureControls, type ImageView} from './components/PictureControls';
+import {Result} from './components/Result';
 import {SettingsDialog} from './components/SettingsDialog';
 import {StatsDialog} from './components/StatsDialog';
 import {CITIES, cityById, loadWorldCities} from './data/cities';
@@ -118,18 +120,14 @@ export function App() {
       <Result
         number={number}
         game={game}
-        answer={answer}
         puzzle={puzzle}
-        brightness={brightness}
-        onBrightness={setBrightness}
-        view={view}
-        onView={setView}
-        onShowStats={() => setDialog('stats')}
         onNextCity={import.meta.env.DEV ? () => window.location.assign(`?n=${number + 1}`) : undefined}
       />
     ) : (
       <GuessForm key={game.guesses.length} cities={cities} guessedIds={game.guesses} onGuess={guess} isStacked={isStacked} />
     );
+  // After the game: the lights and map switch and the brightness slider.
+  const pictureControls = isFinished && <PictureControls brightness={brightness} onBrightness={setBrightness} view={view} onView={setView} hasMap={Boolean(puzzle.map)} />;
   const slots = <GuessSlots guesses={game.guesses.map(id => cities.find(city => city.id === id))} answer={answer} units={settings.units} hasEmptySlots={!isFinished} />;
 
   // Pressing Play: the giant name shrinks into the corner while the game
@@ -140,6 +138,9 @@ export function App() {
     if (settings.reducedMotion || !('startViewTransition' in document)) show();
     else document.startViewTransition(() => flushSync(show));
   };
+
+  // After the game the side columns leave room at their foot for the giant city name.
+  const sideClass = isFinished ? 'ng-side ng-side-finished' : 'ng-side';
 
   let page;
   if (!hasStarted) {
@@ -157,12 +158,12 @@ export function App() {
       <Layout
         start={
           <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guess">
-            <VStack className="ng-side" minHeight="100%" gap={6}>
+            <VStack className={sideClass} minHeight="100%" gap={6}>
               {wordmark}
               <VStack className="ng-middle">
                 <AskColumn game={game}>{answerArea(true)}</AskColumn>
               </VStack>
-              {credits}
+              {!isFinished && credits}
             </VStack>
           </LayoutPanel>
         }
@@ -170,12 +171,13 @@ export function App() {
           <LayoutContent padding={0} isScrollable={false} role="main">
             <VStack className="ng-stage" height="100%" hAlign="center" vAlign="center">
               {dial}
+              {pictureControls}
             </VStack>
           </LayoutContent>
         }
         end={
           <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guesses">
-            <VStack className="ng-side" minHeight="100%" gap={6}>
+            <VStack className={sideClass} minHeight="100%" gap={6}>
               <HStack hAlign="end">{toolbar}</HStack>
               <VStack className="ng-middle">{slots}</VStack>
             </VStack>
@@ -195,7 +197,9 @@ export function App() {
               </HStack>
               {dial}
             </VStack>
+            {isFinished && <Reveal answer={answer} isHidden={false} />}
             <VStack className="ng-below" gap={8}>
+              {pictureControls}
               <AskColumn game={game}>{isFinished && answerArea(false)}</AskColumn>
               {slots}
               {credits}
@@ -211,6 +215,11 @@ export function App() {
   return (
     <>
       {page}
+      {hasStarted && isWide && isFinished && (
+        <Reveal answer={answer} isHidden={view === 'map'}>
+          {credits}
+        </Reveal>
+      )}
 
       {/* Only read the saved games when the dialog is opened. */}
       {dialog === 'stats' && (
