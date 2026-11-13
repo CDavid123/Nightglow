@@ -1,7 +1,8 @@
-// Where the player names a city. Typing the full name and pressing Enter (or
-// the Guess button) is a guess. The list under the box only suggests: picking
-// from it is a guess too, but nobody has to. A guess is always a city from
-// the list, so a name the list does not know is refused with a message.
+// Where the player names a city. Enter (or the Guess button) guesses the city
+// whose full name is typed, or else the suggestion at the top of the list.
+// The arrow keys move through the list, and Enter then guesses the one chosen.
+// A guess is always a city from the list, so text that matches no city is
+// refused with a message.
 
 import {useMemo, useState, type FormEvent, type KeyboardEvent} from 'react';
 import {Button} from '@astryxdesign/core/Button';
@@ -35,19 +36,19 @@ export function GuessForm({cities, guessedIds, onGuess, isStacked}: GuessFormPro
     [open],
   );
 
-  // Guess the city whose full name is in the box.
+  // Guess the city whose full name is in the box, or else the top suggestion.
   const guessTyped = () => {
     if (!query.trim()) return;
-    const city = exactCity(query, cities);
-    if (!city) setProblem(`No city called "${query.trim()}". Type the full name or pick a suggestion.`);
+    const city = exactCity(query, cities) ?? searchCities(query, open)[0];
+    if (!city) setProblem(`No city in the list matches "${query.trim()}".`);
     else if (guessedIds.includes(city.id)) setProblem('You already guessed that city.');
     else onGuess(city.id);
   };
 
-  // The list highlights its first suggestion by itself, and Enter would pick
-  // it: "par" and Enter would guess Paris. So Enter picks from the list only
-  // after the player has moved through it with the arrow keys. Otherwise it
-  // is handled here, before the list sees it, and guesses the typed name.
+  // Until the player moves through the list with the arrow keys, Enter is
+  // handled here, before the list sees it: a fully typed name wins over the
+  // top suggestion ("York" must not become "New York"). After an arrow key,
+  // the list handles Enter itself and guesses the highlighted city.
   const [hasMovedInList, setHasMovedInList] = useState(false);
   const onKeyDownCapture = (event: KeyboardEvent) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') setHasMovedInList(true);

@@ -16,7 +16,7 @@ The redesign of 2026-11-13 is built in four checkpoints: theme and title screen,
 
 - Layout ("Stage"): at 1100px and wider (and at least 4:3), the question and guess box on the left, the city in the middle fading into the black page, six guess rows on the right. Narrower, the picture is on top and the guess box is fixed to the bottom. No header bar.
 - Title screen with the giant wordmark, six guess rows, result with the giant city name, brightness slider and Lights/Map switch, stats, how to play, settings (units, reduce motion, stronger contrast), and the About, Privacy and Terms texts in one dialog (`InfoDialog.tsx`).
-- Guess input works like Globle: a fully typed name plus Enter is a guess; the dropdown only suggests.
+- Guess input: Enter guesses the fully typed name, or else the top suggestion; the arrow keys choose another suggestion (David, 2026-11-13).
 - Guessable cities: the hand-written answers in `src/data/cities.ts` plus `public/cities.json` (34,149 cities from GeoNames, built by `pipeline/cities.py`, loaded after the first screen).
 - Under `npm run dev` only, `?n=3` plays puzzle 3 and the result shows a "Next city (testing only)" button.
 

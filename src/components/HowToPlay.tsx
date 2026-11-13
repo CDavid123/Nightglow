@@ -14,7 +14,7 @@ type HowToPlayProps = {
 
 const STEPS = [
   ['Look at the lights', "The picture is one city's streets at night. At first only the brightest roads show."],
-  ['Guess a city', "Type a city's full name and press Enter, or pick a suggestion. A wrong guess tells you how far away the answer is, and in which direction."],
+  ['Guess a city', "Type a city and press Enter to guess the top suggestion, or choose another with the arrow keys. A wrong guess tells you how far away the answer is, and in which direction."],
   ['Watch it brighten', 'Every wrong guess turns the lights up, so dimmer streets appear. You have six guesses.'],
 ] as const;
 
