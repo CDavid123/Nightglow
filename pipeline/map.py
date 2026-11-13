@@ -28,9 +28,10 @@ OUT_PX = 1200
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 MAX_PLACE_LABELS = 16
 
-NIGHT, WATER, PARK, INK = "#0b1020", "#1c3552", "#12261f", "#ece7dc"
+# The game's colours: pure black page, cold dark water, paper-white letters.
+NIGHT, WATER, PARK, INK = "#000000", "#1b2a3a", "#121a14", "#f4f4f5"
 # Per road class: colour and width in work pixels. Drawn minor roads first.
-ROADS = {"secondary": ("#4a556b", 3), "primary": ("#7c869b", 5), "trunk": ("#c4bdae", 7), "motorway": ("#c4bdae", 7)}
+ROADS = {"secondary": ("#4a4a52", 3), "primary": ("#7d7d86", 5), "trunk": ("#c9c9cf", 7), "motorway": ("#c9c9cf", 7)}
 # Bigger places are labelled first and in larger letters.
 PLACES = {"city": 60, "town": 46, "borough": 44, "suburb": 38, "quarter": 34}
 
@@ -156,7 +157,7 @@ def draw_map(name, lat, lon, km):
             if len(path(way)) > len(rivers.get(river_name, [])):
                 rivers[river_name] = path(way)
     for river_name, points in sorted(rivers.items(), key=lambda item: -len(item[1]))[:2]:
-        label(river_name, px(points[len(points) // 2]), 36, "#8fb4dc")
+        label(river_name, px(points[len(points) // 2]), 36, "#a8d4ff")
 
     OUT.mkdir(parents=True, exist_ok=True)
     target = OUT / f"{name}-map.webp"

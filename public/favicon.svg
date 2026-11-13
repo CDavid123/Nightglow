@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- The moon from the guess row: night-blue tile, dark disc, amber lit part. -->
-  <rect width="32" height="32" rx="7" fill="#070b15"/>
-  <circle cx="16" cy="16" r="10" fill="#26314a"/>
-  <path d="M16 6a10 10 0 0 0 0 20a6 10 0 0 0 0-20z" fill="#e6b46c"/>
+  <!-- The moon from the guess row: black tile, dark disc, ice-blue lit part. -->
+  <rect width="32" height="32" rx="7" fill="#000000"/>
+  <circle cx="16" cy="16" r="10" fill="#2a2a2e"/>
+  <path d="M16 6a10 10 0 0 0 0 20a6 10 0 0 0 0-20z" fill="#a8d4ff"/>
 </svg>

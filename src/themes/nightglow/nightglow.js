@@ -443,6 +443,11 @@ export const nightglowTheme = {
         "padding": "var(--spacing-3)"
       }
     },
+    "dialog": {
+      "base": {
+        "borderRadius": "24px"
+      }
+    },
     "typeahead": {
       "size:lg": {
         "minHeight": "56px",

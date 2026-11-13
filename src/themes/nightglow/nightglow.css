@@ -548,6 +548,11 @@
     --astryx-section-padding: var(--spacing-3);
   }
 
+  .astryx-dialog {
+    border-radius: 24px;
+    --_dialog-radius: 24px;
+  }
+
   .astryx-typeahead[data-size="lg"] {
     min-height: 56px;
     border-radius: 28px;

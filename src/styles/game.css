@@ -66,6 +66,14 @@ body,
   }
 }
 
+/* The large numbers in the stats dialog. */
+.ng-figure {
+  font-size: var(--font-size-3xl, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
 /* The question. Its size follows the width of the column it sits in. */
 .ng-ask {
   container-type: inline-size;

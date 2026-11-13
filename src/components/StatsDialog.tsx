@@ -4,7 +4,7 @@
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
-import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
+import {HStack} from '@astryxdesign/core/HStack';
 import {ProgressBar} from '@astryxdesign/core/ProgressBar';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
@@ -19,8 +19,6 @@ type StatsDialogProps = {
   today: Game;
 };
 
-const nights = (count: number) => `${count} ${count === 1 ? 'night' : 'nights'}`;
-
 export function StatsDialog({isOpen, onOpenChange, stats, today}: StatsDialogProps) {
   // One row per number of guesses, then a last row for games that were lost.
   const rows = [
@@ -32,10 +30,18 @@ export function StatsDialog({isOpen, onOpenChange, stats, today}: StatsDialogPro
     {label: 'Missed', count: stats.lost, isToday: today.status === 'lost'},
   ];
   const longest = Math.max(1, ...rows.map(row => row.count));
+  // The four figures at the top, each a large number over a short label.
+  const figures = [
+    [stats.played, 'Played'],
+    [`${Math.round((stats.won / Math.max(1, stats.played)) * 100)}%`, 'Solved'],
+    [stats.streak, 'Streak'],
+    [stats.bestStreak, 'Best'],
+  ] as const;
 
   return (
     <Dialog isOpen={isOpen} onOpenChange={onOpenChange}>
       <Layout
+        padding={6}
         header={<DialogHeader title="Stats" onOpenChange={onOpenChange} />}
         content={
           <LayoutContent>
@@ -45,14 +51,16 @@ export function StatsDialog({isOpen, onOpenChange, stats, today}: StatsDialogPro
               </Text>
             ) : (
               <VStack gap={5}>
-                <MetadataList>
-                  <MetadataListItem label="Played">{stats.played}</MetadataListItem>
-                  <MetadataListItem label="Solved">
-                    {stats.won} of {stats.played}
-                  </MetadataListItem>
-                  <MetadataListItem label="Current streak">{nights(stats.streak)}</MetadataListItem>
-                  <MetadataListItem label="Best streak">{nights(stats.bestStreak)}</MetadataListItem>
-                </MetadataList>
+                <HStack gap={4} hAlign="between">
+                  {figures.map(([figure, label]) => (
+                    <VStack key={label} gap={1}>
+                      <Text className="ng-figure">
+                        {figure}
+                      </Text>
+                      <Text type="supporting">{label}</Text>
+                    </VStack>
+                  ))}
+                </HStack>
                 <VStack gap={2}>
                   <Heading level={3}>Guesses needed</Heading>
                   {rows.map(row => (

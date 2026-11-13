@@ -129,6 +129,7 @@ export function InfoDialog({page, onOpenChange}: InfoDialogProps) {
   return (
     <Dialog isOpen={page !== null} onOpenChange={onOpenChange} width={560}>
       <Layout
+        padding={6}
         header={<DialogHeader title={title} onOpenChange={onOpenChange} />}
         content={
           <LayoutContent>

@@ -1,111 +1,118 @@
 # 04 Design
 
-Status words as in `00-questions-and-findings.md`. Design is the priority of this project (David, 2026-11-11). Nothing here is built into the real app before David has seen it as a prototype.
+Status words as in `00-questions-and-findings.md`. Design is the priority of this project (David, 2026-11-11).
+
+This file describes the design decided on 2026-11-13, when David asked for the whole interface to be redone. The earlier "Window seat" design (navy page, honey accent, glass sheet, Jost and Figtree) is gone; `git log` has it.
 
 ## Astryx (decided 2026-11-11)
 
-The game is built with Astryx components and a custom theme, `src/themes/nightglow/nightglowTheme.ts`, which extends Neutral with the colours and type below. The image, moons, arrow and glass panel are hand-built because Astryx has no component for them.
+The game is built with Astryx components and a custom theme, `src/themes/nightglow/nightglowTheme.ts`, which extends Neutral with the colours and type below. The city picture, moons, direction arrow and page frame are hand-built in `src/styles/game.css` because Astryx has no component for them.
 
 ## Where the direction comes from
 
-- **The subject.** A city seen from orbit at night: warm lamps, black water, and the thin green band of airglow at the edge of the atmosphere. Nightglow is the scientific name for that band.
-- **The competition.** Most daily geography games are plain and open on a consent wall. Flyover is polished and already uses dark navy with a yellow-gold button. MapTap and SatPixel use a 3D globe. See `00-questions-and-findings.md`.
-- **David's taste.** No harsh yellow on black. No rounded gradient cards. Calm, immersive, with depth and motion.
+- **The subject.** A city's street lights on a black night. The picture's own background is black, so a black page lets the city sit in the dark with no frame around it.
+- **References David gave (2026-11-13).** nibiru.net, beach-please.ro and navarro.ro for very large type on a plain page; playflyover.com as the polished competitor. Flyover uses dark navy with a yellow button, so Nightglow does not.
+- **David's taste.** No harsh yellow on black. No rounded gradient cards with pills. Nothing that looks templated.
 
-So: the image is the whole top of the screen, the controls float over it on glass, the light is honey rather than yellow, and the one cool accent is airglow green.
+So: a pure black page, one typeface, one cold accent colour, and one bold element per screen, which is a word in giant letters.
 
-## Direction: "Window seat" (decided 2026-11-11)
+## Layout: "Stage" (decided 2026-11-13)
 
-David chose the full-bleed image with a glass panel.
+Wide windows (at least 1100px and at least 4:3):
 
 ```
-+----------------------------+
-| nightglow          No. 142 |  wordmark over the image
-|  ~ ~ airglow band ~ ~      |
-|                            |
-|      city lights           |  full-bleed square canvas
-|                            |
-| |--| 3.0 km                |  scale bar
-+============================+
-|        ( ( o . . .         |  glass sheet overlaps the image;
-|   Stage 3 of 6 ...         |  lights blur through its top edge
-|  Brussels    264 km   <    |
-|  Lyon        391 km   ^    |
-|                            |
-| [ Type a city      ][Guess]|
-+----------------------------+
++--------------------------------------------------------------+
+| nightglow                                   No. 3  (i) [] /  |
+|                                                              |
+|  o o o . . .          . city .               1 Lyon  391 km ^|
+|  Stage 3 of 6        .  lights  .            2 Rome 1105 km <|
+|                      . fading to .           3               |
+|  WHICH CITY          .   black   .           4               |
+|  IS THIS?             .        .             5               |
+|  [ Type a city  ][Guess]                     6               |
+|                                                              |
+| Drawn from map data (c) OpenStreetMap ...  About Privacy ... |
++--------------------------------------------------------------+
 ```
 
-Content is left-aligned inside the sheet. Moons and the status line are centred.
+The question and the guess box are on the left, the city is in the middle with its four edges fading into the page, and the six guess rows are on the right.
+
+Narrower windows and phones: the picture is on top with the name and buttons over it, the question and the six rows follow, and the guess box is fixed to the bottom of the screen.
+
+**Title screen.** The word NIGHTGLOW as wide as the window, over the city with almost all of its lights off. Under it one sentence, the Play button and a How to play button.
+
+**Result screen.** The city's name in giant letters across the foot of the lit city, with its country above. The picture gets two controls: a Lights/Map switch and a brightness slider.
 
 ## Colour
 
-| Token | Value | Use | Contrast |
+| Theme token | Value | Use | Contrast |
 |---|---|---|---|
-| `--night` | `#070b15` | Page and image background | |
-| `--sheet` | `#0d1321` at 58% with blur | Glass sheet | |
-| `--ink` | `#ece7dc` | Text | 16.0 on night, 15.0 on sheet |
-| `--muted` | `#93a0b8` | Secondary text | 7.5 on night, 7.0 on sheet |
-| `--light` | `#e6b46c` | Primary button, moons, arrows | 10.4 on night |
-| `--on-light` | `#1b1306` | Text on the primary button | 9.7 on light |
-| `--airglow` | `#6fd3b0` | Focus ring, the sky band, small confirmations | 10.9 on night |
-| `--edge` | white at 9% | Hairlines and glass borders | decorative |
+| `--color-background-body` | `#000000` | Page and picture background | |
+| `--color-background-surface` | `#121214` | Dialogs and anything on top of the page | |
+| `--color-text-primary` | `#f4f4f5` | Text | 19.1 on the page, 17.0 on a dialog |
+| `--color-text-secondary` | `#8f8f99` | Secondary text | 6.6 on the page, 5.8 on a dialog |
+| `--color-accent` | `#a8d4ff` (ice blue) | Primary button, moons, arrows, links, focus ring | 13.5 on the page |
+| `--color-on-accent` | `#04121f` | Text on the primary button | 12.2 on the accent |
+| `--color-border` | `#2a2a2e` | Hairlines | decorative |
 
-All text pairs pass WCAG AA (4.5) and AAA (7). The ratios were computed for the solid colours; text over the blurred sheet with bright lights behind it must be checked on real screenshots. Unused moons (`#242d43`) are 1.4 against the sheet, which is too faint to carry meaning alone, so the current moon also has a ring and the count is in the status text.
+The ratios are computed from the values above. All text pairs pass WCAG AA (4.5); secondary text does not reach AAA (7). Disabled text (`#5c5c66`, 3.2) is below AA and must never carry information.
 
-**Colour-blind safe palette setting:** hints never depend on colour, so this setting only swaps the lamp ramp for one with stronger light-dark steps.
+The lamps in the picture keep their own colours (orange, amber, white). The **Stronger contrast** setting draws them in white only with larger steps between bright and dim. Hints never depend on colour.
+
+The labelled map (`pipeline/map.py`) uses the same palette: black ground, grey roads, paper-white place names, ice-blue river names.
 
 ## Type
 
-| Role | Face | Use |
-|---|---|---|
-| Display | Jost, light and regular | Wordmark (lower case, wide spacing), city name on the reveal |
-| Text | Figtree, regular, medium, semibold | Everything else |
+One typeface: **Geist** (SIL Open Font License 1.1, https://github.com/vercel/geist-font), weights 400 to 900. It is loaded from Google Fonts for now and should be self-hosted before launch, which also lets the privacy text drop its Google Fonts sentence.
 
-Both come from Google Fonts in the prototype. For launch they are self-hosted; their licences must be confirmed at that point (unverified). Sizes: 14 for secondary, 16 for body and inputs (stops iOS zooming on focus), 26 for the reveal title. Numbers use tabular figures so distances line up.
+| Role | Style |
+|---|---|
+| Giant word (title, city name) | Weight 900, capitals, tight spacing, sized so the word fills its box (`displayUnits` in `src/lib/fit.ts`) |
+| The question | Weight 900, sized from the width of its column |
+| Stats figures | Weight 800, large |
+| Everything else | Astryx text styles at 16px base |
+
+Numbers use tabular figures so distances line up.
 
 ## Components
 
 | Component | Notes |
 |---|---|
-| Dial canvas | Square, full width, slightly oversized so it can shift a few pixels against the sheet |
-| Scale bar | Fixed length, label changes with the frame |
-| Glass sheet | Blur 18px, top corners 24px, hairline top border |
-| Moons | Six. Used guesses fill left to right, more each time. Current one has a ring and a soft glow. |
-| Guess row | City and country, distance, arrow. Newest on top. |
-| Guess input | Combobox with a suggestion list above the keyboard |
-| Primary button | Honey fill, dark text, 52px tall |
-| Dialogs | How to play, stats, settings: glass panels over the dimmed game |
-| Result block | City, fact with source, share text, copy button, countdown |
+| City picture (`Dial.tsx`) | Square canvas, edges fade into the page, a small share of lamps shimmer |
+| Moons | Six. Used guesses fill left to right; the count is also in the status text |
+| Guess rows (`GuessSlots.tsx`) | Six rows always on screen, no boxes, a hairline under each. City, distance, arrow and direction in words |
+| Guess box (`GuessForm.tsx`) | Astryx `Typeahead`, 56px tall, pill-shaped. A full name plus Enter is a guess |
+| Buttons | Pill-shaped, 56px for the main ones; ice-blue fill with dark text for the primary one |
+| Dialogs | How to play, stats, settings, about, privacy, terms. Coal surface, 24px corners |
+| Result (`Reveal.tsx`, `Result.tsx`, `PictureControls.tsx`) | Giant city name, fact with source, share button, countdown, Lights/Map switch, brightness slider |
+| Small print (`Credits.tsx`) | Data credits and the About, Privacy and Terms links; always visible |
 
 ## Motion
 
-| Moment | Motion | Duration |
-|---|---|---|
-| First load | The image rises from black to stage 1, like eyes adjusting | 3.2 s, skippable by tapping |
-| Wrong guess | Light fades in and the frame widens together; scale bar counts | 2.6 s |
-| New guess row | Rises 8px and fades in; arrow swings to its bearing | 0.5 s and 0.9 s |
-| Moon | Fills from the left | 0.9 s |
-| Win or loss | Glide to stage 6, then the result block appears | 3.2 s |
-| Pointer or tilt | Image shifts up to 5px against the sheet | continuous |
+| Moment | Motion |
+|---|---|
+| Play pressed | The giant name travels to the corner (a view transition, 0.7 s) |
+| Wrong guess | The lights come up; the new guess row fades in (0.5 s); a moon fills (0.9 s) |
+| Game over | The lights go to full, then the city's name rises in |
+| Lights/Map switch | The map fades in over the lights (0.6 s) |
+| Pointer | The picture shifts slightly |
 
-With reduced motion on, all of these become instant and the parallax is off.
+With the device's reduced-motion preference or the **Reduce motion** setting, all of these are instant and the shimmer and pointer shift are off.
 
-## Ideas to prototype next (proposed)
+## Share image and icon
 
-These answer David's request for a richer, more interactive feel. Each gets shown before it is built into the app.
+- `public/og.jpg`, 1200 by 630: the giant word over a lit city, tagline below. It shows Madrid, which is a puzzle answer; swap in a city that is not a puzzle before launch (open).
+- `public/favicon.svg`: a half-lit moon in ice blue on a black tile.
 
-1. **Fill the empty sheet.** Six fixed guess slots that light up as they are used, so the panel never looks bare.
-2. **Lamps that live.** A very slow shimmer on a small share of lamps. Must stay subtle and stop under reduced motion.
-3. **Drag the exposure** on the reveal screen (see `01-game-design.md`).
-4. **Hold to see the map.** Press the image on the reveal screen and the labelled map shows through; release and the lights return.
-5. **Stage sound** (version 1.1): a soft rising tone per stage, off by default.
-6. **Sharper header.** The wordmark competes with bright streets at stage 6; test a blurred strip behind it.
+## Ideas not built (proposed)
+
+1. Stage sound: a soft rising tone per stage, off by default.
+2. Hold the picture to see the map through it, instead of the switch.
 
 ## Accessibility notes
 
-See `03-technical-plan.md`. Design-specific points: focus rings use airglow green, 2px, offset 2px; touch targets are at least 44px; the status line states the stage in words.
+See `03-technical-plan.md`. Design-specific points: focus rings are ice blue; touch targets should be at least 44px (unverified); the status line states the stage in words; direction is an arrow plus words. A full accessibility pass has not been done yet (open).
 
 ## Not doing
 
-Ads, pop-ups, cookie walls, gradient cards, all-caps labels, a 3D globe.
+Ads, pop-ups, cookie walls, gradient cards, a 3D globe, a second accent colour.

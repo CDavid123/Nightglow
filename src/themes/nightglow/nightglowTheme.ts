@@ -58,6 +58,10 @@ export const nightglowTheme = defineTheme({
       base: {borderRadius: '999px'},
       'size:lg': {minHeight: '56px', paddingInline: '28px', fontWeight: '600'},
     },
+    // Dialogs: rounder corners than Neutral, to sit with the pill buttons.
+    dialog: {
+      base: {borderRadius: '24px'},
+    },
     typeahead: {
       'size:lg': {minHeight: '56px', borderRadius: '28px', fontSize: '1.0625rem'},
     },

@@ -20,6 +20,7 @@ export function SettingsDialog({isOpen, onOpenChange, settings, onChange}: Setti
   return (
     <Dialog isOpen={isOpen} onOpenChange={onOpenChange}>
       <Layout
+        padding={6}
         header={<DialogHeader title="Settings" onOpenChange={onOpenChange} />}
         content={
           <LayoutContent>

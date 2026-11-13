@@ -14,7 +14,7 @@ type HowToPlayProps = {
 
 const STEPS = [
   ['Look at the lights', "The picture is one city's streets at night. At first only the brightest roads show."],
-  ['Guess a city', 'Pick one from the list. A wrong guess tells you how far away the answer is, and in which direction.'],
+  ['Guess a city', "Type a city's full name and press Enter, or pick a suggestion. A wrong guess tells you how far away the answer is, and in which direction."],
   ['Watch it brighten', 'Every wrong guess turns the lights up, so dimmer streets appear. You have six guesses.'],
 ] as const;
 
@@ -22,6 +22,7 @@ export function HowToPlay({isOpen, onOpenChange}: HowToPlayProps) {
   return (
     <Dialog isOpen={isOpen} onOpenChange={onOpenChange} width={480}>
       <Layout
+        padding={6}
         header={<DialogHeader title="How to play" onOpenChange={onOpenChange} />}
         content={
           <LayoutContent>
