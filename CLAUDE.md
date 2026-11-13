@@ -20,7 +20,7 @@ The redesign of 2026-11-13 is built in four checkpoints: theme and title screen,
 - Guessable cities: the hand-written answers in `src/data/cities.ts` plus `public/cities.json` (34,149 cities from GeoNames, built by `pipeline/cities.py`, loaded after the first screen).
 - Under `npm run dev` only, `?n=3` plays puzzle 3 and the result shows a "Next city (testing only)" button.
 
-Open before launch: an accessibility pass, a contact address in the privacy text, facts for four of the five cities, a share image that does not show a puzzle answer, self-hosted fonts, and the full domain in `og:image`. Stop after each step so David can test.
+Open before launch: an accessibility pass, a contact address in the privacy text, facts for four of the five cities, a share image that does not show a puzzle answer, and the full domain in `og:image`. Stop after each step so David can test.
 
 `prototype/` is throwaway work from planning and is not the app.
 

@@ -63,7 +63,7 @@ The labelled map (`pipeline/map.py`) uses the same palette: black ground, grey r
 
 ## Type
 
-One typeface: **Geist** (SIL Open Font License 1.1, https://github.com/vercel/geist-font), weights 400 to 900. It is loaded from Google Fonts for now and should be self-hosted before launch, which also lets the privacy text drop its Google Fonts sentence.
+One typeface: **Geist** (SIL Open Font License 1.1, https://github.com/vercel/geist-font), weights 400 to 900. It is self-hosted since 2026-11-13: three subset files (Latin, Latin Extended, Vietnamese; 54 KB together) in `src/themes/nightglow/fonts/`, taken from Google Fonts' build of Geist, with the licence served as `/geist-OFL.txt`.
 
 | Role | Style |
 |---|---|

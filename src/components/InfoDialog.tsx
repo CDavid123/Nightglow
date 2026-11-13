@@ -95,10 +95,10 @@ const PAGES: Record<InfoPage, {title: string; body: ReactNode}> = {
           <P>There are no accounts, no cookies, no adverts and no visitor tracking.</P>
         </Section>
         <Section title="Other services">
-          {/* Update when the fonts are self-hosted and when the host is chosen (docs/03-technical-plan.md). */}
+          {/* Update when the host is chosen (docs/03-technical-plan.md). */}
           <P>
-            The typefaces are loaded from Google Fonts, so your browser contacts Google when the page opens. Like any website,
-            the server that delivers these pages sees your IP address while doing so.
+            The game loads nothing from other companies: the pictures, the city list and the typeface all come from this
+            site. Like any website, the server that delivers these pages sees your IP address while doing so.
           </P>
         </Section>
       </>
