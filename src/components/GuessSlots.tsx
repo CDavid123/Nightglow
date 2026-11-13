@@ -1,8 +1,7 @@
 // Six rows, one per guess, always on screen. A used row shows the city, how
 // far away the answer is and in which direction; the direction is an arrow
-// and words, never colour alone. Rows not used yet are empty outlines.
+// and words, never colour alone. Rows not used yet show only their number.
 
-import {Card} from '@astryxdesign/core/Card';
 import {HStack} from '@astryxdesign/core/HStack';
 import {Icon} from '@astryxdesign/core/Icon';
 import {StackItem} from '@astryxdesign/core/Stack';
@@ -33,7 +32,7 @@ export function Arrow({bearing}: {bearing: number}) {
 
 export function GuessSlots({guesses, answer, units, hasEmptySlots}: GuessSlotsProps) {
   return (
-    <VStack className="ng-slots" gap={2} role="list" aria-label="Your guesses">
+    <VStack className="ng-slots" role="list" aria-label="Your guesses">
       {Array.from({length: hasEmptySlots ? MAX_GUESSES : guesses.length}, (_, index) => {
         const guess = guesses[index];
         const isUsed = index < guesses.length;
@@ -44,40 +43,48 @@ export function GuessSlots({guesses, answer, units, hasEmptySlots}: GuessSlotsPr
         );
         if (!guess) {
           return (
-            <Card role="listitem" key={index} className="ng-slot-empty" variant="transparent" padding={3} aria-label={isUsed ? `Guess ${index + 1}: loading` : `Guess ${index + 1}: not used yet`}>
-              <HStack gap={3} vAlign="center">
-                {number}
-                {isUsed && <Text color="secondary">Loading the city list</Text>}
-              </HStack>
-            </Card>
+            <HStack role="listitem" key={index} className="ng-slot ng-slot-empty" gap={3} aria-label={isUsed ? `Guess ${index + 1}: loading` : `Guess ${index + 1}: not used yet`}>
+              {number}
+              {isUsed && <Text color="secondary">Loading the city list</Text>}
+            </HStack>
           );
         }
         const isAnswer = guess.id === answer.id;
         const bearing = bearingDegrees(guess, answer);
         return (
-          <Card role="listitem" key={index} className="ng-slot" variant="muted" padding={3}>
-            <HStack gap={3} vAlign="center">
-              {number}
-              <StackItem size="fill">
-                <VStack gap={0}>
-                  <Text weight="medium" maxLines={1}>
-                    {guess.name}, {guess.country}
+          <HStack role="listitem" key={index} className="ng-slot" gap={3}>
+            {number}
+            <StackItem size="fill">
+              <VStack gap={1}>
+                <HStack gap={2} vAlign="end">
+                  <Text className="ng-slot-name" maxLines={1}>
+                    {guess.name}
                   </Text>
-                  <Text type="supporting" maxLines={1}>{isAnswer ? 'Correct' : `The answer is to the ${compassWords(bearing)}`}</Text>
-                </VStack>
-              </StackItem>
-              {isAnswer ? (
-                <Icon icon="check" color="accent" size="lg" />
-              ) : (
-                <>
-                  <Text size="lg" weight="medium" textWrap="nowrap" hasTabularNumbers>
-                    {formatDistance(distanceKm(guess, answer), units)}
+                  <Text type="supporting" maxLines={1}>
+                    {guess.country}
                   </Text>
-                  <Arrow bearing={bearing} />
-                </>
-              )}
-            </HStack>
-          </Card>
+                </HStack>
+                {isAnswer ? (
+                  <HStack gap={2} vAlign="center">
+                    <Icon icon="check" color="accent" />
+                    <Text color="accent" weight="medium">
+                      Correct
+                    </Text>
+                  </HStack>
+                ) : (
+                  <HStack gap={2} vAlign="center">
+                    <Text weight="medium" textWrap="nowrap" hasTabularNumbers>
+                      {formatDistance(distanceKm(guess, answer), units)}
+                    </Text>
+                    <Arrow bearing={bearing} />
+                    <Text color="secondary" maxLines={1}>
+                      {compassWords(bearing)}
+                    </Text>
+                  </HStack>
+                )}
+              </VStack>
+            </StackItem>
+          </HStack>
         );
       })}
     </VStack>

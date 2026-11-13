@@ -85,7 +85,10 @@ export function App() {
 
   const guess = (cityId: string) => {
     const outcome = makeGuess(game, cityId, answer.id);
-    if (outcome.ok) setGame(outcome.game);
+    if (!outcome.ok) return;
+    setGame(outcome.game);
+    // On a phone the page may be scrolled down to the guesses; go back up so the lights are seen coming on.
+    document.querySelector('[role="main"]')?.scrollTo({top: 0, behavior: settings.reducedMotion ? 'auto' : 'smooth'});
   };
 
   const isFinished = game.status !== 'playing';
@@ -94,7 +97,6 @@ export function App() {
       src={`${import.meta.env.BASE_URL}${puzzle.image}`}
       stage={stageOf(game)}
       frameKm={puzzle.frameKm}
-      isFinished={isFinished}
       isWaiting={!hasStarted}
       isStill={settings.reducedMotion}
       isStrongContrast={settings.strongContrast}

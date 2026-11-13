@@ -18,8 +18,6 @@ type DialProps = {
   stage: number;
   /** Width of the whole image on the ground, in km. */
   frameKm: number;
-  /** True once the game is over and every light is on. */
-  isFinished: boolean;
   /** True on the title screen: only the very brightest lights show. */
   isWaiting: boolean;
   /** True when the player has turned motion off in the settings. */
@@ -80,7 +78,7 @@ function scaleLabel(view: View, frameKm: number, canvasWidthPx: number): string 
   return km < 1 ? `${Math.round(km * 10) * 100} m` : `${km.toFixed(1)} km`;
 }
 
-export function Dial({src, stage, frameKm, isFinished, isWaiting, isStill, isStrongContrast, blackPoint, mapSrc, isMapShown}: DialProps) {
+export function Dial({src, stage, frameKm, isWaiting, isStill, isStrongContrast, blackPoint, mapSrc, isMapShown}: DialProps) {
   const still = isStill || prefersReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shimmerRef = useRef<HTMLCanvasElement>(null);
@@ -219,9 +217,6 @@ export function Dial({src, stage, frameKm, isFinished, isWaiting, isStill, isStr
         <figcaption className="ng-dial-scale">
           <i aria-hidden="true" />
           <Text size="sm">{label}</Text>
-          <Text size="sm" className="ng-dial-stage">
-            {isFinished ? 'All lights on' : `Stage ${stage + 1} of ${STAGES.length}`}
-          </Text>
         </figcaption>
       )}
     </figure>

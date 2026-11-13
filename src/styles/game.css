@@ -80,6 +80,17 @@ body,
   padding: var(--spacing-3) var(--spacing-4);
 }
 
+/* Narrow: the top of the picture is darkened so the name and buttons over it stay readable. */
+.ng-picture::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 22%;
+  background: linear-gradient(var(--color-background-body), transparent);
+  pointer-events: none;
+}
+
 .ng-below {
   padding: var(--spacing-6) var(--spacing-5) var(--spacing-8);
 }
@@ -223,10 +234,6 @@ body,
   right: 0;
 }
 
-.ng-dial-stage {
-  margin-inline-start: auto;
-}
-
 .ng-dial-message {
   position: absolute;
   inset: 40% var(--spacing-6) auto;
@@ -236,26 +243,49 @@ body,
 
 /* ---------- Guess rows, moons, arrow ---------- */
 
+/* Guess rows: no boxes, only a hairline under each. */
 .ng-slots {
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.ng-slot {
+  padding-block: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border);
+  animation: ng-slot-in 0.5s ease-out;
+}
+
 .ng-slot-number {
   flex: none;
-  width: 28px;
-  text-align: center;
+  width: var(--spacing-4);
+  /* Lines the number up with the first line of the city name. */
+  padding-top: 0.3em;
 }
 
 .ng-slot-empty {
-  border: 1px dashed var(--color-border-emphasized);
-  opacity: 0.45;
+  animation: none;
+}
+
+.ng-slot-name {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* A new guess fades in. */
+@keyframes ng-slot-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .ng-moons {
   display: flex;
-  gap: var(--spacing-3);
+  gap: var(--spacing-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -263,8 +293,8 @@ body,
 
 .ng-moon {
   position: relative;
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--color-border);
@@ -294,6 +324,10 @@ body,
 }
 
 /* The Reduce motion setting does the same as the device preference below. */
+[data-reduced-motion] .ng-slot {
+  animation: none;
+}
+
 [data-reduced-motion] .ng-moon,
 [data-reduced-motion] .ng-moon b,
 [data-reduced-motion] .ng-dial-canvas,
@@ -302,6 +336,10 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ng-slot {
+    animation: none;
+  }
+
   .ng-moon,
   .ng-moon b,
   .ng-dial-canvas,

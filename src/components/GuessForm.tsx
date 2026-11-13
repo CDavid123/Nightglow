@@ -71,7 +71,7 @@ export function GuessForm({cities, guessedIds, onGuess, isStacked}: GuessFormPro
         <Typeahead
           label="Your guess"
           isLabelHidden
-          placeholder="Type a city and press Enter"
+          placeholder="Type a city"
           searchSource={searchSource}
           value={null}
           onChange={item => item && onGuess(String(item.id))}
