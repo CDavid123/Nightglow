@@ -65,6 +65,13 @@ def rings(members):
     return closed, opened
 
 
+def latin_name(t):
+    """The name to print for a place or river: English, else international, else
+    the local name. None if it is not in Latin letters, so the label is skipped."""
+    name = t.get("name:en") or t.get("int_name") or t.get("name")
+    return name if name and all(ord(c) < 0x250 for c in name) else None
+
+
 def draw_map(name, lat, lon, km):
     half_lat = km / 111.32 / 2
     half_lon = half_lat / math.cos(math.radians(lat))
@@ -139,7 +146,7 @@ def draw_map(name, lat, lon, km):
         taken.append((left - 16, top - 16, right + 16, bottom + 16))
         draw.text(centre, text, font=font, anchor="mm", fill=colour, stroke_width=6, stroke_fill=NIGHT)
 
-    places = [e for e in elements if e["type"] == "node" and tags(e).get("place") in PLACES and tags(e).get("name")]
+    places = [e for e in elements if e["type"] == "node" and tags(e).get("place") in PLACES and latin_name(tags(e))]
     # The download arrives in map order; shuffling first spreads the labels over the frame.
     random.Random(7).shuffle(places)
     places.sort(key=lambda e: -PLACES[tags(e)["place"]])
@@ -147,13 +154,13 @@ def draw_map(name, lat, lon, km):
         if len(taken) >= MAX_PLACE_LABELS:
             break
         t = tags(place)
-        label(t.get("name:en", t["name"]), px((place["lon"], place["lat"])), PLACES[t["place"]], INK)
+        label(latin_name(t), px((place["lon"], place["lat"])), PLACES[t["place"]], INK)
 
     rivers = {}
     for way in ways:
         t = tags(way)
-        if t.get("waterway") == "river" and t.get("name") and len(path(way)) > 1:
-            river_name = t.get("name:en", t["name"])
+        river_name = latin_name(t)
+        if t.get("waterway") == "river" and river_name and len(path(way)) > 1:
             if len(path(way)) > len(rivers.get(river_name, [])):
                 rivers[river_name] = path(way)
     for river_name, points in sorted(rivers.items(), key=lambda item: -len(item[1]))[:2]:
@@ -166,6 +173,9 @@ def draw_map(name, lat, lon, km):
 
 
 if __name__ == "__main__":
+    assert latin_name({"name": "Москва", "name:en": "Moscow"}) == "Moscow"
+    assert latin_name({"name": "Машкино"}) is None
+    assert latin_name({"name": "Sant Cugat del Vallès"}) == "Sant Cugat del Vallès"
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("name")
     parser.add_argument("lat", type=float)

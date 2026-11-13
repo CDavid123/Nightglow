@@ -30,7 +30,7 @@ export const PUZZLES: Puzzle[] = [
   {cityId: 'chicago', image: 'p/chicago.webp', map: 'p/chicago-map.webp', frameKm: 40},
   {cityId: 'madrid', image: 'p/madrid.webp', map: 'p/madrid-map.webp', frameKm: 30},
   {cityId: 'new-york', image: 'p/new-york.webp', map: 'p/new-york-map.webp', frameKm: 40},
-  {cityId: 'los-angeles', image: 'p/los-angeles.webp', map: 'p/los-angeles-map.webp', frameKm: 30},
+  {cityId: 'los-angeles', image: 'p/los-angeles.webp', map: 'p/los-angeles-map.webp', frameKm: 40},
   {cityId: 'tokyo', image: 'p/tokyo.webp', map: 'p/tokyo-map.webp', frameKm: 40},
   {cityId: 'rome', image: 'p/rome.webp', map: 'p/rome-map.webp', frameKm: 30},
   {cityId: 'berlin', image: 'p/berlin.webp', map: 'p/berlin-map.webp', frameKm: 30},

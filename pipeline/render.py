@@ -91,7 +91,12 @@ def brightness(south, west, north, east):
     for date in GIBS_DATES:
         url = (f"{GIBS}?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS={GIBS_LAYER}&STYLES=&CRS=EPSG:4326"
                f"&BBOX={south:.5f},{west:.5f},{north:.5f},{east:.5f}&WIDTH=256&HEIGHT=256&FORMAT=image/png&TIME={date}")
-        nights.append(np.asarray(Image.open(io.BytesIO(fetch(url))).convert("L"), dtype=np.float32) / 255)
+        try:
+            night = Image.open(io.BytesIO(fetch(url)))
+        except OSError:   # the server sometimes answers with an error page instead of a picture
+            time.sleep(30)
+            night = Image.open(io.BytesIO(fetch(url)))
+        nights.append(np.asarray(night.convert("L"), dtype=np.float32) / 255)
     median = np.median(np.stack(nights), axis=0)
     large = Image.fromarray((median * 255).astype(np.uint8)).resize((WORK_PX, WORK_PX), Image.Resampling.BICUBIC)
     return gaussian_filter(np.asarray(large, dtype=np.float32) / 255, 16)
@@ -103,6 +108,8 @@ def render(name, lat, lon, km):
     south, north, west, east = lat - half_lat, lat + half_lat, lon - half_lon, lon + half_lon
     metres_per_px = km * 1000 / WORK_PX
     rng = np.random.default_rng(7)   # fixed seed: the same city always renders the same
+    # Brightness first: it is five small downloads, so a NASA failure costs no street downloads.
+    shade = brightness(south, west, north, east)
 
     xs, ys, powers, colours = [], [], [], []
     for way in roads(south, west, north, east):
@@ -136,7 +143,6 @@ def render(name, lat, lon, km):
     print(f"  lamps: {len(x):,}", flush=True)
 
     # Shade by real brightness, scaled so each city's brightest districts reach full strength.
-    shade = brightness(south, west, north, east)
     shade = shade / max(float(np.percentile(shade, 98)), 0.05)
     power = power * (0.06 + np.clip((shade[y, x] - 0.25) / 0.65, 0, 1) ** 1.3)
 
