@@ -1,5 +1,5 @@
-// The puzzles, in the order they run. With five puzzles the schedule wraps
-// around every five days; the real schedule comes from the pipeline later.
+// The puzzles, in the order they run. The schedule wraps around when the
+// list runs out; the real schedule comes from the pipeline later.
 
 export type Puzzle = {
   /** Id of the answer in the city list. */
@@ -29,4 +29,12 @@ export const PUZZLES: Puzzle[] = [
   {cityId: 'bucharest', image: 'p/bucharest.webp', map: 'p/bucharest-map.webp', frameKm: 26},
   {cityId: 'chicago', image: 'p/chicago.webp', map: 'p/chicago-map.webp', frameKm: 40},
   {cityId: 'madrid', image: 'p/madrid.webp', map: 'p/madrid-map.webp', frameKm: 30},
+  {cityId: 'new-york', image: 'p/new-york.webp', map: 'p/new-york-map.webp', frameKm: 40},
+  {cityId: 'los-angeles', image: 'p/los-angeles.webp', map: 'p/los-angeles-map.webp', frameKm: 30},
+  {cityId: 'tokyo', image: 'p/tokyo.webp', map: 'p/tokyo-map.webp', frameKm: 40},
+  {cityId: 'rome', image: 'p/rome.webp', map: 'p/rome-map.webp', frameKm: 30},
+  {cityId: 'berlin', image: 'p/berlin.webp', map: 'p/berlin-map.webp', frameKm: 30},
+  {cityId: 'moscow', image: 'p/moscow.webp', map: 'p/moscow-map.webp', frameKm: 40},
+  {cityId: 'barcelona', image: 'p/barcelona.webp', map: 'p/barcelona-map.webp', frameKm: 30},
+  {cityId: 'amsterdam', image: 'p/amsterdam.webp', map: 'p/amsterdam-map.webp', frameKm: 30},
 ];

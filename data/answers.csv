@@ -1,0 +1,253 @@
+id,name,country,lat,lon,population,frame_km,difficulty,status
+paris,Paris,France,48.85341,2.3488,2138551,30,1,rendered
+london,London,United Kingdom,51.50853,-0.12574,8961989,40,1,rendered
+new-york,New York,United States,40.71427,-74.00597,8804190,40,1,rendered
+chicago,Chicago,United States,41.85003,-87.65005,2664452,40,1,rendered
+los-angeles,Los Angeles,United States,34.05223,-118.2436,3820914,30,1,rendered
+tokyo,Tokyo,Japan,35.6895,139.69171,9733276,40,1,rendered
+rome,Rome,Italy,41.89193,12.51133,2318895,30,1,rendered
+berlin,Berlin,Germany,52.52437,13.41053,3426354,30,1,rendered
+madrid,Madrid,Spain,40.4165,-3.70256,3255944,30,1,rendered
+moscow,Moscow,Russia,55.75204,37.61781,10381222,40,1,rendered
+barcelona,Barcelona,Spain,41.38879,2.15899,1686208,30,1,rendered
+amsterdam,Amsterdam,The Netherlands,52.37403,4.88969,741636,30,1,rendered
+san-francisco,San Francisco,United States,37.77493,-122.4194,827526,30,1,candidate
+washington,Washington,United States,38.89511,-77.03637,689545,30,1,candidate
+istanbul,Istanbul,Turkey,41.01384,28.94966,15701602,40,1,candidate
+dubai,Dubai,United Arab Emirates,25.07725,55.30927,3790000,30,1,candidate
+sydney,Sydney,Australia,-33.8678,151.20732,5638830,40,1,candidate
+rio-de-janeiro,Rio de Janeiro,Brazil,-22.9064,-43.18223,6747815,40,1,candidate
+cairo,Cairo,Egypt,30.06263,31.24967,9606916,40,1,candidate
+las-vegas,Las Vegas,United States,36.17497,-115.1372,641903,30,1,candidate
+miami,Miami,United States,25.77427,-80.19366,487014,30,1,candidate
+toronto,Toronto,Canada,43.65333,-79.38389,2794356,30,1,candidate
+mexico-city,Mexico City,Mexico,19.42847,-99.12766,12294193,40,1,candidate
+beijing,Beijing,China,39.9075,116.39723,18960744,40,1,candidate
+hong-kong,Hong Kong,Hong Kong,22.27832,114.17469,7396076,40,1,candidate
+singapore,Singapore,Singapore,1.28967,103.85007,5638700,40,1,candidate
+venice,Venice,Italy,45.43713,12.33265,51298,30,1,candidate
+vienna,Vienna,Austria,48.20849,16.37208,1691468,30,2,candidate
+prague,Prague,Czechia,50.08804,14.42076,1165581,30,2,candidate
+budapest,Budapest,Hungary,47.49835,19.04045,1741041,30,2,candidate
+lisbon,Lisbon,Portugal,38.72509,-9.1498,517802,30,2,candidate
+athens,Athens,Greece,37.98376,23.72784,664046,30,2,candidate
+dublin,Dublin,Ireland,53.33306,-6.24889,1024027,30,2,candidate
+brussels,Brussels,Belgium,50.85045,4.34878,1019022,30,2,candidate
+copenhagen,Copenhagen,Denmark,55.67594,12.56553,1153615,30,2,candidate
+stockholm,Stockholm,Sweden,59.32938,18.06871,1515017,30,2,candidate
+munich,Munich,Germany,48.13743,11.57549,1505005,30,2,candidate
+milan,Milan,Italy,45.46427,9.18951,1371498,30,2,candidate
+hamburg,Hamburg,Germany,53.55073,9.99302,1973896,30,2,candidate
+warsaw,Warsaw,Poland,52.22977,21.01178,1702139,30,2,candidate
+bucharest,Bucharest,Romania,44.43225,26.10626,1877155,26,2,rendered
+saint-petersburg,Saint Petersburg,Russia,59.93863,30.31413,5351935,40,2,candidate
+kyiv,Kyiv,Ukraine,50.45466,30.5238,2952301,30,2,candidate
+seoul,Seoul,South Korea,37.566,126.9784,10349312,40,2,candidate
+shanghai,Shanghai,China,31.22222,121.45806,24874500,40,2,candidate
+bangkok,Bangkok,Thailand,13.75398,100.50144,5104476,40,2,candidate
+mumbai,Mumbai,India,19.07283,72.88261,12691836,40,2,candidate
+delhi,Delhi,India,28.65195,77.23149,11034555,40,2,candidate
+buenos-aires,Buenos Aires,Argentina,-34.6131,-58.37723,2891082,30,2,candidate
+sao-paulo,São Paulo,Brazil,-23.5475,-46.63611,12400232,40,2,candidate
+boston,Boston,United States,42.35843,-71.05977,653833,30,2,candidate
+seattle,Seattle,United States,47.60621,-122.3320,780995,30,2,candidate
+houston,Houston,United States,29.76328,-95.36327,2314157,30,2,candidate
+philadelphia,Philadelphia,United States,39.95238,-75.16362,1573916,30,2,candidate
+montreal,Montreal,Canada,45.50884,-73.58781,1762949,30,2,candidate
+vancouver,Vancouver,Canada,49.24966,-123.1193,662248,30,2,candidate
+melbourne,Melbourne,Australia,-37.814,144.96332,5435590,40,2,candidate
+cape-town,Cape Town,South Africa,-33.9258,18.42322,4772846,30,2,candidate
+johannesburg,Johannesburg,South Africa,-26.2022,28.04363,9418183,40,2,candidate
+osaka,Osaka,Japan,34.69379,135.50107,2753862,30,2,candidate
+edinburgh,Edinburgh,United Kingdom,55.95206,-3.19648,514990,30,2,candidate
+zurich,Zurich,Switzerland,47.36667,8.55,415367,30,2,candidate
+oslo,Oslo,Norway,59.91273,10.74609,1082575,30,2,candidate
+helsinki,Helsinki,Finland,60.16952,24.93545,658864,30,2,candidate
+naples,Naples,Italy,40.85216,14.26811,909048,30,2,candidate
+florence,Florence,Italy,43.77925,11.24626,367150,30,2,candidate
+brasilia,Brasília,Brazil,-15.7797,-47.92972,2207718,30,2,candidate
+lyon,Lyon,France,45.74906,4.84789,520774,30,3,candidate
+marseille,Marseille,France,43.29695,5.38107,877215,30,3,candidate
+manchester,Manchester,United Kingdom,53.48095,-2.23743,568996,30,3,candidate
+glasgow,Glasgow,United Kingdom,55.86515,-4.25763,626410,30,3,candidate
+birmingham,Birmingham,United Kingdom,52.48142,-1.89983,1157603,30,3,candidate
+frankfurt,Frankfurt,Germany,50.11552,8.68417,650000,30,3,candidate
+cologne,Cologne,Germany,50.93333,6.95,1024621,30,3,candidate
+rotterdam,Rotterdam,The Netherlands,51.9225,4.47917,868135,30,3,candidate
+antwerp,Antwerp,Belgium,51.22047,4.40026,529247,30,3,candidate
+geneva,Geneva,Switzerland,46.20222,6.14569,201741,30,3,candidate
+turin,Turin,Italy,45.07049,7.68682,847287,30,3,candidate
+valencia,Valencia,Spain,39.47391,-0.37966,824340,30,3,candidate
+seville,Seville,Spain,37.38283,-5.97317,686741,30,3,candidate
+porto,Porto,Portugal,41.1485,-8.61097,252687,30,3,candidate
+krakow,Kraków,Poland,50.06143,19.93658,816614,30,3,candidate
+belgrade,Belgrade,Serbia,44.80401,20.46513,1273651,30,3,candidate
+zagreb,Zagreb,Croatia,45.81444,15.97798,663592,30,3,candidate
+sofia,Sofia,Bulgaria,42.69751,23.32415,1152556,30,3,candidate
+thessaloniki,Thessaloniki,Greece,40.64072,22.93493,317778,30,3,candidate
+riga,Riga,Latvia,56.946,24.10589,742572,30,3,candidate
+vilnius,Vilnius,Lithuania,54.68916,25.2798,542366,30,3,candidate
+tallinn,Tallinn,Estonia,59.43696,24.75353,394024,30,3,candidate
+minsk,Minsk,Belarus,53.90019,27.56653,1742124,30,3,candidate
+tbilisi,Tbilisi,Georgia,41.69143,44.83412,1049498,30,3,candidate
+tehran,Tehran,Iran,35.69439,51.42151,7153309,40,3,candidate
+baghdad,Baghdad,Iraq,33.34058,44.40088,7216000,40,3,candidate
+riyadh,Riyadh,Saudi Arabia,24.68773,46.72185,4205961,30,3,candidate
+doha,Doha,Qatar,25.28545,51.53096,344939,30,3,candidate
+abu-dhabi,Abu Dhabi,United Arab Emirates,24.45118,54.39696,1807000,30,3,candidate
+tel-aviv,Tel Aviv,Israel,32.08088,34.78057,432892,30,3,candidate
+karachi,Karachi,Pakistan,24.8608,67.0104,11624219,40,3,candidate
+lahore,Lahore,Pakistan,31.558,74.35071,13004135,40,3,candidate
+dhaka,Dhaka,Bangladesh,23.7104,90.40744,10356500,40,3,candidate
+kolkata,Kolkata,India,22.56263,88.36304,4631392,30,3,candidate
+bengaluru,Bengaluru,India,12.97194,77.59369,8495492,40,3,candidate
+chennai,Chennai,India,13.08784,80.27847,4681087,30,3,candidate
+hyderabad,Hyderabad,India,17.38405,78.45636,6993262,40,3,candidate
+jakarta,Jakarta,Indonesia,-6.21462,106.84513,8540121,40,3,candidate
+manila,Manila,Philippines,14.6042,120.9822,1600000,30,3,candidate
+kuala-lumpur,Kuala Lumpur,Malaysia,3.1412,101.68653,1453975,30,3,candidate
+ho-chi-minh-city,Ho Chi Minh City,Vietnam,10.82302,106.62965,14002598,40,3,candidate
+hanoi,Hanoi,Vietnam,21.0245,105.84117,8053663,40,3,candidate
+taipei,Taipei,Taiwan,25.05306,121.52639,7871900,40,3,candidate
+guangzhou,Guangzhou,China,23.11667,113.25,18676605,40,3,candidate
+shenzhen,Shenzhen,China,22.54554,114.0683,17494398,40,3,candidate
+chongqing,Chongqing,China,29.56026,106.55771,22000000,40,3,candidate
+kyoto,Kyoto,Japan,35.02107,135.75385,1463723,30,3,candidate
+nagoya,Nagoya,Japan,35.18147,136.90641,2332176,30,3,candidate
+busan,Busan,South Korea,35.10168,129.03004,3285147,30,3,candidate
+perth,Perth,Australia,-31.9522,115.8614,2384371,30,3,candidate
+brisbane,Brisbane,Australia,-27.4679,153.02809,2780063,30,3,candidate
+auckland,Auckland,New Zealand,-36.8485,174.76349,1547200,30,3,candidate
+lima,Lima,Peru,-12.0431,-77.02824,7737002,40,3,candidate
+bogota,Bogotá,Colombia,4.60971,-74.08175,7674366,40,3,candidate
+santiago,Santiago,Chile,-33.4569,-70.64827,4837295,30,3,candidate
+caracas,Caracas,Venezuela,10.48801,-66.87919,3000000,30,3,candidate
+havana,Havana,Cuba,23.13302,-82.38304,2163824,30,3,candidate
+nairobi,Nairobi,Kenya,-1.28333,36.81667,4397073,30,3,candidate
+addis-ababa,Addis Ababa,Ethiopia,9.02497,38.74689,3860000,30,3,candidate
+casablanca,Casablanca,Morocco,33.58831,-7.61138,3665954,30,3,candidate
+algiers,Algiers,Algeria,36.73225,3.08746,2364230,30,3,candidate
+tunis,Tunis,Tunisia,36.81897,10.16579,693210,30,3,candidate
+accra,Accra,Ghana,5.55602,-0.1969,1963264,30,3,candidate
+dakar,Dakar,Senegal,14.6937,-17.44406,2646503,30,3,candidate
+kinshasa,Kinshasa,Democratic Republic of the Congo,-4.32758,15.31357,16000000,40,3,candidate
+lagos,Lagos,Nigeria,6.45407,3.39467,15388000,40,3,candidate
+atlanta,Atlanta,United States,33.749,-84.38798,510823,30,3,candidate
+dallas,Dallas,United States,32.78306,-96.80667,1326087,30,3,candidate
+denver,Denver,United States,39.73915,-104.9847,729019,30,3,candidate
+phoenix,Phoenix,United States,33.44838,-112.0740,1650070,30,3,candidate
+detroit,Detroit,United States,42.33143,-83.04575,645705,30,3,candidate
+new-orleans,New Orleans,United States,29.95465,-90.07507,362701,30,3,candidate
+san-diego,San Diego,United States,32.71571,-117.1647,1404452,30,3,candidate
+minneapolis,Minneapolis,United States,44.97997,-93.26384,410939,30,3,candidate
+salt-lake-city,Salt Lake City,United States,40.76078,-111.8910,215548,30,3,candidate
+honolulu,Honolulu,United States,21.30694,-157.8583,350964,30,3,candidate
+calgary,Calgary,Canada,51.05011,-114.0852,1306784,30,3,candidate
+ottawa,Ottawa,Canada,45.41117,-75.69812,1017449,30,3,candidate
+montevideo,Montevideo,Uruguay,-34.9032,-56.18816,1270737,30,3,candidate
+quito,Quito,Ecuador,-0.22985,-78.52495,2781641,30,3,candidate
+medellin,Medellín,Colombia,6.245,-75.57151,1999979,30,3,candidate
+guadalajara,Guadalajara,Mexico,20.67738,-103.3474,1385629,30,3,candidate
+monterrey,Monterrey,Mexico,25.68435,-100.3172,1135512,30,3,candidate
+cluj-napoca,Cluj-Napoca,Romania,46.76667,23.6,286598,30,4,candidate
+timisoara,Timișoara,Romania,45.75372,21.22571,250849,30,4,candidate
+iasi,Iași,Romania,47.16667,27.6,378954,30,4,candidate
+bratislava,Bratislava,Slovakia,48.14816,17.10674,423737,30,4,candidate
+ljubljana,Ljubljana,Slovenia,46.05108,14.50513,272220,30,4,candidate
+sarajevo,Sarajevo,Bosnia and Herzegovina,43.84864,18.35644,696731,30,4,candidate
+skopje,Skopje,North Macedonia,41.99646,21.43141,474889,30,4,candidate
+tirana,Tirana,Albania,41.32744,19.81866,418495,30,4,candidate
+chisinau,Chișinău,Moldova,47.00902,28.85938,635994,30,4,candidate
+odesa,Odesa,Ukraine,46.48572,30.74383,1010537,30,4,candidate
+kharkiv,Kharkiv,Ukraine,49.98177,36.25475,1421125,30,4,candidate
+lviv,Lviv,Ukraine,49.83826,24.02324,717273,30,4,candidate
+gdansk,Gdańsk,Poland,54.35227,18.64912,487371,30,4,candidate
+wrocaw,Wrocław,Poland,51.10286,17.03006,672545,30,4,candidate
+poznan,Poznań,Poland,52.40692,16.92993,536151,30,4,candidate
+leipzig,Leipzig,Germany,51.33962,12.37129,504971,30,4,candidate
+dresden,Dresden,Germany,51.05089,13.73832,564904,30,4,candidate
+stuttgart,Stuttgart,Germany,48.78232,9.17702,612663,30,4,candidate
+dusseldorf,Düsseldorf,Germany,51.22319,6.77927,618685,30,4,candidate
+nuremberg,Nuremberg,Germany,49.45421,11.07752,515543,30,4,candidate
+bordeaux,Bordeaux,France,44.84124,-0.58046,265328,30,4,candidate
+toulouse,Toulouse,France,43.60426,1.44367,511684,30,4,candidate
+nice,Nice,France,43.70313,7.26608,342669,30,4,candidate
+nantes,Nantes,France,47.21725,-1.55336,325070,30,4,candidate
+lille,Lille,France,50.63391,3.05512,238695,30,4,candidate
+strasbourg,Strasbourg,France,48.58392,7.74553,274845,30,4,candidate
+bilbao,Bilbao,Spain,43.26271,-2.92528,347342,30,4,candidate
+malaga,Málaga,Spain,36.72016,-4.42034,592346,30,4,candidate
+zaragoza,Zaragoza,Spain,41.65606,-0.87734,686986,30,4,candidate
+bologna,Bologna,Italy,44.49381,11.33875,394843,30,4,candidate
+genoa,Genoa,Italy,44.40478,8.94439,580097,30,4,candidate
+palermo,Palermo,Italy,38.1166,13.3636,648260,30,4,candidate
+gothenburg,Gothenburg,Sweden,57.70716,11.96679,608462,30,4,candidate
+bergen,Bergen,Norway,60.39299,5.32415,294029,30,4,candidate
+reykjavik,Reykjavik,Iceland,64.13548,-21.89541,118918,30,4,candidate
+liverpool,Liverpool,United Kingdom,53.41058,-2.97794,496770,30,4,candidate
+leeds,Leeds,United Kingdom,53.79648,-1.54785,536280,30,4,candidate
+bristol,Bristol,United Kingdom,51.45523,-2.59665,479024,30,4,candidate
+cardiff,Cardiff,United Kingdom,51.48,-3.18,372089,30,4,candidate
+belfast,Belfast,United Kingdom,54.59682,-5.92541,348005,30,4,candidate
+baku,Baku,Azerbaijan,40.37767,49.89201,2351300,30,4,candidate
+yerevan,Yerevan,Armenia,40.17765,44.5126,1144700,30,4,candidate
+almaty,Almaty,Kazakhstan,43.25249,76.9115,1977011,30,4,candidate
+tashkent,Tashkent,Uzbekistan,41.26465,69.21627,1978028,30,4,candidate
+ankara,Ankara,Turkey,39.91987,32.85427,3517182,30,4,candidate
+izmir,Izmir,Turkey,38.41273,27.13838,2938292,30,4,candidate
+amman,Amman,Jordan,31.95522,35.94503,1275857,30,4,candidate
+beirut,Beirut,Lebanon,33.89332,35.50157,1916100,30,4,candidate
+kuwait-city,Kuwait City,Kuwait,29.367,47.97429,60064,30,4,candidate
+muscat,Muscat,Oman,23.58413,58.40778,797000,30,4,candidate
+colombo,Colombo,Sri Lanka,6.93548,79.84868,648034,30,4,candidate
+kathmandu,Kathmandu,Nepal,27.70169,85.3206,1442271,30,4,candidate
+yangon,Yangon,Myanmar,16.80528,96.15611,4477638,30,4,candidate
+phnom-penh,Phnom Penh,Cambodia,11.56245,104.91601,1573544,30,4,candidate
+ulaanbaatar,Ulaanbaatar,Mongolia,47.90771,106.88324,844818,30,4,candidate
+wuhan,Wuhan,China,30.58333,114.26667,13739000,40,4,candidate
+chengdu,Chengdu,China,30.66667,104.06667,20937757,40,4,candidate
+xi-an,Xi'an,China,34.25833,108.92861,12952907,40,4,candidate
+tianjin,Tianjin,China,39.14222,117.17667,13866009,40,4,candidate
+sapporo,Sapporo,Japan,43.06667,141.35,1973832,30,4,candidate
+fukuoka,Fukuoka,Japan,33.6,130.41667,1612392,30,4,candidate
+adelaide,Adelaide,Australia,-34.9286,138.59863,1469163,30,4,candidate
+wellington,Wellington,New Zealand,-41.2866,174.77557,381900,30,4,candidate
+canberra,Canberra,Australia,-35.2834,149.12807,367752,30,4,candidate
+portland,Portland,United States,45.52345,-122.6762,652503,30,4,candidate
+pittsburgh,Pittsburgh,United States,40.44062,-79.99589,304391,30,4,candidate
+st-louis,St. Louis,United States,38.62727,-90.19789,279695,30,4,candidate
+kansas-city,Kansas City,United States,39.09973,-94.57857,475378,30,4,candidate
+nashville,Nashville,United States,36.16589,-86.78444,689447,30,4,candidate
+austin,Austin,United States,30.26715,-97.74306,974447,30,4,candidate
+san-antonio,San Antonio,United States,29.42412,-98.49363,1526656,30,4,candidate
+cleveland,Cleveland,United States,41.4995,-81.69541,365379,30,4,candidate
+baltimore,Baltimore,United States,39.29038,-76.61219,585708,30,4,candidate
+tampa,Tampa,United States,27.94752,-82.45843,414547,30,4,candidate
+orlando,Orlando,United States,28.53834,-81.37924,334854,30,4,candidate
+edmonton,Edmonton,Canada,53.55014,-113.4687,1010899,30,4,candidate
+winnipeg,Winnipeg,Canada,49.8844,-97.14704,749607,30,4,candidate
+quebec,Quebec,Canada,46.81228,-71.21454,531902,30,4,candidate
+panama-city,Panama City,Panama,8.9936,-79.51973,408168,30,4,candidate
+guatemala-city,Guatemala City,Guatemala,14.64072,-90.51327,994938,30,4,candidate
+santo-domingo,Santo Domingo,Dominican Republic,18.47186,-69.89232,2201941,30,4,candidate
+san-juan,San Juan,Puerto Rico,18.46633,-66.10572,418140,30,4,candidate
+la-paz,La Paz,Bolivia,-16.5,-68.15,2004652,30,4,candidate
+asuncion,Asunción,Paraguay,-25.2864,-57.647,1482200,30,4,candidate
+porto-alegre,Porto Alegre,Brazil,-30.0328,-51.23019,1488252,30,4,candidate
+salvador,Salvador,Brazil,-12.9756,-38.49096,2711840,30,4,candidate
+recife,Recife,Brazil,-8.05389,-34.88111,1653461,30,4,candidate
+belo-horizonte,Belo Horizonte,Brazil,-19.9208,-43.93778,2721564,30,4,candidate
+curitiba,Curitiba,Brazil,-25.4277,-49.27306,1948626,30,4,candidate
+fortaleza,Fortaleza,Brazil,-3.71722,-38.54306,2400000,30,4,candidate
+luanda,Luanda,Angola,-8.83682,13.23432,2776168,30,4,candidate
+dar-es-salaam,Dar es Salaam,Tanzania,-6.82349,39.26951,5383728,40,4,candidate
+kampala,Kampala,Uganda,0.31628,32.58219,1680600,30,4,candidate
+abuja,Abuja,Nigeria,9.05785,7.49508,2690000,30,4,candidate
+abidjan,Abidjan,Ivory Coast,5.35444,-4.00167,6321017,40,4,candidate
+maputo,Maputo,Mozambique,-25.9655,32.58322,1254837,30,4,candidate
+lusaka,Lusaka,Zambia,-15.4066,28.28713,2212301,30,4,candidate
+harare,Harare,Zimbabwe,-17.8277,31.05337,1542813,30,4,candidate
+durban,Durban,South Africa,-29.8579,31.0292,3338026,30,4,candidate
+pretoria,Pretoria,South Africa,-25.7448,28.18783,2112693,30,4,candidate
+alexandria,Alexandria,Egypt,31.20176,29.91582,5263542,40,4,candidate
+marrakesh,Marrakesh,Morocco,31.63416,-7.99994,995871,30,4,candidate
