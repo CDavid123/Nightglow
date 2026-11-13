@@ -7,13 +7,13 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "preview:astryx": "vite --config prototype/astryx-preview/vite.config.mjs"
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
   },
   "private": true,
   "dependencies": {
-    "@astryxdesign/cli": "^0.7.13",
-    "@astryxdesign/core": "^0.7.13",
-    "@astryxdesign/theme-neutral": "^0.7.13",
+    "@astryxdesign/cli": "^0.7.15",
+    "@astryxdesign/core": "^0.7.15",
+    "@astryxdesign/theme-neutral": "^0.7.15",
     "@stylexjs/stylex": "^0.19.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
