@@ -241,6 +241,41 @@ body,
   }
 }
 
+/* Short and sideways (a phone held sideways, or a laptop at 200% zoom): a
+   full-width square picture would push everything else below the first view. */
+@media (max-height: 520px) and (orientation: landscape) {
+  /* Title: as in the wide layout, the picture fills the window and the rest lies over it. */
+  .ng-stage {
+    container-type: size;
+  }
+
+  .ng-stage .ng-dial {
+    width: min(100cqw, 100cqh);
+  }
+
+  .ng-title .ng-stage {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The space above keeps the name clear of the buttons in the top corner. */
+  .ng-title-body {
+    margin-top: auto;
+    padding-top: var(--spacing-10);
+  }
+
+  /* The name is capped by height too, so the Play button stays in view. */
+  .ng-title .ng-giant-text {
+    font-size: min(calc(100cqw / var(--units)), 20dvh);
+  }
+
+  /* Game and result: the whole picture fits in the height, centred. */
+  .ng-picture .ng-dial {
+    width: min(100%, 78dvh);
+    margin-inline: auto;
+  }
+}
+
 /* Play pressed: the giant name travels to the corner (see `start` in App.tsx). */
 ::view-transition-group(wordmark) {
   animation-duration: 0.7s;
