@@ -1,13 +1,15 @@
-// Where the player picks a city and submits it. A guess can only be a city
-// from the list, so this is a searchable picker and not a free text box.
+// Where the player names a city. Typing the full name and pressing Enter (or
+// the Guess button) is a guess. The list under the box only suggests: picking
+// from it is a guess too, but nobody has to. A guess is always a city from
+// the list, so a name the list does not know is refused with a message.
 
-import {useMemo, useState} from 'react';
+import {useMemo, useState, type FormEvent, type KeyboardEvent} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {HStack} from '@astryxdesign/core/HStack';
 import {StackItem} from '@astryxdesign/core/Stack';
 import {Typeahead} from '@astryxdesign/core/Typeahead';
-import type {SearchableItem, SearchSource} from '@astryxdesign/core/Typeahead';
-import {searchCities, type City} from '../lib/cities';
+import type {SearchSource} from '@astryxdesign/core/Typeahead';
+import {exactCity, searchCities, type City} from '../lib/cities';
 
 type GuessFormProps = {
   cities: City[];
@@ -17,41 +19,77 @@ type GuessFormProps = {
 };
 
 export function GuessForm({cities, guessedIds, onGuess}: GuessFormProps) {
-  const [picked, setPicked] = useState<SearchableItem | null>(null);
+  const [query, setQuery] = useState('');
+  const [problem, setProblem] = useState<string>();
 
-  const searchSource = useMemo<SearchSource>(() => {
-    const open = cities.filter(city => !guessedIds.includes(city.id));
-    return {
-      search: (query: string) =>
-        searchCities(query, open).map(city => ({id: city.id, label: `${city.name}, ${city.country}`})),
+  const open = useMemo(() => cities.filter(city => !guessedIds.includes(city.id)), [cities, guessedIds]);
+  const searchSource = useMemo<SearchSource>(
+    () => ({
+      search: (text: string) => searchCities(text, open).map(city => ({id: city.id, label: `${city.name}, ${city.country}`})),
       bootstrap: () => [],
-    };
-  }, [cities, guessedIds]);
+    }),
+    [open],
+  );
 
-  const submit = () => {
-    if (!picked) return;
-    onGuess(String(picked.id));
-    setPicked(null);
+  // Guess the city whose full name is in the box.
+  const guessTyped = () => {
+    if (!query.trim()) return;
+    const city = exactCity(query, cities);
+    if (!city) setProblem(`No city called "${query.trim()}". Type the full name or pick a suggestion.`);
+    else if (guessedIds.includes(city.id)) setProblem('You already guessed that city.');
+    else onGuess(city.id);
+  };
+
+  // The list highlights its first suggestion by itself, and Enter would pick
+  // it: "par" and Enter would guess Paris. So Enter picks from the list only
+  // after the player has moved through it with the arrow keys. Otherwise it
+  // is handled here, before the list sees it, and guesses the typed name.
+  const [hasMovedInList, setHasMovedInList] = useState(false);
+  const onKeyDownCapture = (event: KeyboardEvent) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') setHasMovedInList(true);
+    if (event.key === 'Enter' && !hasMovedInList) {
+      event.preventDefault();
+      event.stopPropagation();
+      guessTyped();
+    }
   };
 
   return (
-    <HStack gap={2} vAlign="end">
+    <HStack
+      as="form"
+      gap={2}
+      vAlign="start"
+      onKeyDownCapture={onKeyDownCapture}
+      onSubmit={(event: FormEvent) => {
+        event.preventDefault();
+        guessTyped();
+      }}>
       <StackItem size="fill">
         <Typeahead
           label="Your guess"
           isLabelHidden
-          placeholder="Type a city"
+          placeholder="Type a city and press Enter"
           searchSource={searchSource}
-          value={picked}
-          onChange={setPicked}
+          value={null}
+          onChange={item => item && onGuess(String(item.id))}
+          onChangeQuery={text => {
+            setQuery(text);
+            setProblem(undefined);
+            setHasMovedInList(false);
+          }}
+          status={problem ? {type: 'error', message: problem} : undefined}
+          statusVariant="detached"
           debounceMs={0}
           maxMenuItems={5}
           emptySearchText="No city in the list matches"
+          hasAutoFocus
           size="lg"
           width="100%"
         />
       </StackItem>
-      <Button label="Guess" variant="primary" size="lg" isDisabled={!picked} onClick={submit} />
+      <StackItem>
+        <Button label="Guess" type="submit" variant="primary" size="lg" />
+      </StackItem>
     </HStack>
   );
 }

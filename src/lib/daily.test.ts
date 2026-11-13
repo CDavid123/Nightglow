@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {puzzleNumber, scheduleIndex} from './daily';
+import {countdownToMidnight, puzzleNumber, scheduleIndex} from './daily';
 
 // Dates are built from local parts, the same way the game reads them.
 const local = (y: number, m: number, d: number, h = 12, min = 0) => new Date(y, m - 1, d, h, min);
@@ -34,5 +34,12 @@ describe('scheduleIndex', () => {
   });
   it('stays in range for a date before launch', () => {
     expect(scheduleIndex(0, 5)).toBe(4);
+  });
+});
+
+describe('countdownToMidnight', () => {
+  it('counts down to the next local midnight', () => {
+    expect(countdownToMidnight(local(2026, 11, 12, 16, 17))).toBe('07:43:00');
+    expect(countdownToMidnight(new Date(2026, 10, 12, 23, 59, 59))).toBe('00:00:01');
   });
 });

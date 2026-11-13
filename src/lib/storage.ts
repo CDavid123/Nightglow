@@ -7,21 +7,40 @@ import type {Game} from './game';
 export const STORAGE_KEY = 'nightglow';
 export const BACKUP_KEY = 'nightglow-unreadable';
 
+export type Settings = {
+  units: 'km' | 'mi';
+  /** Turn off glides, shimmer and the pointer shift, whatever the device says. */
+  reducedMotion: boolean;
+  /** Draw the lights in white only, with stronger steps between bright and dim. */
+  strongContrast: boolean;
+};
+
+export const defaultSettings = (): Settings => ({units: 'km', reducedMotion: false, strongContrast: false});
+
 export type Saved = {
-  version: 1;
+  version: 2;
   /** One entry per puzzle number the player has started. */
   games: Record<number, Game>;
+  settings: Settings;
 };
 
 /** The part of localStorage this module needs. Tests pass a fake one. */
 export type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
-export const emptySave = (): Saved => ({version: 1, games: {}});
+export const emptySave = (): Saved => ({version: 2, games: {}, settings: defaultSettings()});
 
-function isSaved(value: unknown): value is Saved {
-  if (typeof value !== 'object' || value === null) return false;
-  const candidate = value as {version?: unknown; games?: unknown};
-  return candidate.version === 1 && typeof candidate.games === 'object' && candidate.games !== null;
+/**
+ * Turn a parsed value into the current save, or undefined if it is not one.
+ * Version 1 had no settings; its games are kept and the settings start at
+ * their defaults. Settings missing from a version 2 save are filled in too.
+ */
+function upgrade(value: unknown): Saved | undefined {
+  if (typeof value !== 'object' || value === null) return undefined;
+  const candidate = value as {version?: unknown; games?: unknown; settings?: unknown};
+  if (candidate.version !== 1 && candidate.version !== 2) return undefined;
+  if (typeof candidate.games !== 'object' || candidate.games === null) return undefined;
+  const settings = typeof candidate.settings === 'object' && candidate.settings !== null ? candidate.settings : {};
+  return {version: 2, games: candidate.games as Saved['games'], settings: {...defaultSettings(), ...settings}};
 }
 
 /**
@@ -35,8 +54,8 @@ export function load(store: Store | undefined): Saved {
     const raw = store.getItem(STORAGE_KEY);
     if (raw === null) return emptySave();
     try {
-      const value: unknown = JSON.parse(raw);
-      if (isSaved(value)) return value;
+      const saved = upgrade(JSON.parse(raw));
+      if (saved) return saved;
     } catch {
       // Not JSON: fall through to the backup below.
     }

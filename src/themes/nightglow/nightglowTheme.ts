@@ -16,11 +16,11 @@ export const nightglowTheme = defineTheme({
   typography: {
     scale: {base: 16, ratio: 1.2},
     body: {family: 'Figtree', fallbacks: 'system-ui, -apple-system, sans-serif'},
-    // Jost is the thin geometric face of the wordmark and the reveal title.
+    // Bricolage Grotesque is the display face: the wordmark, headlines and city names.
     heading: {
-      family: 'Jost',
+      family: 'Bricolage Grotesque',
       fallbacks: 'Figtree, system-ui, sans-serif',
-      weight: 'normal',
+      weight: 'semibold',
     },
   },
 
@@ -60,5 +60,20 @@ export const nightglowTheme = defineTheme({
     '--nightglow-airglow': '#6fd3b0',
     '--nightglow-moon-dark': '#242d43',
     '--nightglow-glass': '#0d132194',
+  },
+
+  // Bigger, rounder controls than Neutral: the game has few of them, so each one is large.
+  components: {
+    button: {
+      base: {borderRadius: '14px'},
+      'size:lg': {minHeight: '56px', paddingInline: '24px'},
+    },
+    card: {
+      base: {borderRadius: '14px'},
+    },
+    // The city picker is as tall as the Guess button beside it.
+    typeahead: {
+      'size:lg': {minHeight: '56px', borderRadius: '14px', fontSize: '1.0625rem'},
+    },
   },
 });

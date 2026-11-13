@@ -7,16 +7,40 @@ A daily browser game: name a city from its street lights, which brighten with ea
 - `NIGHTGLOW_BRIEF.md`: the original brief.
 - `docs/00` to `docs/07`: the plan. Where the docs and the brief disagree, the docs are newer.
 - Items marked **proposed** or **open** in the docs are not settled. Ask David before building on them.
+- Settled on 2026-11-11: React and Astryx for the whole game, a custom Nightglow theme, one image per puzzle with the dial in the browser, local-midnight rollover, the full-bleed layout with a glass panel, 150 puzzles at launch.
 
 ## Current phase
 
-Planning is finished. **Do not scaffold the app or write game code until David says "start building".** `prototype/` is throwaway work from planning and is not the app.
+Rebuilding the screens in three checkpoints (David, 2026-11-12). Checkpoints 1 and 2 are built and waiting for David's test:
+
+- Layout: at 900px and wider, a square image flush left and full height, with the panel taking the rest; narrower, the panel sits under the image. No header bar.
+- Title screen, six guess slots, result with brightness slider and Lights/Map switch, stats, how to play, settings (units, reduce motion, stronger contrast).
+- Guess input works like Globle: a fully typed name plus Enter is a guess; the dropdown only suggests.
+- Guessable cities: the hand-written answers in `src/data/cities.ts` plus `public/cities.json` (34,149 cities from GeoNames, built by `pipeline/cities.py`, loaded after the first screen).
+- Under `npm run dev` only, `?n=3` plays puzzle 3 and the result shows a "Next city (testing only)" button.
+
+Next is checkpoint 3: about, privacy and terms pages, favicon, share image, accessibility pass. Stop after each step so David can test.
+
+`prototype/` is throwaway work from planning and is not the app.
+
+## Stack
+
+- React 19 and Astryx 0.7.13, built with Vite, in TypeScript. Tests with Vitest.
+- `src/lib/`: rules and maths as pure functions with tests. `src/components/`: React components. `src/data/`: the city and puzzle lists. `src/themes/nightglow/`: the Astryx theme.
+- `pipeline/render.py`: renders one city's image into `public/p/`. `pipeline/map.py`: draws its labelled map. `pipeline/cities.py`: builds the world city list.
+- Commands: `npm run dev`, `npm run typecheck`, `npm test`, `npm run build`.
+
+## Astryx in this project
+
+- Use Astryx components for everything they cover: layout stacks, text, headings, buttons, the city picker (`Typeahead`), lists, and later dialogs and sheets. Read `npx astryx component <Name>` before using one.
+- Colours and type come from the Nightglow theme (`src/themes/nightglow/nightglowTheme.ts`). After editing it run `npx astryx theme build src/themes/nightglow/nightglowTheme.ts`. Never hand-edit `astryx-themes.js` or the built theme files.
+- **Agreed exceptions** to the "no raw elements, no CSS file" rules below: the canvas image (`Dial.tsx`), the moons (`Moons.tsx`), the direction arrow, and the glass panel and page frame in `src/styles/game.css`. Astryx has no component for these. Keep new exceptions out unless David agrees. `astryx doctor` reports them as warnings; that is expected.
 
 ## How to work
 
 - **Small steps.** One feature at a time, then stop so David can test it.
 - **Explain before writing.** Say what a new file is for before creating it, and summarise changes after. David must be able to explain every line in an interview.
-- **Design is the priority.** Show a prototype or mockup before building any visual change. Use the `frontend-design` skill for all UI work. David dislikes harsh yellow on black, gradient cards with pills, and anything that looks templated.
+- **Design is the priority.** Use the `frontend-design` skill and Astryx together for all UI work: design the look first, then build it as a working screen in the app with Astryx components and the theme. Do not show separate HTML mockups. David dislikes harsh yellow on black, gradient cards with pills, and anything that looks templated.
 - **Keep it simple.** No new library, service or abstraction without asking David first.
 - **Free only.** The budget is the domain. Do not suggest paid services.
 - **Verify, then claim.** Check licences, data sources and tools at the source and link them. Mark anything unchecked as unverified.
@@ -34,7 +58,7 @@ Planning is finished. **Do not scaffold the app or write game code until David s
 
 ## Conventions
 
-- TypeScript, strict. Pure logic (`daily`, `geo`, `share`, `stats`, `storage`) has no browser calls and has unit tests.
+- TypeScript, strict. Pure logic in `src/lib/` has no browser calls and has unit tests beside it.
 - Run type-check and tests before saying a step is done. Check the result before committing.
 - Small commits with plain messages.
 - Pipeline scripts are Python and live in `pipeline/`. They process one city at a time and delete raw downloads, because the laptop's disk is small.
@@ -47,7 +71,7 @@ Planning is finished. **Do not scaffold the app or write game code until David s
 - Browser tests: `playwright-core` with the Chromium already in `~/.cache/ms-playwright/`. Headless `--virtual-time-budget` screenshots do not run canvas animations.
 
 <!-- ASTRYX:START -->
-Astryx v0.7.13 · 174 components
+Astryx v0.7.15 · 174 components
 CLI: run every command as `npx astryx <cmd>` (shown below as `astryx ...`).
 
 SETUP (once, in app entry e.g. main.tsx) — without these, components render unstyled:

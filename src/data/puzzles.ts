@@ -10,17 +10,23 @@ export type Puzzle = {
   frameKm: number;
   /** One line shown after the game about what the lights show. Optional. */
   note?: string;
+  /** Web page that backs up the note. A note is shown with its source. */
+  source?: string;
+  /** Labelled map of the same frame, in public/p/, drawn by pipeline/map.py. Optional. */
+  map?: string;
 };
 
 export const PUZZLES: Puzzle[] = [
   {
     cityId: 'paris',
     image: 'p/paris.webp',
+    map: 'p/paris-map.webp',
     frameKm: 30,
     note: 'The dark ribbon through the centre is the Seine. The bright ring around the city is the Boulevard Périphérique.',
+    source: 'https://en.wikipedia.org/wiki/Boulevard_P%C3%A9riph%C3%A9rique',
   },
-  {cityId: 'london', image: 'p/london.webp', frameKm: 40},
-  {cityId: 'bucharest', image: 'p/bucharest.webp', frameKm: 26},
-  {cityId: 'chicago', image: 'p/chicago.webp', frameKm: 40},
-  {cityId: 'madrid', image: 'p/madrid.webp', frameKm: 30},
+  {cityId: 'london', image: 'p/london.webp', map: 'p/london-map.webp', frameKm: 40},
+  {cityId: 'bucharest', image: 'p/bucharest.webp', map: 'p/bucharest-map.webp', frameKm: 26},
+  {cityId: 'chicago', image: 'p/chicago.webp', map: 'p/chicago-map.webp', frameKm: 40},
+  {cityId: 'madrid', image: 'p/madrid.webp', map: 'p/madrid-map.webp', frameKm: 30},
 ];

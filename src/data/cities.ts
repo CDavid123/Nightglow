@@ -1,5 +1,6 @@
-// Cities a player can guess. This short hand-written list is enough for the
-// playable core; the full list will be generated from GeoNames by the pipeline.
+// Cities a player can guess. The hand-written list below holds the puzzle
+// answers and is part of the page. The world list (about 34,000 cities from
+// GeoNames, built by pipeline/cities.py) is a separate file loaded afterwards.
 
 import type {City} from '../lib/cities';
 
@@ -75,6 +76,27 @@ export const CITIES: City[] = [
   city('washington', 'Washington', 'United States', 38.9072, -77.0369, ['Washington DC']),
   city('zurich', 'Zurich', 'Switzerland', 47.3769, 8.5417, ['Zürich']),
 ];
+
+type WorldFile = {
+  countries: string[];
+  /** GeoNames id, name, index into countries, latitude, longitude, other names. */
+  cities: [number, string, number, number, number, string[]?][];
+};
+
+/** Download the world list. Rejects if the file cannot be fetched. */
+export async function loadWorldCities(url: string): Promise<City[]> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`City list: HTTP ${response.status}`);
+  const file = (await response.json()) as WorldFile;
+  return file.cities.map(([id, name, country, lat, lon, alternateNames]) => ({
+    id: `g${id}`,
+    name,
+    country: file.countries[country] ?? '',
+    lat,
+    lon,
+    ...(alternateNames ? {alternateNames} : {}),
+  }));
+}
 
 const BY_ID = new Map(CITIES.map(entry => [entry.id, entry]));
 

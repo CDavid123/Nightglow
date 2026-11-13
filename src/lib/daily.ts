@@ -21,3 +21,11 @@ export function puzzleNumber(now: Date): number {
 export function scheduleIndex(number: number, scheduleLength: number): number {
   return (((number - 1) % scheduleLength) + scheduleLength) % scheduleLength;
 }
+
+/** Time left until the next local midnight, as hours:minutes:seconds. */
+export function countdownToMidnight(now: Date): string {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const seconds = Math.max(0, Math.ceil((midnight.getTime() - now.getTime()) / 1000));
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
+}

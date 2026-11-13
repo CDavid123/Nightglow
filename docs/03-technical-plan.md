@@ -7,8 +7,8 @@ Status words as in `00-questions-and-findings.md`.
 | Part | Choice | Status |
 |---|---|---|
 | Hosting | Cloudflare Pages, static, built from the private GitHub repo | decided |
-| Build | Vite with TypeScript | proposed |
-| UI | Open since 2026-11-11: see "Astryx" below. Was: no framework, plain TypeScript modules and one canvas. | open |
+| Build | Vite with TypeScript | decided |
+| UI | React 19 with Astryx 0.7.13 and a custom Nightglow theme (David, 2026-11-11) | decided |
 | Tests | Vitest for units, Playwright for one full game | proposed |
 | Pipeline | Python, separate from the site (see `02-data-pipeline.md`) | proposed |
 | Backend | None in version 1 | decided |
@@ -17,21 +17,15 @@ Status words as in `00-questions-and-findings.md`.
 
 **Why not plain HTML and CSS without a build.** TypeScript catches mistakes in the date and distance maths, and Vite gives hashed file names and a dev server for almost no configuration.
 
-## Astryx (open)
+## Astryx (decided 2026-11-11)
 
-After this plan was written, David installed Astryx (Meta's React design system, `@astryxdesign/*` 0.7.13) in this repo and set a rule to use it for frontend work. That conflicts with "no framework" above and has to be settled before milestone 2.
+David chose React and Astryx for the whole game, with a custom theme extending Neutral. The sections "Why no framework" above and the architecture and budget below were written before that decision; where they differ, this section and `CLAUDE.md` are current.
 
-Measured on the throwaway preview in `prototype/astryx-preview/` (one page, about a dozen components): **241 KB of JavaScript and 48 KB of CSS, compressed**. The budget below allows 60 KB for all HTML, CSS and JavaScript.
+Measured on the playable core build (2026-11-11), compressed: JavaScript 212 KB, CSS 49 KB, so about 262 KB of code. The Paris image is 411 KB as WebP at 1200 pixels. First load is therefore about 675 KB plus fonts, against the 500 KB target below. Not yet tested on a real phone. Ways to cut it later: a smaller image (1000 pixels or lower quality), self-hosted fonts, and loading dialogs only when opened.
 
-| Option | What it means | Trade-off |
-|---|---|---|
-| A. Astryx for controls, custom canvas and sheet | React app. Buttons, input, dialogs, lists from Astryx; the image, glass sheet and moons hand-built. | About 290 KB before the image, roughly five times the budget. The "under 2 seconds" target is at risk on phones. Astryx's "no raw div, no hex" rules do not fit the custom parts. |
-| B. Astryx for secondary pages only | Game screen stays plain TypeScript. Stats, settings, about and archive pages use Astryx and load separately. | Two ways of building UI in one project. The game stays fast. |
-| C. No Astryx in this project | As originally proposed. | Goes against David's new rule. |
+Astryx's "no raw elements, no CSS file" rules cannot hold for the canvas image, the moons, the arrow and the glass panel. Those are agreed exceptions, kept in `Dial.tsx`, `Moons.tsx`, `GuessList.tsx` and `src/styles/game.css`.
 
-Recommendation: B, or A if a real phone test shows the first image still appears in under 2 seconds. The size figure is from an untuned preview; a production build that imports fewer components may be smaller (unverified).
-
-## Rendering the dial in the browser (proposed, changes the brief)
+## Rendering the dial in the browser (decided 2026-11-11, changes the brief)
 
 The brief asks for six pre-rendered images per puzzle. I recommend one image and a canvas:
 

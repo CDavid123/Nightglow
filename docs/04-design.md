@@ -2,9 +2,9 @@
 
 Status words as in `00-questions-and-findings.md`. Design is the priority of this project (David, 2026-11-11). Nothing here is built into the real app before David has seen it as a prototype.
 
-## Astryx (open)
+## Astryx (decided 2026-11-11)
 
-David installed the Astryx design system on 2026-11-11 and is comparing its seven themes in `prototype/astryx-preview/`. No theme is picked. How Astryx fits with the custom look below is not settled; the options and the measured size are in `03-technical-plan.md`. Until David decides, the tokens and components below describe the hand-built prototype he approved, not an Astryx theme.
+The game is built with Astryx components and a custom theme, `src/themes/nightglow/nightglowTheme.ts`, which extends Neutral with the colours and type below. The image, moons, arrow and glass panel are hand-built because Astryx has no component for them.
 
 ## Where the direction comes from
 
@@ -14,9 +14,9 @@ David installed the Astryx design system on 2026-11-11 and is comparing its seve
 
 So: the image is the whole top of the screen, the controls float over it on glass, the light is honey rather than yellow, and the one cool accent is airglow green.
 
-## Direction: "Window seat" (proposed)
+## Direction: "Window seat" (decided 2026-11-11)
 
-David liked the playable prototype, which uses this layout. He has not compared it against the two other sketches in `prototype/mockups/` (round window, framed plate), so this stays proposed until he confirms.
+David chose the full-bleed image with a glass panel.
 
 ```
 +----------------------------+
