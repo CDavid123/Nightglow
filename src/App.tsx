@@ -22,6 +22,7 @@ import {GuessSlots} from './components/GuessSlots';
 import {Reveal} from './components/Reveal';
 import {Title} from './components/Title';
 import {Toolbar} from './components/Toolbar';
+import {TestBar} from './components/TestBar'; // TEMPORARY TEST MODE
 import {HowToPlay} from './components/HowToPlay';
 import {InfoDialog, type InfoPage} from './components/InfoDialog';
 import {PictureControls, type ImageView} from './components/PictureControls';
@@ -55,7 +56,7 @@ export function App() {
   const puzzle = PUZZLES[scheduleIndex(number, PUZZLES.length)]!;
   const answer = cityById(puzzle.cityId);
 
-  const [game, setGame] = useState<Game>(() => load(browserStore()).games[number] ?? newGame());
+  const [game, setGame] = useState<Game>(() => (TEST_NUMBER ? undefined : load(browserStore()).games[number]) ?? newGame()); // TEMPORARY TEST MODE: a test game always starts fresh
   const [isSaved, setIsSaved] = useState(true);
   const [settings, setSettings] = useState<Settings>(() => load(browserStore()).settings);
   const [dialog, setDialog] = useState<'help' | 'stats' | 'settings' | InfoPage | null>(null);
@@ -65,7 +66,7 @@ export function App() {
   // What a screen reader is told after each guess. Empty until the first guess of this visit.
   const [announcement, setAnnouncement] = useState('');
   // The title screen shows until Play is pressed, unless a game is already under way.
-  const [hasStarted, setHasStarted] = useState(() => game.guesses.length > 0 || game.status !== 'playing');
+  const [hasStarted, setHasStarted] = useState(() => Boolean(TEST_NUMBER) || game.guesses.length > 0 || game.status !== 'playing'); // TEMPORARY TEST MODE: skips the title
   // The answers are guessable at once; the world list joins them when it has
   // downloaded. If it fails, the game still works with the short list.
   const [cities, setCities] = useState(CITIES);
@@ -80,7 +81,7 @@ export function App() {
   useEffect(() => {
     const store = browserStore();
     const saved = load(store);
-    setIsSaved(save(store, {...saved, games: {...saved.games, [number]: game}, settings}));
+    setIsSaved(save(store, {...saved, games: TEST_NUMBER ? saved.games : {...saved.games, [number]: game}, settings})); // TEMPORARY TEST MODE: test games are not saved
   }, [game, number, settings]);
 
   // The stylesheet reads this attribute to switch off its own transitions.
@@ -220,6 +221,8 @@ export function App() {
   return (
     <>
       {page}
+      {/* TEMPORARY TEST MODE */}
+      {TEST_NUMBER && <TestBar number={scheduleIndex(number, PUZZLES.length) + 1} total={PUZZLES.length} onSolve={() => guess(answer.id)} />}
       {hasStarted && isWide && isFinished && (
         <Reveal answer={answer} isHidden={view === 'map'}>
           {credits}

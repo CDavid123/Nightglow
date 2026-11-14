@@ -6,5 +6,7 @@ export default defineConfig({
   // Relative paths, so the built site works from any folder or host.
   base: './',
   build: {outDir: 'dist', emptyOutDir: true},
+  // TEMPORARY TEST MODE: a new value at every `npm run dev`, so main.tsx can tell a new run and reset the saved games.
+  define: {'import.meta.env.VITE_DEV_RUN': JSON.stringify(String(Date.now()))},
   test: {include: ['src/**/*.test.ts']},
 });

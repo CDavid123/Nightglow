@@ -13,6 +13,15 @@ import {themes, defaultThemeSlug} from '../astryx-themes';
 // The hand-written styles for the parts Astryx has no component for.
 import './styles/game.css';
 import {App} from './App';
+import {browserStore, load, save} from './lib/storage';
+
+// TEMPORARY TEST MODE: under `npm run dev` the saved games are wiped once per
+// run of the dev server, so every run starts like a first visit. Settings are kept.
+// Never in the built site.
+if (import.meta.env.DEV && localStorage.getItem('nightglow-dev-run') !== import.meta.env.VITE_DEV_RUN) {
+  save(browserStore(), {...load(browserStore()), games: {}});
+  localStorage.setItem('nightglow-dev-run', import.meta.env.VITE_DEV_RUN);
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
