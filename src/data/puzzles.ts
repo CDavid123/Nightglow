@@ -162,4 +162,20 @@ export const PUZZLES: Puzzle[] = [
     note: 'The Strip is not in the city of Las Vegas. It lies just south of the city limits, in the towns of Paradise and Winchester.',
     source: 'https://en.wikipedia.org/wiki/Las_Vegas_Strip',
   },
+  {
+    cityId: 'washington',
+    image: 'p/washington.webp',
+    map: 'p/washington-map.webp',
+    frameKm: 30,
+    note: 'The dark river is the Potomac. Washington is on its north bank; the far bank is Virginia, with Alexandria to the south.',
+    source: 'https://en.wikipedia.org/wiki/Potomac_River',
+  },
+  {
+    cityId: 'cairo',
+    image: 'p/cairo.webp',
+    map: 'p/cairo-map.webp',
+    frameKm: 40,
+    note: 'The dark line through the lights is the Nile. Cairo grew where the narrow Nile Valley opens into the Nile Delta.',
+    source: 'https://en.wikipedia.org/wiki/Cairo',
+  },
 ];
