@@ -36,6 +36,7 @@ export const CITIES: City[] = [
   city('johannesburg', 'Johannesburg', 'South Africa', -26.2041, 28.0473),
   city('kyiv', 'Kyiv', 'Ukraine', 50.4501, 30.5234, ['Kiev']),
   city('lagos', 'Lagos', 'Nigeria', 6.5244, 3.3792),
+  city('las-vegas', 'Las Vegas', 'United States', 36.1750, -115.1372),
   city('lima', 'Lima', 'Peru', -12.0464, -77.0428),
   city('lisbon', 'Lisbon', 'Portugal', 38.7223, -9.1393, ['Lisboa']),
   city('london', 'London', 'United Kingdom', 51.5074, -0.1278),
