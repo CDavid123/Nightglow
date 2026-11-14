@@ -6,7 +6,7 @@ Status words as in `00-questions-and-findings.md`.
 
 | Part | Choice | Status |
 |---|---|---|
-| Hosting | Cloudflare Pages, static, built from the private GitHub repo | decided |
+| Hosting | Vercel (Hobby, free) for the first launch, deployed from this laptop with the Vercel CLI; David, 2026-11-14. Cloudflare Pages was the earlier plan | decided |
 | Build | Vite with TypeScript | decided |
 | UI | React 19 with Astryx 0.7.13 and a custom Nightglow theme (David, 2026-11-11) | decided |
 | Tests | Vitest for units, Playwright for one full game | proposed |
@@ -149,7 +149,7 @@ Drafts to be written during the launch milestone. None of this is legal advice.
 | Item | Plan |
 |---|---|
 | Attribution | Footer line in `02-data-pipeline.md`, plus a credits section on the about page |
-| Privacy page | Short: no accounts, no cookies, stats stay in the browser, what the analytics counts, who hosts the site (Cloudflare), a contact address |
+| Privacy page | Short: no accounts, no cookies, stats stay in the browser, what the analytics counts, who hosts the site (Vercel), a contact address |
 | Terms page | Short: provided as is, no warranty, do not scrape or overload, content credits |
 | Fonts | Self-hosted, so no visitor data goes to Google |
 | Code licence | None published. The private repo is all rights reserved. |

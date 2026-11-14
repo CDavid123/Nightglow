@@ -95,10 +95,15 @@ const PAGES: Record<InfoPage, {title: string; body: ReactNode}> = {
           <P>There are no accounts, no cookies, no adverts and no visitor tracking.</P>
         </Section>
         <Section title="Other services">
-          {/* Update when the host is chosen (docs/03-technical-plan.md). */}
           <P>
             The game loads nothing from other companies: the pictures, the city list and the typeface all come from this
-            site. Like any website, the server that delivers these pages sees your IP address while doing so.
+            site. The site is hosted by Vercel, whose servers see your IP address when they deliver the pages. Vercel's{' '}
+            <External href="https://vercel.com/legal/privacy-policy">privacy policy</External> says how it handles that.
+          </P>
+        </Section>
+        <Section title="Contact">
+          <P>
+            Questions about your data or the game: <Link href="mailto:david.cuzmin@gmail.com" type="inherit">david.cuzmin@gmail.com</Link>
           </P>
         </Section>
       </>
