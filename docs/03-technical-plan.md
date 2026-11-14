@@ -87,7 +87,7 @@ Daily puzzle file: see `02-data-pipeline.md`.
 | Area | Tests |
 |---|---|
 | `daily.ts` | Puzzle number for dates around midnight, daylight-saving changes, year ends; same input gives same output |
-| `geo.ts` | Known city pairs within 1 km; bearings for the eight compass points; the antimeridian; identical points |
+| `geo.ts` | Known city pairs within 1 km; bearings for the eight compass points; directions on a flat world map (no wrap at 180°); identical points |
 | `share.ts` | Win in 1, win in 6, loss |
 | `stats.ts` | Streak grows, breaks on a missed day, survives a replayed day |
 | `storage.ts` | Empty, corrupt, old version migrates |

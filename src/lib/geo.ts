@@ -6,24 +6,31 @@ export type Point = {lat: number; lon: number};
 const EARTH_RADIUS_KM = 6371;
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
-/** Great-circle distance in km (haversine formula). */
+const KM_PER_DEGREE = (2 * Math.PI * EARTH_RADIUS_KM) / 360;
+
+/**
+ * Distance in km along the same straight line on a flat world map that the
+ * arrow follows (see bearingDegrees), so "19,000 km to the east" describes one
+ * trip. A degree of longitude is shorter away from the equator, so it is scaled
+ * by the cosine of the average latitude. Between nearby cities this matches the
+ * real distance; between far ones it is longer than the shortest flight.
+ */
 export function distanceKm(from: Point, to: Point): number {
-  const dLat = toRadians(to.lat - from.lat);
-  const dLon = toRadians(to.lon - from.lon);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRadians(from.lat)) * Math.cos(toRadians(to.lat)) * Math.sin(dLon / 2) ** 2;
-  return EARTH_RADIUS_KM * 2 * Math.asin(Math.sqrt(a));
+  const north = (to.lat - from.lat) * KM_PER_DEGREE;
+  const east = (to.lon - from.lon) * KM_PER_DEGREE * Math.cos(toRadians((from.lat + to.lat) / 2));
+  return Math.hypot(north, east);
 }
 
-/** Compass bearing to travel from `from` towards `to`: 0 is north, 90 is east. */
+/**
+ * Direction from `from` to `to` as seen on a flat world map: 0 is up (north),
+ * 90 is right (east). Players picture a world map, not a globe, so this is not
+ * the shortest route: from Rio de Janeiro, Sydney is to the east, not the south.
+ * The map is cut at 180° longitude, so the arrow never points across that edge.
+ */
 export function bearingDegrees(from: Point, to: Point): number {
-  const dLon = toRadians(to.lon - from.lon);
-  const y = Math.sin(dLon) * Math.cos(toRadians(to.lat));
-  const x =
-    Math.cos(toRadians(from.lat)) * Math.sin(toRadians(to.lat)) -
-    Math.sin(toRadians(from.lat)) * Math.cos(toRadians(to.lat)) * Math.cos(dLon);
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+  const right = to.lon - from.lon;
+  const up = to.lat - from.lat;
+  return ((Math.atan2(right, up) * 180) / Math.PI + 360) % 360;
 }
 
 const COMPASS = [

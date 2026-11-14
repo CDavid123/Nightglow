@@ -9,13 +9,19 @@ const brussels = {lat: 50.8503, lon: 4.3517};
 describe('distanceKm', () => {
   it('matches known city pairs', () => {
     expect(distanceKm(paris, london)).toBeCloseTo(344, 0);
-    expect(Math.round(distanceKm(lyon, paris))).toBe(391);
+    // Real distance 391 km; the map line is within 1 km of it for cities this close.
+    expect(Math.abs(distanceKm(lyon, paris) - 391)).toBeLessThan(1.5);
   });
   it('is zero for the same point', () => {
     expect(distanceKm(paris, paris)).toBe(0);
   });
-  it('takes the short way across the 180th meridian', () => {
-    expect(distanceKm({lat: 0, lon: 179}, {lat: 0, lon: -179})).toBeCloseTo(222.4, 0);
+  it('follows the flat world map, like the arrow', () => {
+    // From Rio de Janeiro east to Sydney: about 19,000 km, not the 13,500 km shortest flight.
+    const km = distanceKm({lat: -22.9064, lon: -43.1822}, {lat: -33.8678, lon: 151.2073});
+    expect(km).toBeGreaterThan(18900);
+    expect(km).toBeLessThan(19200);
+    // The map is cut at 180°, so two points either side of it are a whole map width apart.
+    expect(distanceKm({lat: 0, lon: 179}, {lat: 0, lon: -179})).toBeCloseTo(358 * 111.19, -2);
   });
 });
 
@@ -30,6 +36,14 @@ describe('bearingDegrees and compassWords', () => {
   it('gives the direction from a guess to the answer', () => {
     expect(compassWords(bearingDegrees(brussels, paris))).toBe('south-west');
     expect(compassWords(bearingDegrees(london, paris))).toBe('south-east');
+  });
+  it('follows a flat world map, not the shortest route on the globe', () => {
+    const rio = {lat: -22.9064, lon: -43.1822};
+    const sydney = {lat: -33.8678, lon: 151.2073};
+    const tokyo = {lat: 35.6895, lon: 139.6917};
+    const losAngeles = {lat: 34.0522, lon: -118.2437};
+    expect(compassWords(bearingDegrees(rio, sydney))).toBe('east');
+    expect(compassWords(bearingDegrees(tokyo, losAngeles))).toBe('west');
   });
   it('wraps 359 degrees back to north', () => {
     expect(compassWords(359)).toBe('north');

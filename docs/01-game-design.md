@@ -39,7 +39,7 @@ These are the Paris prototype values (proposed). They get tuned on the 20-city t
 ## Hints
 
 - Distance: great-circle distance between city centres, rounded to 1 km, or to 1 mile.
-- Direction: an arrow rotated to the initial bearing, with a text label ("north-west") for screen readers and colour-blind players. Never colour alone.
+- Direction: an arrow pointing the way the answer lies on a flat world map, not the shortest route on the globe (David, 2026-11-14: "Sydney is directly south of Rio" was confusing). The distance is measured along the same line on the map, so the arrow and the number describe one trip (David, 2026-11-14). The map is cut at 180° longitude. Each arrow has a text label ("north-west") for screen readers and colour-blind players. Never colour alone.
 
 ## Reveal screen
 
