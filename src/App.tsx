@@ -32,8 +32,9 @@ import {StatsDialog} from './components/StatsDialog';
 import {CITIES, cityById, loadWorldCities} from './data/cities';
 import {announceGuess} from './lib/announce';
 import {PUZZLES} from './data/puzzles';
-import {puzzleNumber, scheduleIndex} from './lib/daily';
+import {dayNumber, dayOfPuzzle, puzzleNumbersForDay, scheduleIndex} from './lib/daily';
 import {makeGuess, newGame, stageOf, type Game} from './lib/game';
+import {dayShareText, siteUrl} from './lib/share';
 import {computeStats} from './lib/stats';
 import {browserStore, load, save, type Settings} from './lib/storage';
 
@@ -50,9 +51,49 @@ const DIMMEST = 0.8;
 const TEST_NUMBER = Number(new URLSearchParams(window.location.search).get('n')) || undefined;
 
 export function App() {
-  // Today's puzzle is fixed when the page opens. A game in progress at
-  // midnight can be finished; the next visit loads the new city.
-  const number = useMemo(() => TEST_NUMBER ?? puzzleNumber(new Date()), []);
+  // The day and its cities are fixed when the page opens. A game in progress at
+  // midnight can be finished; the next visit loads the new day.
+  const day = useMemo(() => dayNumber(new Date()), []);
+  const numbers = useMemo(() => (TEST_NUMBER ? [TEST_NUMBER] : puzzleNumbersForDay(day)), [day]);
+  // Open on the first city of the day that is not finished, or on the last one if all are.
+  const [slot, setSlot] = useState(() => {
+    if (TEST_NUMBER) return 0;
+    const {games} = load(browserStore());
+    const open = numbers.findIndex(number => (games[number]?.status ?? 'playing') === 'playing');
+    return open === -1 ? numbers.length - 1 : open;
+  });
+  // After "Next city" the player is already playing, so the title screen is skipped.
+  const [skipTitle, setSkipTitle] = useState(false);
+  const goNext = () => {
+    setSkipTitle(true);
+    setSlot(slot + 1);
+  };
+  return (
+    <Round
+      key={numbers[slot]}
+      number={numbers[slot]!}
+      day={day}
+      numbers={numbers}
+      slot={slot}
+      skipTitle={skipTitle}
+      onNextCity={slot < numbers.length - 1 ? goNext : undefined}
+    />
+  );
+}
+
+type RoundProps = {
+  number: number;
+  day: number;
+  /** The puzzle numbers of the day, and which of them this round is. */
+  numbers: number[];
+  slot: number;
+  skipTitle: boolean;
+  /** Go on to the day's next city; missing on the last one. */
+  onNextCity?: () => void;
+};
+
+// One city: the picture, the guesses and the result.
+function Round({number, day, numbers, slot, skipTitle, onNextCity}: RoundProps) {
   const puzzle = PUZZLES[scheduleIndex(number, PUZZLES.length)]!;
   const answer = cityById(puzzle.cityId);
 
@@ -66,7 +107,7 @@ export function App() {
   // What a screen reader is told after each guess. Empty until the first guess of this visit.
   const [announcement, setAnnouncement] = useState('');
   // The title screen shows until Play is pressed, unless a game is already under way.
-  const [hasStarted, setHasStarted] = useState(() => Boolean(TEST_NUMBER) || game.guesses.length > 0 || game.status !== 'playing'); // TEMPORARY TEST MODE: skips the title
+  const [hasStarted, setHasStarted] = useState(() => Boolean(TEST_NUMBER) || skipTitle || game.guesses.length > 0 || game.status !== 'playing'); // TEMPORARY TEST MODE: skips the title
   // The answers are guessable at once; the world list joins them when it has
   // downloaded. If it fails, the game still works with the short list.
   const [cities, setCities] = useState(CITIES);
@@ -113,21 +154,33 @@ export function App() {
       isMapShown={isFinished && view === 'map'}
     />
   );
-  const toolbar = <Toolbar number={number} onShowHelp={() => setDialog('help')} onShowStats={() => setDialog('stats')} onShowSettings={() => setDialog('settings')} />;
+  const toolbar = <Toolbar label={numbers.length > 1 ? `Day ${day} · ${slot + 1}/${numbers.length}` : `No. ${number}`} onShowHelp={() => setDialog('help')} onShowStats={() => setDialog('stats')} onShowSettings={() => setDialog('settings')} />;
   const credits = <Credits isSaved={isSaved} onShowInfo={setDialog} />;
   const wordmark = (
     <Heading level={1} className="ng-wordmark">
       Nightglow
     </Heading>
   );
+  // After the last city of a day with several, the share text covers the whole day.
+  const dayText =
+    isFinished && !TEST_NUMBER && numbers.length > 1 && !onNextCity
+      ? dayShareText(
+          day,
+          numbers.map(n => (n === number ? game : load(browserStore()).games[n]) ?? newGame()),
+          siteUrl(import.meta.env.BASE_URL, window.location.href),
+        )
+      : undefined;
   // Under the question: the guess box while playing, the result afterwards.
   const answerArea = (isStacked: boolean) =>
     isFinished ? (
       <Result
         number={number}
+        day={day}
         game={game}
         puzzle={puzzle}
-        onNextCity={TEST_NUMBER ? () => window.location.assign(`?n=${scheduleIndex(number, PUZZLES.length) + 2}`) : undefined}
+        onNextCity={TEST_NUMBER ? () => window.location.assign(`?n=${scheduleIndex(number, PUZZLES.length) + 2}`) : onNextCity}
+        nextLabel={!TEST_NUMBER && onNextCity ? `Next city (${slot + 2} of ${numbers.length})` : undefined}
+        dayText={dayText}
       />
     ) : (
       <GuessForm key={game.guesses.length} cities={cities} guessedIds={game.guesses} onGuess={guess} isStacked={isStacked} />
@@ -135,6 +188,9 @@ export function App() {
   // After the game: the lights and map switch and the brightness slider.
   const pictureControls = isFinished && <PictureControls brightness={brightness} onBrightness={setBrightness} view={view} onView={setView} hasMap={Boolean(puzzle.map)} />;
   const slots = <GuessSlots guesses={game.guesses.map(id => cities.find(city => city.id === id))} answer={answer} units={settings.units} hasEmptySlots={!isFinished} />;
+
+  const playLabel =
+    slot > 0 ? `Continue: city ${slot + 1} of ${numbers.length}` : numbers.length > 1 ? "Play today's cities" : "Play today's city";
 
   // Pressing Play: the giant name shrinks into the corner while the game
   // appears. The browser animates between the two screens by itself; where it
@@ -154,7 +210,7 @@ export function App() {
       <Layout
         content={
           <LayoutContent padding={0} isScrollable={!isWide} role="main">
-            <Title dial={dial} toolbar={toolbar} credits={credits} onStart={start} onShowHelp={() => setDialog('help')} />
+            <Title dial={dial} toolbar={toolbar} credits={credits} playLabel={playLabel} onStart={start} onShowHelp={() => setDialog('help')} />
           </LayoutContent>
         }
       />
@@ -234,7 +290,7 @@ export function App() {
         <StatsDialog
           isOpen
           onOpenChange={() => setDialog(null)}
-          stats={computeStats({...load(browserStore()).games, [number]: game}, number)}
+          stats={computeStats({...load(browserStore()).games, [number]: game}, TEST_NUMBER ? dayOfPuzzle(number) : day)}
           today={game}
         />
       )}

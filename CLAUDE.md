@@ -104,3 +104,11 @@ RULES:
 <!-- ASTRYX:END -->
 
 - **Play-through test mode (2026-11-15, live in the built site too):** open `/?n=1` (any puzzle number) to play that puzzle as a fresh unsaved game with the test bar (Prev, Next, Random, Solve); after a game, "Next city (testing only)" goes to the next puzzle. Test games never touch saved games or stats. Remove with the other `TEMPORARY TEST MODE` lines when David says so.
+
+## Cities a day (2026-11-15)
+- Until 15 November 2026 a day had one city. From 16 November 2026 (day 6, `SWITCH_DAY` in `src/lib/daily.ts`) a day has `PER_DAY` = 3 cities, taken in schedule order (puzzles 6, 7, 8, then 9, 10, 11, and so on; earlier puzzles keep their numbers). `puzzleNumbersForDay(day)` and `dayOfPuzzle(puzzle)` convert between the two.
+- `App` picks the day's first unfinished city and renders one `Round` per city; "Next city (2 of 3)" moves on without the title screen. After the last city: "Share today" (one text with three lines of moons, `dayShareText`) and the countdown to the next day.
+- Streak counts days with at least one win (`computeStats` takes today's **day** number). A day whose cities are all lost resets it; a loss does not end today while cities remain.
+- Render at least 3 cities a day on average (one batch of 8 about every 3 days), or the schedule wraps.
+- Fixed 2026-11-15: the share text ended in `./` because the relative base was glued to the origin; `siteUrl` resolves it properly.
+

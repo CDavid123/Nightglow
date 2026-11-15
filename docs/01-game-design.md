@@ -10,7 +10,7 @@ Every day there is one mystery city, shown as its street lights. At first only t
 
 | Rule | Value | Status |
 |---|---|---|
-| Puzzles | One per day, same for everyone on the same calendar date | decided |
+| Puzzles | One per day until 15 November 2026. From 16 November 2026 (day 6) **three cities a day**, the same for everyone on the same calendar date, taken in schedule order, so they get harder slowly (David, 2026-11-15, because one a day felt too few). Puzzle numbers carry on, so earlier puzzles are unchanged. | decided |
 | Guesses | Six, chosen from an autocomplete list of city plus country | decided |
 | After a wrong guess | Distance, direction arrow, next stage | decided |
 | Units | km by default, miles in settings | decided |

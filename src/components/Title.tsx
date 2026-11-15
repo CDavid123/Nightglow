@@ -14,11 +14,13 @@ type TitleProps = {
   dial: ReactNode;
   toolbar: ReactNode;
   credits: ReactNode;
+  /** The text of the main button, for example "Play today's cities". */
+  playLabel: string;
   onStart: () => void;
   onShowHelp: () => void;
 };
 
-export function Title({dial, toolbar, credits, onStart, onShowHelp}: TitleProps) {
+export function Title({dial, toolbar, credits, playLabel, onStart, onShowHelp}: TitleProps) {
   return (
     <VStack className="ng-title" minHeight="100%">
       <HStack className="ng-top" hAlign="end">
@@ -39,7 +41,7 @@ export function Title({dial, toolbar, credits, onStart, onShowHelp}: TitleProps)
             Name the city from its street lights. You get six guesses, and every wrong one turns the lights up.
           </Text>
           <HStack gap={2} wrap="wrap">
-            <Button label="Play today's city" variant="primary" size="lg" onClick={onStart} />
+            <Button label={playLabel} variant="primary" size="lg" onClick={onStart} />
             <Button label="How to play" variant="ghost" size="lg" onClick={onShowHelp} />
           </HStack>
         </HStack>

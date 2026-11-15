@@ -29,3 +29,21 @@ test('a loss or a missed day resets the streak but not the best', () => {
   expect(computeStats({1: won(2), 2: won(2), 5: lost}, 5)).toMatchObject({streak: 0, bestStreak: 2});
   expect(computeStats({1: won(2), 2: won(2)}, 5)).toMatchObject({streak: 0, bestStreak: 2});
 });
+
+// From day 6 a day has three puzzles: day 6 is puzzles 6 to 8, day 7 is 9 to 11.
+test('a day counts toward the streak when any of its puzzles is won', () => {
+  expect(computeStats({3: won(2), 4: won(2), 5: won(2), 6: lost, 7: won(3), 8: lost}, 6).streak).toBe(4);
+});
+
+test('a loss does not end today while more puzzles remain, and the streak stands', () => {
+  expect(computeStats({4: won(2), 5: won(2), 6: lost}, 6).streak).toBe(2);
+});
+
+test('a day with every puzzle lost resets the streak', () => {
+  expect(computeStats({4: won(2), 5: won(2), 6: lost, 7: lost, 8: lost}, 6)).toMatchObject({streak: 0, bestStreak: 2});
+});
+
+test('a missed day resets the streak across the switch', () => {
+  // Day 8 is puzzles 12 to 14; day 7 (9 to 11) was not played.
+  expect(computeStats({5: won(2), 6: won(2), 12: won(1)}, 8)).toMatchObject({streak: 1, bestStreak: 2});
+});

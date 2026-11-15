@@ -6,6 +6,7 @@ import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
+import {dayNumber, puzzleNumbersForDay} from '../lib/daily';
 
 type HowToPlayProps = {
   isOpen: boolean;
@@ -19,6 +20,7 @@ const STEPS = [
 ] as const;
 
 export function HowToPlay({isOpen, onOpenChange}: HowToPlayProps) {
+  const perDay = puzzleNumbersForDay(dayNumber(new Date())).length;
   return (
     <Dialog isOpen={isOpen} onOpenChange={onOpenChange} width={480}>
       <Layout
@@ -32,6 +34,11 @@ export function HowToPlay({isOpen, onOpenChange}: HowToPlayProps) {
                   <ListItem key={title} label={<Text weight="semibold">{title}</Text>} description={<Text color="secondary">{text}</Text>} />
                 ))}
               </List>
+              <Text as="p" type="supporting">
+                {perDay > 1
+                  ? `You get ${perDay} cities a day, the same for everyone. New ones arrive at your local midnight.`
+                  : 'You get one city a day, the same for everyone. A new one arrives at your local midnight.'}
+              </Text>
               <Text as="p" type="supporting">
                 The picture is drawn, not photographed. Street lamps are placed along OpenStreetMap roads and shaded with NASA
                 night-light data, so bright districts stay bright and parks and water stay dark.
