@@ -37,13 +37,13 @@ athens,Athens,Greece,37.98376,23.72784,664046,30,2,rendered
 dublin,Dublin,Ireland,53.33306,-6.24889,1024027,30,2,rendered
 manchester,Manchester,United Kingdom,53.48095,-2.23743,568996,30,3,rendered
 brussels,Brussels,Belgium,50.85045,4.34878,1019022,30,2,candidate
-copenhagen,Copenhagen,Denmark,55.67594,12.56553,1153615,30,2,candidate
-glasgow,Glasgow,United Kingdom,55.86515,-4.25763,626410,30,3,candidate
-stockholm,Stockholm,Sweden,59.32938,18.06871,1515017,30,2,candidate
-munich,Munich,Germany,48.13743,11.57549,1505005,30,2,candidate
-birmingham,Birmingham,United Kingdom,52.48142,-1.89983,1157603,30,3,candidate
-milan,Milan,Italy,45.46427,9.18951,1371498,30,2,candidate
-hamburg,Hamburg,Germany,53.55073,9.99302,1973896,30,2,candidate
+copenhagen,Copenhagen,Denmark,55.67594,12.56553,1153615,30,2,rendered
+glasgow,Glasgow,United Kingdom,55.86515,-4.25763,626410,30,3,rendered
+stockholm,Stockholm,Sweden,59.32938,18.06871,1515017,30,2,rendered
+munich,Munich,Germany,48.13743,11.57549,1505005,30,2,rendered
+birmingham,Birmingham,United Kingdom,52.48142,-1.89983,1157603,30,3,rendered
+milan,Milan,Italy,45.46427,9.18951,1371498,30,2,rendered
+hamburg,Hamburg,Germany,53.55073,9.99302,1973896,30,2,rendered
 frankfurt,Frankfurt,Germany,50.11552,8.68417,650000,30,3,candidate
 warsaw,Warsaw,Poland,52.22977,21.01178,1702139,30,2,candidate
 saint-petersburg,Saint Petersburg,Russia,59.93863,30.31413,5351935,40,2,candidate
