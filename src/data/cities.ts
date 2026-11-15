@@ -72,6 +72,7 @@ export const CITIES: City[] = [
   city('sydney', 'Sydney', 'Australia', -33.8688, 151.2093),
   city('tokyo', 'Tokyo', 'Japan', 35.6762, 139.6503),
   city('toronto', 'Toronto', 'Canada', 43.6532, -79.3832),
+  city('venice', 'Venice', 'Italy', 45.4371, 12.3326),
   city('vienna', 'Vienna', 'Austria', 48.2082, 16.3738, ['Wien']),
   city('warsaw', 'Warsaw', 'Poland', 52.2297, 21.0122, ['Warszawa']),
   city('washington', 'Washington', 'United States', 38.9072, -77.0369, ['Washington DC']),
