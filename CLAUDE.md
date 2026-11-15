@@ -102,3 +102,5 @@ RULES:
   docs authoring     build an integration package, and every field it holds
   upgrade --from <old version> --apply   run after a dependency bump
 <!-- ASTRYX:END -->
+
+- **Review page (2026-11-15):** `review.html` (source `src/review.tsx`, built with the game, unlisted, noindex) flips through every puzzle with its lights, map and fact; arrows or A/D move, space or R random, S shuffles, `#12` jumps. It flags puzzles missing a note, source or map (Dubai has no note yet). It shows answers, so it is for testing only; delete it and the `review` entry in `vite.config.ts` to remove it.
