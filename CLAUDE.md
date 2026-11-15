@@ -103,4 +103,4 @@ RULES:
   upgrade --from <old version> --apply   run after a dependency bump
 <!-- ASTRYX:END -->
 
-- **Review page (2026-11-15):** `review.html` (source `src/review.tsx`, built with the game, unlisted, noindex) flips through every puzzle with its lights, map and fact; arrows or A/D move, space or R random, S shuffles, `#12` jumps. It flags puzzles missing a note, source or map (Dubai has no note yet). It shows answers, so it is for testing only; delete it and the `review` entry in `vite.config.ts` to remove it.
+- **Play-through test mode (2026-11-15, live in the built site too):** open `/?n=1` (any puzzle number) to play that puzzle as a fresh unsaved game with the test bar (Prev, Next, Random, Solve); after a game, "Next city (testing only)" goes to the next puzzle. Test games never touch saved games or stats. Remove with the other `TEMPORARY TEST MODE` lines when David says so.

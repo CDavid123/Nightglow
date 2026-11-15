@@ -47,7 +47,7 @@ const BRIGHTEST = 0.03;
 const DIMMEST = 0.8;
 // Testing only, never in the built site: `npm run dev` with ?n=3 in the address
 // plays puzzle 3, so cities can be played one after another.
-const TEST_NUMBER = import.meta.env.DEV ? Number(new URLSearchParams(window.location.search).get('n')) || undefined : undefined;
+const TEST_NUMBER = Number(new URLSearchParams(window.location.search).get('n')) || undefined;
 
 export function App() {
   // Today's puzzle is fixed when the page opens. A game in progress at
@@ -127,7 +127,7 @@ export function App() {
         number={number}
         game={game}
         puzzle={puzzle}
-        onNextCity={import.meta.env.DEV ? () => window.location.assign(`?n=${number + 1}`) : undefined}
+        onNextCity={TEST_NUMBER ? () => window.location.assign(`?n=${scheduleIndex(number, PUZZLES.length) + 2}`) : undefined}
       />
     ) : (
       <GuessForm key={game.guesses.length} cities={cities} guessedIds={game.guesses} onGuess={guess} isStacked={isStacked} />
