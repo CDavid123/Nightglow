@@ -19,7 +19,7 @@ type RevealProps = {
 
 export function Reveal({answer, isHidden, children}: RevealProps) {
   return (
-    <VStack className={isHidden ? 'ng-reveal ng-reveal-hidden' : 'ng-reveal'} gap={5}>
+    <VStack className={isHidden ? 'ng-reveal ng-reveal-hidden' : 'ng-reveal'} gap={5} role="region" aria-label="Answer">
       <VStack className="ng-reveal-name" gap={2}>
         <Text type="large" color="secondary">
           {answer.country}

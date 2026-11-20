@@ -27,7 +27,8 @@ export function HowToPlay({isOpen, onOpenChange}: HowToPlayProps) {
         padding={6}
         header={<DialogHeader title="How to play" onOpenChange={onOpenChange} />}
         content={
-          <LayoutContent>
+          // Focusable so the keyboard can scroll it when the steps do not fit a phone screen.
+          <LayoutContent label="How to play" tabIndex={0}>
             <VStack gap={4}>
               <List listStyle="decimal" density="spacious" edge="flush">
                 {STEPS.map(([title, text]) => (

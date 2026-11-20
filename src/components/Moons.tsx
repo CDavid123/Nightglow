@@ -14,7 +14,7 @@ type MoonsProps = {
 
 export function Moons({used, isPlaying, isWon}: MoonsProps) {
   return (
-    <ul className="ng-moons" role="img" aria-label={`${used} of ${MAX_GUESSES} guesses used`}>
+    <span className="ng-moons" role="img" aria-label={`${used} of ${MAX_GUESSES} guesses used`}>
       {Array.from({length: MAX_GUESSES}, (_, index) => {
         const isUsed = index < used;
         const isCurrent = isPlaying && index === used;
@@ -22,11 +22,11 @@ export function Moons({used, isPlaying, isWon}: MoonsProps) {
         const isWinningGuess = isWon && index === used - 1;
         const hidden = isWinningGuess ? 0 : isUsed ? 100 - ((index + 1) / MAX_GUESSES) * 100 : 100;
         return (
-          <li key={index} className={isCurrent ? 'ng-moon ng-moon-current' : 'ng-moon'} aria-hidden="true">
+          <span key={index} className={isCurrent ? 'ng-moon ng-moon-current' : 'ng-moon'} aria-hidden="true">
             <b style={{clipPath: `inset(0 ${hidden}% 0 0)`}} />
-          </li>
+          </span>
         );
       })}
-    </ul>
+    </span>
   );
 }

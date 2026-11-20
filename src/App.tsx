@@ -219,7 +219,7 @@ function Round({number, day, numbers, slot, skipTitle, onNextCity}: RoundProps) 
     page = (
       <Layout
         start={
-          <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guess">
+          <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guess" role="region">
             <VStack className={sideClass} minHeight="100%" gap={6}>
               {wordmark}
               <VStack className="ng-middle">
@@ -238,7 +238,7 @@ function Round({number, day, numbers, slot, skipTitle, onNextCity}: RoundProps) 
           </LayoutContent>
         }
         end={
-          <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guesses">
+          <LayoutPanel width={SIDE_WIDTH} padding={0} label="Your guesses" role="region">
             <VStack className={sideClass} minHeight="100%" gap={6}>
               <HStack hAlign="end">{toolbar}</HStack>
               <VStack className="ng-middle">{slots}</VStack>
