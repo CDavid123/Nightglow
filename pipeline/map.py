@@ -149,7 +149,8 @@ def draw_map(name, lat, lon, km):
     places = [e for e in elements if e["type"] == "node" and tags(e).get("place") in PLACES and latin_name(tags(e))]
     # The download arrives in map order; shuffling first spreads the labels over the frame.
     random.Random(7).shuffle(places)
-    places.sort(key=lambda e: -PLACES[tags(e)["place"]])
+    # Among places of one size the one nearest the centre goes first, so the answer city is never crowded out by a neighbour.
+    places.sort(key=lambda e: (-PLACES[tags(e)["place"]], (e["lat"] - lat) ** 2 + (e["lon"] - lon) ** 2))
     for place in places:
         if len(taken) >= MAX_PLACE_LABELS:
             break
