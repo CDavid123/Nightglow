@@ -36,7 +36,7 @@ marseille,Marseille,France,43.29695,5.38107,877215,30,3,rendered
 athens,Athens,Greece,37.98376,23.72784,664046,30,2,rendered
 dublin,Dublin,Ireland,53.33306,-6.24889,1024027,30,2,rendered
 manchester,Manchester,United Kingdom,53.48095,-2.23743,568996,30,3,rendered
-brussels,Brussels,Belgium,50.85045,4.34878,1019022,30,2,candidate
+brussels,Brussels,Belgium,50.85045,4.34878,1019022,30,2,rendered
 copenhagen,Copenhagen,Denmark,55.67594,12.56553,1153615,30,2,rendered
 glasgow,Glasgow,United Kingdom,55.86515,-4.25763,626410,30,3,rendered
 stockholm,Stockholm,Sweden,59.32938,18.06871,1515017,30,2,rendered
@@ -44,13 +44,13 @@ munich,Munich,Germany,48.13743,11.57549,1505005,30,2,rendered
 birmingham,Birmingham,United Kingdom,52.48142,-1.89983,1157603,30,3,rendered
 milan,Milan,Italy,45.46427,9.18951,1371498,30,2,rendered
 hamburg,Hamburg,Germany,53.55073,9.99302,1973896,30,2,rendered
-frankfurt,Frankfurt,Germany,50.11552,8.68417,650000,30,3,candidate
-warsaw,Warsaw,Poland,52.22977,21.01178,1702139,30,2,candidate
-saint-petersburg,Saint Petersburg,Russia,59.93863,30.31413,5351935,40,2,candidate
-cologne,Cologne,Germany,50.93333,6.95,1024621,30,3,candidate
-kyiv,Kyiv,Ukraine,50.45466,30.5238,2952301,30,2,candidate
+frankfurt,Frankfurt,Germany,50.11552,8.68417,650000,30,3,rendered
+warsaw,Warsaw,Poland,52.22977,21.01178,1702139,30,2,rendered
+saint-petersburg,Saint Petersburg,Russia,59.93863,30.31413,5351935,40,2,rendered
+cologne,Cologne,Germany,50.93333,6.95,1024621,30,3,rendered
+kyiv,Kyiv,Ukraine,50.45466,30.5238,2952301,30,2,rendered
 seoul,Seoul,South Korea,37.566,126.9784,10349312,40,2,candidate
-rotterdam,Rotterdam,The Netherlands,51.9225,4.47917,868135,30,3,candidate
+rotterdam,Rotterdam,The Netherlands,51.9225,4.47917,868135,30,3,rendered
 shanghai,Shanghai,China,31.22222,121.45806,24874500,40,2,candidate
 bangkok,Bangkok,Thailand,13.75398,100.50144,5104476,40,2,candidate
 antwerp,Antwerp,Belgium,51.22047,4.40026,529247,30,3,candidate
