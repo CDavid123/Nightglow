@@ -269,7 +269,7 @@ function Round({number, day, numbers, slot, skipTitle, onNextCity}: RoundProps) 
           </LayoutContent>
         }
         // While playing, the guess box stays at the bottom of the screen, in reach of a thumb.
-        footer={!isFinished && <LayoutFooter>{answerArea(false)}</LayoutFooter>}
+        footer={!isFinished && <LayoutFooter label="Your guess" role="region">{answerArea(false)}</LayoutFooter>}
       />
     );
   }

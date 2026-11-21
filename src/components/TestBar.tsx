@@ -16,7 +16,7 @@ const go = (number: number) => window.location.assign(`?n=${number}`);
 
 export function TestBar({number, total, onSolve}: TestBarProps) {
   return (
-    <HStack gap={1} style={{position: 'fixed', bottom: '6rem', right: 'var(--spacing-2)', zIndex: 1000, alignItems: 'center'}}>
+    <HStack gap={1} role="region" aria-label="Testing controls" style={{position: 'fixed', bottom: '6rem', right: 'var(--spacing-2)', zIndex: 1000, alignItems: 'center'}}>
       <Button size="sm" label="Prev" onClick={() => go(number > 1 ? number - 1 : total)} />
       <Button size="sm" label="Next" onClick={() => go(number < total ? number + 1 : 1)} />
       <Button size="sm" label="Random" onClick={() => go(1 + Math.floor(Math.random() * total))} />

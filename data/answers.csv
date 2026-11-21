@@ -13,7 +13,7 @@ barcelona,Barcelona,Spain,41.38879,2.15899,1686208,30,1,rendered
 amsterdam,Amsterdam,The Netherlands,52.37403,4.88969,741636,30,1,rendered
 san-francisco,San Francisco,United States,37.77493,-122.4194,827526,30,1,rendered
 istanbul,Istanbul,Turkey,41.01384,28.94966,15701602,40,1,rendered
-dubai,Dubai,United Arab Emirates,25.07725,55.30927,3790000,30,1,rendered
+dubai,Dubai,United Arab Emirates,25.07725,55.30927,3790000,40,1,rendered
 sydney,Sydney,Australia,-33.8678,151.20732,5638830,40,1,rendered
 rio-de-janeiro,Rio de Janeiro,Brazil,-22.9064,-43.18223,6747815,40,1,rendered
 las-vegas,Las Vegas,United States,36.17497,-115.1372,641903,30,1,rendered
@@ -49,15 +49,15 @@ warsaw,Warsaw,Poland,52.22977,21.01178,1702139,30,2,rendered
 saint-petersburg,Saint Petersburg,Russia,59.93863,30.31413,5351935,40,2,rendered
 cologne,Cologne,Germany,50.93333,6.95,1024621,30,3,rendered
 kyiv,Kyiv,Ukraine,50.45466,30.5238,2952301,30,2,rendered
-seoul,Seoul,South Korea,37.566,126.9784,10349312,40,2,candidate
+seoul,Seoul,South Korea,37.566,126.9784,10349312,40,2,rendered
 rotterdam,Rotterdam,The Netherlands,51.9225,4.47917,868135,30,3,rendered
-shanghai,Shanghai,China,31.22222,121.45806,24874500,40,2,candidate
-bangkok,Bangkok,Thailand,13.75398,100.50144,5104476,40,2,candidate
+shanghai,Shanghai,China,31.22222,121.45806,24874500,40,2,rendered
+bangkok,Bangkok,Thailand,13.75398,100.50144,5104476,40,2,rendered
 antwerp,Antwerp,Belgium,51.22047,4.40026,529247,30,3,candidate
-mumbai,Mumbai,India,19.07283,72.88261,12691836,40,2,candidate
-delhi,Delhi,India,28.65195,77.23149,11034555,40,2,candidate
+mumbai,Mumbai,India,19.07283,72.88261,12691836,40,2,rendered
+delhi,Delhi,India,28.65195,77.23149,11034555,40,2,rendered
 geneva,Geneva,Switzerland,46.20222,6.14569,201741,30,3,candidate
-turin,Turin,Italy,45.07049,7.68682,847287,30,3,candidate
+turin,Turin,Italy,45.07049,7.68682,847287,30,3,rendered
 valencia,Valencia,Spain,39.47391,-0.37966,824340,30,3,candidate
 seville,Seville,Spain,37.38283,-5.97317,686741,30,3,candidate
 porto,Porto,Portugal,41.1485,-8.61097,252687,30,3,candidate
