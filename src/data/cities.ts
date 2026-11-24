@@ -66,6 +66,7 @@ export const CITIES: City[] = [
   city('oslo', 'Oslo', 'Norway', 59.9139, 10.7522),
   city('paris', 'Paris', 'France', 48.8566, 2.3522),
   city('prague', 'Prague', 'Czechia', 50.0755, 14.4378, ['Praha']),
+  city('riga', 'Riga', 'Latvia', 56.9460, 24.1059),
   city('rio-de-janeiro', 'Rio de Janeiro', 'Brazil', -22.9068, -43.1729),
   city('rome', 'Rome', 'Italy', 41.9028, 12.4964, ['Roma']),
   city('rotterdam', 'Rotterdam', 'The Netherlands', 51.9225, 4.4792),
@@ -83,10 +84,13 @@ export const CITIES: City[] = [
   city('tokyo', 'Tokyo', 'Japan', 35.6762, 139.6503),
   city('toronto', 'Toronto', 'Canada', 43.6532, -79.3832),
   city('turin', 'Turin', 'Italy', 45.0705, 7.6868),
+  city('valencia', 'Valencia', 'Spain', 39.4739, -0.3797),
   city('venice', 'Venice', 'Italy', 45.4371, 12.3326),
   city('vienna', 'Vienna', 'Austria', 48.2082, 16.3738, ['Wien']),
+  city('vilnius', 'Vilnius', 'Lithuania', 54.6892, 25.2798),
   city('warsaw', 'Warsaw', 'Poland', 52.2297, 21.0122, ['Warszawa']),
   city('washington', 'Washington', 'United States', 38.9072, -77.0369, ['Washington DC']),
+  city('zagreb', 'Zagreb', 'Croatia', 45.8144, 15.9780),
   city('zurich', 'Zurich', 'Switzerland', 47.3769, 8.5417, ['Zürich']),
 ];
 
