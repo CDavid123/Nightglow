@@ -60,7 +60,7 @@ geneva,Geneva,Switzerland,46.20222,6.14569,201741,30,3,rendered
 turin,Turin,Italy,45.07049,7.68682,847287,30,3,rendered
 valencia,Valencia,Spain,39.47391,-0.37966,824340,30,3,rendered
 seville,Seville,Spain,37.38283,-5.97317,686741,30,3,rendered
-porto,Porto,Portugal,41.1485,-8.61097,252687,30,3,candidate
+porto,Porto,Portugal,41.1485,-8.61097,252687,30,3,rendered
 buenos-aires,Buenos Aires,Argentina,-34.6131,-58.37723,2891082,30,2,rendered
 krakow,Kraków,Poland,50.06143,19.93658,816614,30,3,rendered
 belgrade,Belgrade,Serbia,44.80401,20.46513,1273651,30,3,rendered
@@ -75,7 +75,7 @@ boston,Boston,United States,42.35843,-71.05977,653833,30,2,candidate
 minsk,Minsk,Belarus,53.90019,27.56653,1742124,30,3,candidate
 tbilisi,Tbilisi,Georgia,41.69143,44.83412,1049498,30,3,candidate
 tehran,Tehran,Iran,35.69439,51.42151,7153309,40,3,candidate
-baghdad,Baghdad,Iraq,33.34058,44.40088,7216000,40,3,candidate
+baghdad,Baghdad,Iraq,33.34058,44.40088,7216000,40,3,rendered
 seattle,Seattle,United States,47.60621,-122.3320,780995,30,2,candidate
 riyadh,Riyadh,Saudi Arabia,24.68773,46.72185,4205961,30,3,candidate
 doha,Doha,Qatar,25.28545,51.53096,344939,30,3,candidate

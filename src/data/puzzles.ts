@@ -569,4 +569,20 @@ export const PUZZLES: Puzzle[] = [
     note: 'Vilnius looks dark for a capital: green space covers about 69% of the city, and buildings less than a third. It grew where the Vilnia flows into the Neris.',
     source: 'https://en.wikipedia.org/wiki/Vilnius',
   },
+  {
+    cityId: 'porto',
+    image: 'p/porto.webp',
+    map: 'p/porto-map.webp',
+    frameKm: 30,
+    note: 'Porto sits on the Douro estuary, the dark ribbon that splits its lights. Its Roman name, Portus Cale, is said to be where the name Portugal comes from.',
+    source: 'https://en.wikipedia.org/wiki/Porto',
+  },
+  {
+    cityId: 'baghdad',
+    image: 'p/baghdad.webp',
+    map: 'p/baghdad-map.webp',
+    frameKm: 40,
+    note: 'Baghdad spreads along the Tigris, whose loops show as dark curves. Caliph al-Mansur founded it in 762 around a 2 km circular core, the Round City.',
+    source: 'https://en.wikipedia.org/wiki/Baghdad',
+  },
 ];
