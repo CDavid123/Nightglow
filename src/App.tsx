@@ -46,9 +46,10 @@ const SIDE_WIDTH = 'clamp(300px, calc((100vw - 100dvh) / 2), 480px)';
 // The brightness slider's range as black points: everything lit, and almost nothing.
 const BRIGHTEST = 0.03;
 const DIMMEST = 0.8;
-// Testing only, never in the built site: `npm run dev` with ?n=3 in the address
-// plays puzzle 3, so cities can be played one after another.
-const TEST_NUMBER = Number(new URLSearchParams(window.location.search).get('n')) || undefined;
+// Testing only: `npm run dev` (or a local preview) with ?n=3 in the address plays
+// puzzle 3. Ignored on the live site, so nobody can look at future cities.
+const LOCAL = import.meta.env.DEV || ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const TEST_NUMBER = LOCAL ? Number(new URLSearchParams(window.location.search).get('n')) || undefined : undefined;
 
 export function App() {
   // The day and its cities are fixed when the page opens. A game in progress at
