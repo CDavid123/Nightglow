@@ -103,7 +103,7 @@ RULES:
   upgrade --from <old version> --apply   run after a dependency bump
 <!-- ASTRYX:END -->
 
-- **Play-through test mode (2026-11-15, live in the built site too):** open `/?n=1` (any puzzle number) to play that puzzle as a fresh unsaved game with the test bar (Prev, Next, Random, Solve); after a game, "Next city (testing only)" goes to the next puzzle. Test games never touch saved games or stats. Remove with the other `TEMPORARY TEST MODE` lines when David says so.
+- **Play-through test mode (2026-11-15; since 2026-11-25 only under `npm run dev` or on localhost):** open `/?n=1` (any puzzle number) to play that puzzle as a fresh unsaved game with the test bar (Prev, Next, Random, Solve); after a game, "Next city (testing only)" goes to the next puzzle. Test games never touch saved games or stats. Remove with the other `TEMPORARY TEST MODE` lines when David says so.
 
 ## Cities a day (2026-11-15)
 - Until 15 November 2026 a day had one city. From 16 November 2026 (day 6, `SWITCH_DAY` in `src/lib/daily.ts`) a day has `PER_DAY` = 3 cities, taken in schedule order (puzzles 6, 7, 8, then 9, 10, 11, and so on; earlier puzzles keep their numbers). `puzzleNumbersForDay(day)` and `dayOfPuzzle(puzzle)` convert between the two.

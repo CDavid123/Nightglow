@@ -67,17 +67,17 @@ belgrade,Belgrade,Serbia,44.80401,20.46513,1273651,30,3,rendered
 zagreb,Zagreb,Croatia,45.81444,15.97798,663592,30,3,rendered
 sofia,Sofia,Bulgaria,42.69751,23.32415,1152556,30,3,rendered
 sao-paulo,São Paulo,Brazil,-23.5475,-46.63611,12400232,40,2,rendered
-thessaloniki,Thessaloniki,Greece,40.64072,22.93493,317778,30,3,candidate
+thessaloniki,Thessaloniki,Greece,40.64072,22.93493,317778,30,3,rendered
 riga,Riga,Latvia,56.946,24.10589,742572,30,3,rendered
 vilnius,Vilnius,Lithuania,54.68916,25.2798,542366,30,3,rendered
 tallinn,Tallinn,Estonia,59.43696,24.75353,394024,30,3,candidate
-boston,Boston,United States,42.35843,-71.05977,653833,30,2,candidate
+boston,Boston,United States,42.35843,-71.05977,653833,30,2,rendered
 minsk,Minsk,Belarus,53.90019,27.56653,1742124,30,3,candidate
-tbilisi,Tbilisi,Georgia,41.69143,44.83412,1049498,30,3,candidate
-tehran,Tehran,Iran,35.69439,51.42151,7153309,40,3,candidate
+tbilisi,Tbilisi,Georgia,41.69143,44.83412,1049498,30,3,rendered
+tehran,Tehran,Iran,35.69439,51.42151,7153309,40,3,rendered
 baghdad,Baghdad,Iraq,33.34058,44.40088,7216000,40,3,rendered
 seattle,Seattle,United States,47.60621,-122.3320,780995,30,2,candidate
-riyadh,Riyadh,Saudi Arabia,24.68773,46.72185,4205961,30,3,candidate
+riyadh,Riyadh,Saudi Arabia,24.68773,46.72185,4205961,30,3,rendered
 doha,Doha,Qatar,25.28545,51.53096,344939,30,3,candidate
 abu-dhabi,Abu Dhabi,United Arab Emirates,24.45118,54.39696,1807000,30,3,candidate
 tel-aviv,Tel Aviv,Israel,32.08088,34.78057,432892,30,3,candidate
