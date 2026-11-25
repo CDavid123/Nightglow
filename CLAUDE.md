@@ -28,7 +28,7 @@ Open before launch: an accessibility pass, a contact address in the privacy text
 
 - React 19 and Astryx 0.7.15, built with Vite, in TypeScript. Tests with Vitest.
 - `src/lib/`: rules and maths as pure functions with tests. `src/components/`: React components. `src/data/`: the city and puzzle lists. `src/themes/nightglow/`: the Astryx theme.
-- `pipeline/render.py`: renders one city's image into `public/p/`. `pipeline/map.py`: draws its labelled map. `pipeline/cities.py`: builds the world city list. `pipeline/batch.py`: the daily batch; renders the next 8 candidates from `data/answers.csv` and records them in `answers.csv`, `src/data/puzzles.ts` and `src/data/cities.ts`. Each new puzzle then needs its note and source written by hand.
+- `pipeline/render.py`: renders one city's image into `public/p/`. `pipeline/map.py`: draws its labelled map. `pipeline/cities.py`: builds the world city list. `pipeline/batch.py`: the daily batch; renders the next 8 candidates from `data/answers.csv` and records them in `answers.csv`, `src/data/puzzles.ts` and `src/data/cities.ts`. Each new puzzle then needs its note and source written by hand. `pipeline/order.py` (run by `batch.py` at the end) puts the puzzles of days not yet started anywhere into easy, medium, hard order within each day; deploy the same day.
 - Commands: `npm run dev`, `npm run typecheck`, `npm test`, `npm run build`.
 
 ## Astryx in this project

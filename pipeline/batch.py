@@ -11,7 +11,8 @@ Usage:
 
 A city that fails is left as a candidate and the batch goes on. The files are
 saved after every city, so stopping the batch loses nothing. Each puzzle
-still needs its note and source written by hand afterwards.
+still needs its note and source written by hand afterwards. At the end the
+unplayed days are put in easy-to-hard order (pipeline/order.py).
 """
 import csv
 import re
@@ -19,6 +20,7 @@ import sys
 import time
 
 from map import draw_map
+from order import first_free_puzzle, reorder, difficulty_key
 from render import ROOT, render
 
 ANSWERS = ROOT / "data" / "answers.csv"
@@ -48,7 +50,20 @@ def with_city(text, row):
     return "".join(lines)
 
 
+def mixed(candidates, count):
+    """count candidates, every third one from the easiest level left, so easy cities last longer."""
+    easiest = min((int(row["difficulty"]) for row in candidates), default=0)
+    easy = [row for row in candidates if int(row["difficulty"]) == easiest]
+    rest = [row for row in candidates if int(row["difficulty"]) != easiest]
+    todo = []
+    while len(todo) < count and (easy or rest):
+        todo.append((easy if (len(todo) % 3 == 0 and easy) or not rest else rest).pop(0))
+    return todo
+
+
 def self_check():
+    rows = [{"difficulty": d} for d in "2223333"]
+    assert [r["difficulty"] for r in mixed(rows, 6)] == list("233233"), mixed(rows, 6)
     row = {"id": "bern", "name": "Bern", "country": "Switzerland", "lat": "46.94809", "lon": "7.44744", "frame_km": "30"}
     cities = "const C = [\n  city('athens', 'Athens', 'Greece', 1, 2),\n  city('cairo', 'Cairo', 'Egypt', 3, 4),\n];\n"
     added = with_city(cities, row)
@@ -63,7 +78,7 @@ def main(count):
     with ANSWERS.open(newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         fields, rows = list(reader.fieldnames or []), list(reader)
-    todo = [row for row in rows if row["status"] == "candidate"][:count]
+    todo = mixed([row for row in rows if row["status"] == "candidate"], count)
     done = []
     for number, row in enumerate(todo, start=1):
         print(f"== {number}/{len(todo)} {row['name']}", flush=True)
@@ -83,7 +98,9 @@ def main(count):
         CITIES.write_text(with_city(CITIES.read_text(encoding="utf-8"), row), encoding="utf-8")
         done.append(row["name"])
         time.sleep(20)   # a pause between cities, to go easy on the server
+    PUZZLES.write_text(reorder(PUZZLES.read_text(encoding="utf-8"), first_free_puzzle(), difficulty_key()), encoding="utf-8")
     print(f"Rendered {len(done)} of {len(todo)}: {', '.join(done) or 'none'}")
+    print("Puzzles of days not yet started are in day order: easy, medium, hard. Deploy today.")
     print("Next: look at each picture, then write its note and source in src/data/puzzles.ts.")
 
 
