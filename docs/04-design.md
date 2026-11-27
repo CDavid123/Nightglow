@@ -101,7 +101,7 @@ With the device's reduced-motion preference or the **Reduce motion** setting, al
 
 ## Share image and icon
 
-- `public/og.jpg`, 1200 by 630: the giant word over a lit city, tagline below. It shows Madrid, which is a puzzle answer; swap in a city that is not a puzzle before launch (open).
+- `public/og.jpg`, 1200 by 630: the giant word over La Plata, Argentina, which is not in `data/answers.csv` and so never a puzzle; taglines "Name the city from its street lights." and "Three new cities every night". Made 2026-11-27 by rendering the city with `render.py` and composing it in headless Chromium.
 - `public/favicon.svg`: a half-lit moon in ice blue on a black tile.
 
 ## Ideas not built (proposed)
