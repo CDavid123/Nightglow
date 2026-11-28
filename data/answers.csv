@@ -79,14 +79,14 @@ baghdad,Baghdad,Iraq,33.34058,44.40088,7216000,40,3,rendered
 seattle,Seattle,United States,47.60621,-122.3320,780995,30,2,rendered
 riyadh,Riyadh,Saudi Arabia,24.68773,46.72185,4205961,30,3,rendered
 doha,Doha,Qatar,25.28545,51.53096,344939,30,3,candidate
-abu-dhabi,Abu Dhabi,United Arab Emirates,24.45118,54.39696,1807000,30,3,candidate
+abu-dhabi,Abu Dhabi,United Arab Emirates,24.45118,54.39696,1807000,30,3,rendered
 tel-aviv,Tel Aviv,Israel,32.08088,34.78057,432892,30,3,rendered
-houston,Houston,United States,29.76328,-95.36327,2314157,30,2,candidate
-karachi,Karachi,Pakistan,24.8608,67.0104,11624219,40,3,candidate
-lahore,Lahore,Pakistan,31.558,74.35071,13004135,40,3,candidate
+houston,Houston,United States,29.76328,-95.36327,2314157,30,2,rendered
+karachi,Karachi,Pakistan,24.8608,67.0104,11624219,40,3,rendered
+lahore,Lahore,Pakistan,31.558,74.35071,13004135,40,3,rendered
 dhaka,Dhaka,Bangladesh,23.7104,90.40744,10356500,40,3,candidate
 kolkata,Kolkata,India,22.56263,88.36304,4631392,30,3,candidate
-philadelphia,Philadelphia,United States,39.95238,-75.16362,1573916,30,2,candidate
+philadelphia,Philadelphia,United States,39.95238,-75.16362,1573916,30,2,rendered
 bengaluru,Bengaluru,India,12.97194,77.59369,8495492,40,3,candidate
 chennai,Chennai,India,13.08784,80.27847,4681087,30,3,candidate
 hyderabad,Hyderabad,India,17.38405,78.45636,6993262,40,3,candidate

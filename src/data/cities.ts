@@ -9,6 +9,7 @@ const city = (
 ): City => ({id, name, country, lat, lon, ...(alternateNames ? {alternateNames} : {})});
 
 export const CITIES: City[] = [
+  city('abu-dhabi', 'Abu Dhabi', 'United Arab Emirates', 24.4512, 54.3970),
   city('amsterdam', 'Amsterdam', 'Netherlands', 52.3676, 4.9041),
   city('antwerp', 'Antwerp', 'Belgium', 51.2205, 4.4003),
   city('athens', 'Athens', 'Greece', 37.9838, 23.7275, ['Athina']),
@@ -43,9 +44,11 @@ export const CITIES: City[] = [
   city('istanbul', 'Istanbul', 'Turkey', 41.0082, 28.9784, ['İstanbul']),
   city('jakarta', 'Jakarta', 'Indonesia', -6.2088, 106.8456),
   city('johannesburg', 'Johannesburg', 'South Africa', -26.2041, 28.0473),
+  city('karachi', 'Karachi', 'Pakistan', 24.8608, 67.0104),
   city('krakow', 'Kraków', 'Poland', 50.0614, 19.9366),
   city('kyiv', 'Kyiv', 'Ukraine', 50.4501, 30.5234, ['Kiev']),
   city('lagos', 'Lagos', 'Nigeria', 6.5244, 3.3792),
+  city('lahore', 'Lahore', 'Pakistan', 31.5580, 74.3507),
   city('las-vegas', 'Las Vegas', 'United States', 36.1750, -115.1372),
   city('lima', 'Lima', 'Peru', -12.0464, -77.0428),
   city('lisbon', 'Lisbon', 'Portugal', 38.7223, -9.1393, ['Lisboa']),
@@ -68,6 +71,7 @@ export const CITIES: City[] = [
   city('osaka', 'Osaka', 'Japan', 34.6937, 135.5023),
   city('oslo', 'Oslo', 'Norway', 59.9139, 10.7522),
   city('paris', 'Paris', 'France', 48.8566, 2.3522),
+  city('philadelphia', 'Philadelphia', 'United States', 39.9524, -75.1636),
   city('porto', 'Porto', 'Portugal', 41.1485, -8.6110),
   city('prague', 'Prague', 'Czechia', 50.0755, 14.4378, ['Praha']),
   city('riga', 'Riga', 'Latvia', 56.9460, 24.1059),
