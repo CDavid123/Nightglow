@@ -34,6 +34,7 @@ export const CITIES: City[] = [
   city('copenhagen', 'Copenhagen', 'Denmark', 55.6761, 12.5683, ['København']),
   city('delhi', 'Delhi', 'India', 28.6139, 77.209, ['New Delhi']),
   city('dhaka', 'Dhaka', 'Bangladesh', 23.7104, 90.4074),
+  city('doha', 'Doha', 'Qatar', 25.2855, 51.5310),
   city('dubai', 'Dubai', 'United Arab Emirates', 25.2048, 55.2708),
   city('dublin', 'Dublin', 'Ireland', 53.3498, -6.2603),
   city('frankfurt', 'Frankfurt', 'Germany', 50.1155, 8.6842),

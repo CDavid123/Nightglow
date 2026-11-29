@@ -78,7 +78,7 @@ tehran,Tehran,Iran,35.69439,51.42151,7153309,40,3,rendered
 baghdad,Baghdad,Iraq,33.34058,44.40088,7216000,40,3,rendered
 seattle,Seattle,United States,47.60621,-122.3320,780995,30,2,rendered
 riyadh,Riyadh,Saudi Arabia,24.68773,46.72185,4205961,30,3,rendered
-doha,Doha,Qatar,25.28545,51.53096,344939,30,3,candidate
+doha,Doha,Qatar,25.28545,51.53096,344939,30,3,rendered
 abu-dhabi,Abu Dhabi,United Arab Emirates,24.45118,54.39696,1807000,30,3,rendered
 tel-aviv,Tel Aviv,Israel,32.08088,34.78057,432892,30,3,rendered
 houston,Houston,United States,29.76328,-95.36327,2314157,30,2,rendered
@@ -100,7 +100,7 @@ hanoi,Hanoi,Vietnam,21.0245,105.84117,8053663,40,3,candidate
 taipei,Taipei,Taiwan,25.05306,121.52639,7871900,40,3,candidate
 guangzhou,Guangzhou,China,23.11667,113.25,18676605,40,3,candidate
 shenzhen,Shenzhen,China,22.54554,114.0683,17494398,40,3,candidate
-melbourne,Melbourne,Australia,-37.814,144.96332,5435590,40,2,candidate
+melbourne,Melbourne,Australia,-37.814,144.96332,5435590,40,2,rendered
 chongqing,Chongqing,China,29.56026,106.55771,22000000,40,3,candidate
 kyoto,Kyoto,Japan,35.02107,135.75385,1463723,30,3,candidate
 nagoya,Nagoya,Japan,35.18147,136.90641,2332176,30,3,candidate
