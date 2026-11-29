@@ -84,18 +84,18 @@ tel-aviv,Tel Aviv,Israel,32.08088,34.78057,432892,30,3,rendered
 houston,Houston,United States,29.76328,-95.36327,2314157,30,2,rendered
 karachi,Karachi,Pakistan,24.8608,67.0104,11624219,40,3,rendered
 lahore,Lahore,Pakistan,31.558,74.35071,13004135,40,3,rendered
-dhaka,Dhaka,Bangladesh,23.7104,90.40744,10356500,40,3,candidate
-kolkata,Kolkata,India,22.56263,88.36304,4631392,30,3,candidate
+dhaka,Dhaka,Bangladesh,23.7104,90.40744,10356500,40,3,rendered
+kolkata,Kolkata,India,22.56263,88.36304,4631392,30,3,rendered
 philadelphia,Philadelphia,United States,39.95238,-75.16362,1573916,30,2,rendered
-bengaluru,Bengaluru,India,12.97194,77.59369,8495492,40,3,candidate
+bengaluru,Bengaluru,India,12.97194,77.59369,8495492,40,3,rendered
 chennai,Chennai,India,13.08784,80.27847,4681087,30,3,candidate
 hyderabad,Hyderabad,India,17.38405,78.45636,6993262,40,3,candidate
-montreal,Montreal,Canada,45.50884,-73.58781,1762949,30,2,candidate
+montreal,Montreal,Canada,45.50884,-73.58781,1762949,30,2,rendered
 jakarta,Jakarta,Indonesia,-6.21462,106.84513,8540121,40,3,candidate
 manila,Manila,Philippines,14.6042,120.9822,1600000,30,3,candidate
 kuala-lumpur,Kuala Lumpur,Malaysia,3.1412,101.68653,1453975,30,3,candidate
 ho-chi-minh-city,Ho Chi Minh City,Vietnam,10.82302,106.62965,14002598,40,3,candidate
-vancouver,Vancouver,Canada,49.24966,-123.1193,662248,30,2,candidate
+vancouver,Vancouver,Canada,49.24966,-123.1193,662248,30,2,rendered
 hanoi,Hanoi,Vietnam,21.0245,105.84117,8053663,40,3,candidate
 taipei,Taipei,Taiwan,25.05306,121.52639,7871900,40,3,candidate
 guangzhou,Guangzhou,China,23.11667,113.25,18676605,40,3,candidate
