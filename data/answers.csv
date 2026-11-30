@@ -88,12 +88,12 @@ dhaka,Dhaka,Bangladesh,23.7104,90.40744,10356500,40,3,rendered
 kolkata,Kolkata,India,22.56263,88.36304,4631392,30,3,rendered
 philadelphia,Philadelphia,United States,39.95238,-75.16362,1573916,30,2,rendered
 bengaluru,Bengaluru,India,12.97194,77.59369,8495492,40,3,rendered
-chennai,Chennai,India,13.08784,80.27847,4681087,30,3,candidate
-hyderabad,Hyderabad,India,17.38405,78.45636,6993262,40,3,candidate
+chennai,Chennai,India,13.08784,80.27847,4681087,30,3,rendered
+hyderabad,Hyderabad,India,17.38405,78.45636,6993262,40,3,rendered
 montreal,Montreal,Canada,45.50884,-73.58781,1762949,30,2,rendered
-jakarta,Jakarta,Indonesia,-6.21462,106.84513,8540121,40,3,candidate
-manila,Manila,Philippines,14.6042,120.9822,1600000,30,3,candidate
-kuala-lumpur,Kuala Lumpur,Malaysia,3.1412,101.68653,1453975,30,3,candidate
+jakarta,Jakarta,Indonesia,-6.21462,106.84513,8540121,40,3,rendered
+manila,Manila,Philippines,14.6042,120.9822,1600000,30,3,rendered
+kuala-lumpur,Kuala Lumpur,Malaysia,3.1412,101.68653,1453975,30,3,rendered
 ho-chi-minh-city,Ho Chi Minh City,Vietnam,10.82302,106.62965,14002598,40,3,candidate
 vancouver,Vancouver,Canada,49.24966,-123.1193,662248,30,2,rendered
 hanoi,Hanoi,Vietnam,21.0245,105.84117,8053663,40,3,candidate
@@ -105,17 +105,17 @@ chongqing,Chongqing,China,29.56026,106.55771,22000000,40,3,candidate
 kyoto,Kyoto,Japan,35.02107,135.75385,1463723,30,3,candidate
 nagoya,Nagoya,Japan,35.18147,136.90641,2332176,30,3,candidate
 busan,Busan,South Korea,35.10168,129.03004,3285147,30,3,candidate
-cape-town,Cape Town,South Africa,-33.9258,18.42322,4772846,30,2,candidate
+cape-town,Cape Town,South Africa,-33.9258,18.42322,4772846,30,2,rendered
 perth,Perth,Australia,-31.9522,115.8614,2384371,30,3,candidate
 brisbane,Brisbane,Australia,-27.4679,153.02809,2780063,30,3,candidate
 auckland,Auckland,New Zealand,-36.8485,174.76349,1547200,30,3,candidate
 lima,Lima,Peru,-12.0431,-77.02824,7737002,40,3,candidate
-johannesburg,Johannesburg,South Africa,-26.2022,28.04363,9418183,40,2,candidate
+johannesburg,Johannesburg,South Africa,-26.2022,28.04363,9418183,40,2,rendered
 bogota,Bogotá,Colombia,4.60971,-74.08175,7674366,40,3,candidate
 santiago,Santiago,Chile,-33.4569,-70.64827,4837295,30,3,candidate
 caracas,Caracas,Venezuela,10.48801,-66.87919,3000000,30,3,candidate
 havana,Havana,Cuba,23.13302,-82.38304,2163824,30,3,candidate
-osaka,Osaka,Japan,34.69379,135.50107,2753862,30,2,candidate
+osaka,Osaka,Japan,34.69379,135.50107,2753862,30,2,rendered
 nairobi,Nairobi,Kenya,-1.28333,36.81667,4397073,30,3,candidate
 addis-ababa,Addis Ababa,Ethiopia,9.02497,38.74689,3860000,30,3,candidate
 casablanca,Casablanca,Morocco,33.58831,-7.61138,3665954,30,3,candidate
