@@ -94,10 +94,10 @@ montreal,Montreal,Canada,45.50884,-73.58781,1762949,30,2,rendered
 jakarta,Jakarta,Indonesia,-6.21462,106.84513,8540121,40,3,rendered
 manila,Manila,Philippines,14.6042,120.9822,1600000,30,3,rendered
 kuala-lumpur,Kuala Lumpur,Malaysia,3.1412,101.68653,1453975,30,3,rendered
-ho-chi-minh-city,Ho Chi Minh City,Vietnam,10.82302,106.62965,14002598,40,3,candidate
+ho-chi-minh-city,Ho Chi Minh City,Vietnam,10.82302,106.62965,14002598,40,3,rendered
 vancouver,Vancouver,Canada,49.24966,-123.1193,662248,30,2,rendered
-hanoi,Hanoi,Vietnam,21.0245,105.84117,8053663,40,3,candidate
-taipei,Taipei,Taiwan,25.05306,121.52639,7871900,40,3,candidate
+hanoi,Hanoi,Vietnam,21.0245,105.84117,8053663,40,3,rendered
+taipei,Taipei,Taiwan,25.05306,121.52639,7871900,40,3,rendered
 guangzhou,Guangzhou,China,23.11667,113.25,18676605,40,3,candidate
 shenzhen,Shenzhen,China,22.54554,114.0683,17494398,40,3,candidate
 melbourne,Melbourne,Australia,-37.814,144.96332,5435590,40,2,rendered
@@ -119,17 +119,17 @@ osaka,Osaka,Japan,34.69379,135.50107,2753862,30,2,rendered
 nairobi,Nairobi,Kenya,-1.28333,36.81667,4397073,30,3,candidate
 addis-ababa,Addis Ababa,Ethiopia,9.02497,38.74689,3860000,30,3,candidate
 casablanca,Casablanca,Morocco,33.58831,-7.61138,3665954,30,3,candidate
-edinburgh,Edinburgh,United Kingdom,55.95206,-3.19648,514990,30,2,candidate
+edinburgh,Edinburgh,United Kingdom,55.95206,-3.19648,514990,30,2,rendered
 algiers,Algiers,Algeria,36.73225,3.08746,2364230,30,3,candidate
 tunis,Tunis,Tunisia,36.81897,10.16579,693210,30,3,candidate
 accra,Accra,Ghana,5.55602,-0.1969,1963264,30,3,candidate
 dakar,Dakar,Senegal,14.6937,-17.44406,2646503,30,3,candidate
-zurich,Zurich,Switzerland,47.36667,8.55,415367,30,2,candidate
+zurich,Zurich,Switzerland,47.36667,8.55,415367,30,2,rendered
 kinshasa,Kinshasa,Democratic Republic of the Congo,-4.32758,15.31357,16000000,40,3,candidate
 lagos,Lagos,Nigeria,6.45407,3.39467,15388000,40,3,candidate
 atlanta,Atlanta,United States,33.749,-84.38798,510823,30,3,candidate
 dallas,Dallas,United States,32.78306,-96.80667,1326087,30,3,candidate
-oslo,Oslo,Norway,59.91273,10.74609,1082575,30,2,candidate
+oslo,Oslo,Norway,59.91273,10.74609,1082575,30,2,rendered
 denver,Denver,United States,39.73915,-104.9847,729019,30,3,candidate
 phoenix,Phoenix,United States,33.44838,-112.0740,1650070,30,3,candidate
 detroit,Detroit,United States,42.33143,-83.04575,645705,30,3,candidate
