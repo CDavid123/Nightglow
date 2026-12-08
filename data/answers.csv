@@ -98,11 +98,11 @@ ho-chi-minh-city,Ho Chi Minh City,Vietnam,10.82302,106.62965,14002598,40,3,rende
 vancouver,Vancouver,Canada,49.24966,-123.1193,662248,30,2,rendered
 hanoi,Hanoi,Vietnam,21.0245,105.84117,8053663,40,3,rendered
 taipei,Taipei,Taiwan,25.05306,121.52639,7871900,40,3,rendered
-guangzhou,Guangzhou,China,23.11667,113.25,18676605,40,3,candidate
-shenzhen,Shenzhen,China,22.54554,114.0683,17494398,40,3,candidate
+guangzhou,Guangzhou,China,23.11667,113.25,18676605,40,3,rendered
+shenzhen,Shenzhen,China,22.54554,114.0683,17494398,40,3,rendered
 melbourne,Melbourne,Australia,-37.814,144.96332,5435590,40,2,rendered
-chongqing,Chongqing,China,29.56026,106.55771,22000000,40,3,candidate
-kyoto,Kyoto,Japan,35.02107,135.75385,1463723,30,3,candidate
+chongqing,Chongqing,China,29.56026,106.55771,22000000,40,3,rendered
+kyoto,Kyoto,Japan,35.02107,135.75385,1463723,30,3,rendered
 nagoya,Nagoya,Japan,35.18147,136.90641,2332176,30,3,candidate
 busan,Busan,South Korea,35.10168,129.03004,3285147,30,3,candidate
 cape-town,Cape Town,South Africa,-33.9258,18.42322,4772846,30,2,rendered
@@ -134,17 +134,17 @@ denver,Denver,United States,39.73915,-104.9847,729019,30,3,candidate
 phoenix,Phoenix,United States,33.44838,-112.0740,1650070,30,3,candidate
 detroit,Detroit,United States,42.33143,-83.04575,645705,30,3,candidate
 new-orleans,New Orleans,United States,29.95465,-90.07507,362701,30,3,candidate
-helsinki,Helsinki,Finland,60.16952,24.93545,658864,30,2,candidate
+helsinki,Helsinki,Finland,60.16952,24.93545,658864,30,2,rendered
 san-diego,San Diego,United States,32.71571,-117.1647,1404452,30,3,candidate
 minneapolis,Minneapolis,United States,44.97997,-93.26384,410939,30,3,candidate
 salt-lake-city,Salt Lake City,United States,40.76078,-111.8910,215548,30,3,candidate
 honolulu,Honolulu,United States,21.30694,-157.8583,350964,30,3,candidate
-naples,Naples,Italy,40.85216,14.26811,909048,30,2,candidate
+naples,Naples,Italy,40.85216,14.26811,909048,30,2,rendered
 calgary,Calgary,Canada,51.05011,-114.0852,1306784,30,3,candidate
 ottawa,Ottawa,Canada,45.41117,-75.69812,1017449,30,3,candidate
 montevideo,Montevideo,Uruguay,-34.9032,-56.18816,1270737,30,3,candidate
 quito,Quito,Ecuador,-0.22985,-78.52495,2781641,30,3,candidate
-florence,Florence,Italy,43.77925,11.24626,367150,30,2,candidate
+florence,Florence,Italy,43.77925,11.24626,367150,30,2,rendered
 medellin,Medellín,Colombia,6.245,-75.57151,1999979,30,3,candidate
 guadalajara,Guadalajara,Mexico,20.67738,-103.3474,1385629,30,3,candidate
 monterrey,Monterrey,Mexico,25.68435,-100.3172,1135512,30,3,candidate
